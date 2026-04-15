@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="天河智考">
+<title>天河智考 · 广州中考知识图谱</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Noto+Serif+SC:wght@700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans SC',-apple-system,sans-serif;background:#f5f5f7;color:#1d1d1f;-webkit-font-smoothing:antialiased}
+.app{max-width:430px;margin:0 auto;min-height:100vh;padding-bottom:40px}
+@keyframes su{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+
+/* Header */
+.hd{padding:56px 22px 28px;position:relative;overflow:hidden;background:linear-gradient(160deg,#0f0f13 0%,#1a1a2e 40%,#16213e 100%);color:#fff}
+.hd::before{content:'';position:absolute;top:-80px;right:-60px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(91,140,255,.12),transparent 65%)}
+.hd::after{content:'';position:absolute;bottom:-40px;left:-30px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,53,.08),transparent 65%)}
+.hd-badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.4);padding:4px 10px;border:1px solid rgba(255,255,255,.1);border-radius:99px;margin-bottom:12px;animation:su .5s cubic-bezier(.16,1,.3,1) both}
+.hd-title{font-family:'Noto Serif SC',serif;font-size:30px;font-weight:900;line-height:1.25;animation:su .5s cubic-bezier(.16,1,.3,1) .05s both}
+.hd-title span{background:linear-gradient(135deg,#5B8CFF,#A78BFA);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hd-desc{font-size:13px;color:rgba(255,255,255,.45);margin-top:8px;line-height:1.5;animation:su .5s cubic-bezier(.16,1,.3,1) .1s both}
+
+/* Countdown */
+.countdown{margin:16px 0 0;display:flex;gap:10px;animation:su .5s cubic-bezier(.16,1,.3,1) .15s both}
+.cd-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 16px;flex:1;text-align:center}
+.cd-num{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;background:linear-gradient(135deg,#FF6B35,#FF3366);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cd-label{font-size:10px;color:rgba(255,255,255,.35);margin-top:2px;font-weight:500}
+.cd-box.main{animation:pulse 3s ease infinite}
+
+/* Stats row */
+.stats-row{display:flex;gap:8px;padding:18px 22px 0;animation:su .5s cubic-bezier(.16,1,.3,1) .2s both}
+.stat-card{flex:1;background:#fff;border-radius:12px;padding:12px 10px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.stat-num{font-size:22px;font-weight:900;color:#1a1a2e}
+.stat-label{font-size:9px;color:#999;margin-top:2px;font-weight:500}
+
+/* Section title */
+.sec{padding:22px 22px 10px;font-size:13px;font-weight:800;color:#999;letter-spacing:1px;animation:su .5s cubic-bezier(.16,1,.3,1) .25s both}
+
+/* Subject cards */
+.subjects{padding:0 18px;display:flex;flex-direction:column;gap:8px}
+.subj{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.03);cursor:pointer;transition:all .15s;text-decoration:none;color:inherit;border:1px solid rgba(0,0,0,.03)}
+.subj:active{transform:scale(.98);box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.subj-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.subj-info{flex:1;min-width:0}
+.subj-name{font-size:16px;font-weight:800}
+.subj-desc{font-size:11px;color:#999;margin-top:2px}
+.subj-meta{display:flex;gap:8px;margin-top:6px}
+.subj-tag{font-size:9px;font-weight:600;padding:2px 8px;border-radius:99px}
+.subj-arrow{color:#ccc;font-size:18px;flex-shrink:0}
+
+/* Extras section */
+.extras{padding:0 18px;margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.extra{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.03);border:1px solid rgba(0,0,0,.03);cursor:pointer;transition:all .15s;text-decoration:none;color:inherit}
+.extra:active{transform:scale(.98)}
+.extra-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;background:#f8f8fa}
+.extra-info{flex:1}
+.extra-name{font-size:14px;font-weight:700}
+.extra-desc{font-size:11px;color:#999;margin-top:2px}
+
+/* Footer */
+.footer{text-align:center;padding:28px 22px 16px;font-size:10px;color:#ccc;line-height:1.8}
+.footer a{color:#999;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+const SUBJECTS=[
+  {name:"历史",emoji:"🏛️",color:"#E8590C",bg:"#FFF5F0",file:"zhongkao-history-3lines-v2.html",desc:"政治·经济·文化 三线时间线",count:"90+",tags:[{text:"三线对照",color:"#E8590C"},{text:"时期脉络",color:"#D35400"}]},
+  {name:"数学",emoji:"📐",color:"#4263EB",bg:"#F0F4FF",file:"zhongkao-math.html",desc:"代数·函数·几何·统计 四线图谱",count:"40",tags:[{text:"公式+易错",color:"#4263EB"},{text:"压轴攻略",color:"#2E4DD4"}]},
+  {name:"物理",emoji:"⚡",color:"#F08C00",bg:"#FFF8F0",file:"zhongkao-physics.html",desc:"力学·电学·光学·热学 四线图谱",count:"55",tags:[{text:"公式+实验",color:"#F08C00"},{text:"易错辨析",color:"#D47600"}]},
+  {name:"化学",emoji:"⚗️",color:"#12B886",bg:"#F0FFF8",file:"zhongkao-chemistry.html",desc:"物质·反应·实验·计算 四线图谱",count:"38",tags:[{text:"方程式+现象",color:"#12B886"},{text:"实验操作",color:"#0CA678"}]},
+  {name:"语文",emoji:"📖",color:"#E03131",bg:"#FFF5F5",file:"zhongkao-chinese.html",desc:"古诗文·文言文·阅读·写作 四线图谱",count:"58",tags:[{text:"名句+手法",color:"#E03131"},{text:"作文模板",color:"#C92A2A"}]},
+  {name:"英语",emoji:"🌍",color:"#7950F2",bg:"#F8F5FF",file:"zhongkao-english.html",desc:"语法·词法·阅读·写作 四线图谱",count:"44",tags:[{text:"语法+例句",color:"#7950F2"},{text:"写作模板",color:"#6741D9"}]},
+  {name:"道法",emoji:"⚖️",color:"#1098AD",bg:"#F0FBFF",file:"zhongkao-politics.html",desc:"法治·国情·道德·答题技巧 四线图谱",count:"43",tags:[{text:"易混辨析",color:"#1098AD"},{text:"答题模板",color:"#0C8599"}]},
+];
+
+const EXTRAS=[
+  {name:"北斋版知识手册",emoji:"🐱",desc:"征木北斋主题 · 7科速查合集",file:"zhongkao-hokusai.html"},
+];
+
+function render(){
+  const target=new Date("2026-06-20T09:00:00+08:00");
+  const now=new Date();
+  const diff=target-now;
+  const days=Math.max(0,Math.ceil(diff/864e5));
+  const totalPts=90+40+55+38+58+44+43;
+
+  let subjs=SUBJECTS.map((s,i)=>`
+    <a class="subj" href="${s.file}" style="animation:su .4s cubic-bezier(.16,1,.3,1) ${.3+i*.05}s both">
+      <div class="subj-icon" style="background:${s.bg}">
+        <span>${s.emoji}</span>
+      </div>
+      <div class="subj-info">
+        <div class="subj-name">${s.name}</div>
+        <div class="subj-desc">${s.desc}</div>
+        <div class="subj-meta">
+          ${s.tags.map(t=>`<span class="subj-tag" style="background:${t.color}10;color:${t.color}">${t.text}</span>`).join('')}
+          <span class="subj-tag" style="background:#f5f5f5;color:#999">${s.count}个知识点</span>
+        </div>
+      </div>
+      <span class="subj-arrow">›</span>
+    </a>
+  `).join('');
+
+  let extras=EXTRAS.map((e,i)=>`
+    <a class="extra" href="${e.file}" style="animation:su .4s cubic-bezier(.16,1,.3,1) ${.65+i*.05}s both">
+      <div class="extra-icon"><span>${e.emoji}</span></div>
+      <div class="extra-info">
+        <div class="extra-name">${e.name}</div>
+        <div class="extra-desc">${e.desc}</div>
+      </div>
+      <span class="subj-arrow" style="color:#ccc">›</span>
+    </a>
+  `).join('');
+
+  document.getElementById('app').innerHTML=`
+    <div class="hd">
+      <div class="hd-badge">广州中考 · 2026</div>
+      <h1 class="hd-title"><span>天河智考</span><br>知识图谱</h1>
+      <div class="hd-desc">7科 · ${totalPts}+ 个知识点 · 四线梳理<br>公式 + 易错 + 答题模板 + 实验要点</div>
+      <div class="countdown">
+        <div class="cd-box main">
+          <div class="cd-num">${days}</div>
+          <div class="cd-label">距中考（天）</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" style="font-size:22px;background:linear-gradient(135deg,#5B8CFF,#A78BFA);-webkit-background-clip:text;-webkit-text-fill-color:transparent">7</div>
+          <div class="cd-label">学科覆盖</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" style="font-size:22px;background:linear-gradient(135deg,#12B886,#27AE60);-webkit-background-clip:text;-webkit-text-fill-color:transparent">${totalPts}+</div>
+          <div class="cd-label">知识点</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">每科分线梳理</div></div>
+      <div class="stat-card"><div class="stat-num">★</div><div class="stat-label">考频标注</div></div>
+      <div class="stat-card"><div class="stat-num">⚠️</div><div class="stat-label">易错点标记</div></div>
+    </div>
+
+    <div class="sec">📚 七科知识图谱</div>
+    <div class="subjects">${subjs}</div>
+
+    <div class="sec" style="animation:su .4s cubic-bezier(.16,1,.3,1) .6s both">🎨 特别版本</div>
+    <div class="extras">${extras}</div>
+
+    <div class="footer">
+      点击学科进入 · 每个知识点可展开详情<br>
+      Made for 广州天河中考备战 📖
+    </div>
+  `;
+}
+render();
+</script>
+</body>
+</html>

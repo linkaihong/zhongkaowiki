@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>广州中考 · 英语四线知识图谱</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans SC',-apple-system,sans-serif;background:#f5f6fc;color:#2c2c2c;-webkit-font-smoothing:antialiased}
+.app{max-width:430px;margin:0 auto;min-height:100vh}
+@keyframes su{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.hd{padding:54px 20px 20px;background:linear-gradient(165deg,#1a0a3e 0%,#3b1a7a 50%,#7b50f2 100%);color:#fff;position:relative;overflow:hidden}
+.hd::before{content:'';position:absolute;top:-60px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(160,120,255,.2),transparent 70%)}
+.hd-sub{font-size:10px;color:rgba(255,255,255,.45);font-weight:500;letter-spacing:2px}
+.hd-title{font-family:'Noto Serif SC',serif;font-size:26px;font-weight:900;margin-top:6px}
+.hd-title span{color:#C9A0FF}
+.hd-desc{font-size:12px;color:rgba(255,255,255,.5);margin-top:8px;line-height:1.5}
+.legend{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600}
+.legend-dot{width:10px;height:10px;border-radius:3px}
+.periods{display:flex;gap:6px;padding:14px 20px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.periods::-webkit-scrollbar{display:none}
+.per-btn{padding:6px 14px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid #ddd8ee;font-family:inherit;background:#fff;color:#888;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.per-btn:active{transform:scale(.96)}
+.per-btn.on{background:#3b1a7a;color:#fff;border-color:#3b1a7a}
+.filters{display:flex;gap:0;padding:0 20px;margin-bottom:6px}
+.fil{flex:1;text-align:center;padding:10px 0;font-size:11px;font-weight:700;cursor:pointer;border-bottom:2.5px solid transparent;color:#aaa;transition:all .15s}
+.fil:active{opacity:.7}
+.fil.on-all{color:#3b1a7a;border-color:#3b1a7a}
+.fil.on-gram{color:#7B50F2;border-color:#7B50F2}
+.fil.on-word{color:#2E86DE;border-color:#2E86DE}
+.fil.on-read{color:#27AE60;border-color:#27AE60}
+.fil.on-writ{color:#F39C12;border-color:#F39C12}
+.stats{display:flex;gap:7px;padding:6px 20px 8px;font-size:10px;color:#aaa;font-weight:500;flex-wrap:wrap}
+.stat-num{font-weight:800;color:#666}
+.pbanner{margin:6px 20px 10px;padding:9px 14px;border-radius:10px;font-size:11px;font-weight:600;line-height:1.55}
+.pbanner.gram{background:#7B50F208;border-left:3px solid #7B50F2;color:#4a2d99}
+.pbanner.word{background:#2E86DE08;border-left:3px solid #2E86DE;color:#1a5276}
+.pbanner.read{background:#27AE6008;border-left:3px solid #27AE60;color:#1a6b3c}
+.pbanner.writ{background:#F39C1208;border-left:3px solid #F39C12;color:#8a6d10}
+.timeline{padding:0 20px 40px}
+.era{margin-bottom:20px}
+.era-title{font-family:'Noto Serif SC',serif;font-size:15px;font-weight:900;color:#3b1a7a;margin-bottom:8px;padding-left:2px;display:flex;align-items:center;gap:8px}
+.era-line{flex:1;height:1px;background:linear-gradient(to right,#ccd,transparent)}
+.evt{display:flex;gap:0;margin-bottom:4px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,.04);transition:all .15s;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.02)}
+.evt:active{transform:scale(.985)}
+.evt.open{box-shadow:0 2px 12px rgba(0,0,0,.06);border-color:rgba(0,0,0,.08)}
+.evt-bar{width:4px;flex-shrink:0}
+.evt-bar.gram{background:#7B50F2}.evt-bar.word{background:#2E86DE}.evt-bar.read{background:#27AE60}.evt-bar.writ{background:#F39C12}
+.evt-body{flex:1;padding:11px 13px}
+.evt-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.evt-freq{font-size:9px;font-weight:800;padding:1px 6px;border-radius:99px}
+.evt-freq.f3{background:#D4380D10;color:#D4380D}.evt-freq.f2{background:#E4A54115;color:#B8860B}.evt-freq.f1{background:#eee;color:#999}
+.evt-cat{font-size:8px;font-weight:700;padding:1px 6px;border-radius:99px}
+.evt-cat.gram{background:#7B50F212;color:#7B50F2}.evt-cat.word{background:#2E86DE12;color:#2E86DE}.evt-cat.read{background:#27AE6012;color:#27AE60}.evt-cat.writ{background:#F39C1212;color:#F39C12}
+.evt-name{font-size:13px;font-weight:700;margin-top:3px;line-height:1.35}
+.evt-detail{display:none;margin-top:8px;animation:fi .25s}
+.evt.open .evt-detail{display:block}
+.formula-box{margin:6px 0;padding:10px 12px;border-radius:9px;background:#f3f0ff;font-size:14px;font-weight:700;color:#3b1a7a;letter-spacing:.3px;line-height:1.7;word-break:break-all}
+.ex-box{margin:5px 0;padding:8px 12px;border-radius:8px;background:#faf9ff;font-size:12.5px;font-style:italic;color:#555;line-height:1.6;border-left:3px solid #ddd}
+.evt-desc{font-size:11.5px;color:#777;line-height:1.75;margin-top:6px}
+.evt-warn{font-size:11px;margin-top:7px;padding:7px 10px;border-radius:8px;background:#fff5f5;color:#c0392b;line-height:1.6;font-weight:500}
+.evt-warn b{font-weight:700}
+.evt-tip{font-size:11px;margin-top:5px;padding:7px 10px;border-radius:8px;background:#f0faf0;color:#27713a;line-height:1.6;font-weight:500}
+.evt-tip b{font-weight:700}
+.evt-method{font-size:11px;margin-top:5px;padding:7px 10px;border-radius:8px;background:#f8f6f0;color:#666;line-height:1.6;font-weight:500}
+.evt-method b{font-weight:700;color:#333}
+.evt-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
+.evt-tag{font-size:9px;font-weight:600;padding:2px 8px;border-radius:99px;background:#f0eef8;color:#888}
+.bottom{text-align:center;padding:0 20px 40px;font-size:10px;color:#ccc}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+// cat: gram=语法 word=词法 read=阅读 writ=写作
+const DATA=[
+// ===== 八大时态 =====
+{ch:"八大时态",cat:"gram",name:"一般现在时",freq:2,formula:"结构：主语 + do/does（三单加s）\n否定：don't/doesn't + V原\n疑问：Do/Does + 主语 + V原？",desc:"用法：①经常性/习惯性动作 ②客观真理/事实 ③时刻表（火车/电影等将来时间用一般现在时）。标志词：always, usually, often, sometimes, every day/week/year, on Sundays, once a week。",warn:"<b>易错</b>：第三人称单数(he/she/it)动词要加s/es。have→has, do→does, go→goes。在时间/条件状语从句中用一般现在时表将来（\"主将从现\"规则）：If it rains tomorrow, we will stay home.",tip:"<b>三单变化规则</b>：一般加s；s/x/sh/ch/o结尾加es；辅音+y结尾变y为i加es。",method:"",ex:"She <u>plays</u> piano every evening.\nThe earth <u>goes</u> around the sun.\nThe train <u>leaves</u> at 8:00 tomorrow.",tags:["一般现在时","三单","习惯"]},
+{ch:"八大时态",cat:"gram",name:"一般过去时",freq:2,formula:"结构：主语 + V-ed（过去式）\n否定：didn't + V原\n疑问：Did + 主语 + V原？",desc:"用法：过去某时发生的动作或状态。标志词：yesterday, last week/month/year, ago, in 2020, just now, the other day, when I was young。",warn:"<b>易错</b>：did/didn't后面必须用动词原形！不能说 Did you went（错），应该是 Did you go（对）。不规则动词过去式要背：go→went, do→did, have→had, see→saw, take→took, give→gave, come→came, make→made, get→got, think→thought, buy→bought, bring→brought, teach→taught, catch→caught, feel→felt, keep→kept, leave→left, spend→spent, build→built。",tip:"<b>规则变化</b>：一般加ed；e结尾加d；辅音+y变i加ed；重读闭音节双写加ed。",method:"",ex:"We <u>visited</u> the museum last Sunday.\nShe <u>didn't go</u> to school yesterday.\n<u>Did</u> you <u>finish</u> your homework?",tags:["一般过去时","不规则动词"]},
+{ch:"八大时态",cat:"gram",name:"一般将来时",freq:2,formula:"结构①：will + V原（所有人称通用）\n结构②：be going to + V原\n否定：won't / be not going to",desc:"用法：将要发生的动作或存在的状态。标志词：tomorrow, next week, soon, in the future, in 2030。will强调临时决定或预测；be going to强调计划好的或有迹象要发生的事。",warn:"<b>易错</b>：will后面用动词原形！不能加s/ed/ing。在there be句型中：There will be...（不是 There will have）。be going to中的be要随主语变化：I am / he is / they are going to。",tip:"<b>区别</b>：Will you help me?（临时请求）vs I'm going to study abroad.（已有计划）。天气预报常用 It will be sunny.",method:"",ex:"It <u>is going to</u> rain this afternoon. (看到乌云→有迹象)\nI <u>will</u> call you later. (临时决定)",tags:["一般将来时","will","be going to"]},
+{ch:"八大时态",cat:"gram",name:"现在进行时",freq:2,formula:"结构：am/is/are + V-ing\n否定：am/is/are + not + V-ing\n疑问：Am/Is/Are + 主语 + V-ing？",desc:"用法：①正在进行的动作 ②近期计划/安排。标志词：now, at the moment, look, listen, these days。",warn:"<b>易错</b>：ing变化规则——一般加ing；不发音e去e加ing（make→making）；重读闭音节双写末字母加ing（run→running, swim→swimming, begin→beginning, sit→sitting）；ie结尾变ie为y加ing（die→dying, lie→lying）。有些动词一般不用进行时：know, understand, love, like, want, need, believe, remember, belong。",tip:"",method:"",ex:"Look! The children <u>are playing</u> outside.\nShe <u>is reading</u> a book now.\nWe <u>are leaving</u> for Beijing tomorrow. (近期计划)",tags:["现在进行时","V-ing","正在"]},
+{ch:"八大时态",cat:"gram",name:"过去进行时",freq:1,formula:"结构：was/were + V-ing\n用法：过去某时正在进行的动作",desc:"标志词：at that time, at 8:00 last night, when..., while...。常与一般过去时搭配：when引导的从句用一般过去时（短暂动作），主句用过去进行时（持续动作）。while引导的从句用过去进行时。",warn:"<b>易错</b>：when + 一般过去时, 主句 + 过去进行时（when后面是短暂动作）。while + 过去进行时, 主句 + 过去进行时/一般过去时（while后面是持续动作）。",tip:"<b>公式</b>：I was doing A when B happened. = While I was doing A, B happened.",method:"",ex:"I <u>was reading</u> when he <u>called</u> me.\nWhile she <u>was cooking</u>, the phone <u>rang</u>.",tags:["过去进行时","when","while"]},
+{ch:"八大时态",cat:"gram",name:"现在完成时★★",freq:3,formula:"结构：have/has + 过去分词(p.p.)\n否定：haven't/hasn't + p.p.\n疑问：Have/Has + 主语 + p.p.？",desc:"用法：①过去发生的动作对现在有影响/结果 ②从过去持续到现在的动作或状态。标志词：since, for, already, yet, ever, never, just, so far, recently, in the past/last few years, How long...?, It's the first time that...。",warn:"<b>超级易错（必背）</b>：①since + 过去时间点/从句（一般过去时）, for + 一段时间。He has lived here <u>since 2020</u> / <u>for 4 years</u>. ②have been to（去过某地已回来）vs have gone to（去了某地还没回来）vs have been in（一直在某地）。③非延续性动词不能与for/since连用！要转化：buy→have, borrow→keep, join→be in/be a member of, begin/start→be on, die→be dead, leave→be away from, come→be here, open→be open, close→be closed, finish→be over。如：He has <u>been dead</u> for 3 years.（不能说 has died for 3 years）",tip:"<b>判断方法</b>：看到since/for/already/yet/ever/never→现在完成时。看到具体过去时间（yesterday/last year/in 2020/ago）→一般过去时（不用完成时！）。",method:"<b>广州中考最高频语法考点</b>：完成时与过去时的区别 + 非延续性动词转化 + been to/gone to辨析。",ex:"She <u>has learned</u> English <u>for</u> 5 years.\nI <u>have already finished</u> my homework.\nHe <u>has gone to</u> Beijing. (他去北京了，不在这里)\nHe <u>has been to</u> Beijing twice. (他去过北京两次)",tags:["现在完成时","since","for","been to","gone to","非延续"]},
+{ch:"八大时态",cat:"gram",name:"过去完成时",freq:1,formula:"结构：had + 过去分词(p.p.)\n表示\"过去的过去\"",desc:"用法：在过去某个时间或动作之前已经完成的动作（\"过去的过去\"）。标志词：by the time, before, after, by + 过去时间。常和一般过去时搭配使用。",warn:"<b>易错</b>：过去完成时表示两个过去动作中先发生的那个。He <u>had left</u> before I <u>arrived</u>.（他先离开→后我到达）。如果两个动作几乎同时发生或按时间顺序叙述，用两个一般过去时即可。",tip:"",method:"",ex:"By the time I got to the station, the train <u>had already left</u>.\nShe told me that she <u>had finished</u> the work.",tags:["过去完成时","过去的过去"]},
+{ch:"八大时态",cat:"gram",name:"现在完成进行时",freq:1,formula:"结构：have/has been + V-ing\n强调动作从过去持续到现在且可能继续",desc:"和现在完成时的区别：完成进行时强调\"一直在做\"（持续性），完成时强调\"做完了/做过\"（结果）。",warn:"",tip:"",method:"",ex:"I <u>have been waiting</u> for you for 2 hours. (一直在等，强调持续)\nI <u>have waited</u> for 2 hours. (等了2小时，强调结果)",tags:["现在完成进行时"]},
+
+// ===== 被动语态 =====
+{ch:"被动语态",cat:"gram",name:"被动语态构成★",freq:3,formula:"结构：be + 过去分词(p.p.) + (by...)\n一般现在时：am/is/are + done\n一般过去时：was/were + done\n一般将来时：will be + done\n含情态动词：can/must/should + be done\n现在完成时：have/has been + done",desc:"用法：①不知道/没必要说明动作执行者 ②强调动作承受者 ③科技文/新闻常用。",warn:"<b>易错</b>：be动词要随时态、人称变化！主动变被动步骤：①找宾语变主语 ②动词变be+p.p. ③原主语变by宾格（可省略）。不及物动词没有被动语态（如happen, take place, appear）！不能说 The accident was happened（错）。get + p.p.也可表被动（口语）：get hurt受伤。",tip:"<b>主动变被动例</b>：We speak English. → English <u>is spoken</u> (by us). They built the bridge in 1990. → The bridge <u>was built</u> in 1990.",method:"<b>常见题型</b>：选择时态+被动形式 / 主动改被动 / 语境判断主动还是被动。",ex:"English <u>is spoken</u> all over the world.\nThe problem <u>has been solved</u>.\nHomework <u>must be finished</u> on time.",tags:["被动语态","be+done","时态"]},
+
+// ===== 三大从句 =====
+{ch:"三大从句",cat:"gram",name:"宾语从句★★★",freq:3,formula:"结构：主句 + 连接词 + 主语 + 谓语（陈述语序！）\nthat引导陈述句：I think that he is right.\nif/whether引导一般疑问句：I wonder if he will come.\nwh-词引导特殊疑问句：Do you know where he lives?",desc:"三大要素：①连接词（that/if/whether/what/who/where/when/how/why）②语序（必须用陈述语序！）③时态（主句过去时→从句也用过去时，即\"主过从过\"。但客观真理永远用一般现在时）。",warn:"<b>超级易错（年年考）</b>：①语序必须是陈述语序！Could you tell me where he <u>lives</u>?（对）Could you tell me where <u>does he live</u>?（错！）②\"主过从过\"：He said that he <u>would</u> come.（主句said过去→从句will变would）③客观真理例外：The teacher told us that the earth <u>goes</u> around the sun.（客观真理用一般现在时）④that在口语中可省略，但在从句作主语时不能省。⑤if/whether区别：whether...or not（whether可以跟or not，if不行）；介词后用whether不用if。",tip:"<b>做题步骤</b>：①确定连接词（看从句原来是什么句型）②改为陈述语序 ③注意时态呼应。",method:"<b>广州中考最高频语法填空/选择题考点</b>。每年必考。",ex:"Could you tell me <u>how I can</u> get to the station?\nI don't know <u>whether/if he will</u> come or not.\nHe asked me <u>what I was</u> doing.",tags:["宾语从句","陈述语序","主过从过","连接词"]},
+{ch:"三大从句",cat:"gram",name:"定语从句★",freq:3,formula:"先行词 + 关系代词/副词 + 从句\n人：who/that · 物：which/that\n所属：whose · 地点：where · 时间：when",desc:"关系代词在从句中做主语或宾语。做宾语时可省略。that特殊情况：先行词被最高级/序数词/all/every/no/the only/the very修饰时，只能用that不能用which。",warn:"<b>易错</b>：①先行词是人用who/that，是物用which/that，人+物一起用that。②关系代词做宾语可省略：The book (that/which) I bought is good. ③that不能用在介词后面：the chair <u>on which</u> he sat（对）/ the chair <u>on that</u> he sat（错）④非限制性定语从句（有逗号）不能用that。中考一般只考限制性定语从句。",tip:"<b>判断方法</b>：先找先行词→判断人/物→选关系词→看从句缺什么成分（缺主语/宾语用who/which/that，缺定语用whose）。",method:"",ex:"The boy <u>who is reading</u> is my brother.\nThis is the book <u>(that/which) I bought</u> yesterday.\nThe girl <u>whose mother</u> is a teacher is my friend.",tags:["定语从句","who","which","that","whose"]},
+{ch:"三大从句",cat:"gram",name:"状语从句★",freq:3,formula:"条件：if/unless + 一般现在时，主句will...（主将从现！）\n时间：when/while/before/after/until/as soon as\n原因：because/since/as\n让步：although/though（不与but连用！）\n目的：so that/in order that\n结果：so...that/such...that",desc:"\"主将从现\"规则：在if/when/until/as soon as等引导的时间和条件状语从句中，用一般现在时表示将来。",warn:"<b>超级易错</b>：①\"主将从现\"——If it <u>rains</u> tomorrow, we <u>will</u> stay home.（从句用rains不是will rain！）②because不与so连用！Although不与but连用！只能用一个。Because he was ill, he didn't come.（对）/ He was ill, so he didn't come.（对）/ Because he was ill, so he didn't come.（错！）③until的用法：肯定句+until=一直做到…为止；否定句+until=直到…才。He <u>didn't leave until</u> 10 pm.=He didn't leave <u>before</u> 10 pm.",tip:"<b>so...that与such...that</b>：so + adj/adv + that（修饰形容词/副词）。such + (a/an) + adj + n + that（修饰名词）。特殊：so many/much/few/little + n + that（用so不用such）。",method:"",ex:"If it <u>rains</u>, I <u>will</u> take an umbrella.\n<u>Although</u> he is young, he works hard.\nHe ran <u>so fast that</u> nobody could catch him.\nIt was <u>such a nice day that</u> we went out.",tags:["状语从句","主将从现","although","so that"]},
+
+// ===== 重点句型 =====
+{ch:"重点句型",cat:"gram",name:"there be句型",freq:2,formula:"There is/are + 名词 + 地点/时间\n就近原则：be的形式由最近的名词决定\nThere will be... / There is going to be...",desc:"表示\"某处有某物\"。和have的区别：there be表示\"存在\"（客观），have表示\"拥有\"（主观）。",warn:"<b>易错</b>：There <u>is</u> a book and two pens on the desk.（就近原则，a book是单数用is）。不能说 There has...（there be不和have混用）。",tip:"",method:"",ex:"There <u>are</u> 50 students in our class.\nThere <u>will be</u> a meeting tomorrow.",tags:["there be","就近原则"]},
+{ch:"重点句型",cat:"gram",name:"it做形式主语/宾语",freq:2,formula:"It is + adj + (for/of sb) + to do sth\nIt is + adj + that从句\nfind/think/make + it + adj + to do sth",desc:"It is important <u>for</u> us to learn English.（for sb侧重事情的性质）It is kind <u>of</u> you to help me.（of sb侧重人的品质：kind/nice/clever/foolish/rude等）",warn:"<b>易错</b>：for和of的区别——形容词描述事情（important/necessary/easy/hard）→用for；形容词描述人的品质（kind/nice/clever/stupid/careful）→用of。",tip:"",method:"",ex:"It is necessary <u>for</u> us <u>to</u> protect the environment.\nI find <u>it</u> difficult <u>to</u> learn math.",tags:["it形式主语","for/of"]},
+{ch:"重点句型",cat:"gram",name:"too...to / enough to / so...that",freq:2,formula:"too + adj + to do = 太…以至于不能\nadj + enough + to do = 足够…可以\nso + adj + that + 句子 = 如此…以至于",desc:"三者可互相转换：He is <u>too young to</u> go to school. = He is <u>not old enough to</u> go to school. = He is <u>so young that</u> he can't go to school.",warn:"<b>易错</b>：too...to本身含否定意义（太…以至于不能），不需要再加not。但\"too...to\"在某些特殊搭配中不表否定：too ready/glad/willing to do（太乐意做）。enough放在形容词/副词之后：old enough（对）/ enough old（错）。",tip:"<b>互换技巧</b>：too...to ↔ so...that...can't ↔ not...enough to。",method:"",ex:"The box is <u>too heavy to</u> carry.\nShe is <u>old enough to</u> go to school.\nHe was <u>so tired that</u> he fell asleep.",tags:["too to","enough","so that","互换"]},
+{ch:"重点句型",cat:"gram",name:"感叹句·反意疑问句",freq:2,formula:"What + (a/an) + adj + n + (主+谓)！\nHow + adj/adv + (主+谓)！\n反意疑问句：前肯后否，前否后肯",desc:"What修饰名词，How修饰形容词/副词。判断方法：去掉主语和谓语看剩下的——有名词用what，没名词用how。反意疑问句的附加部分：前面肯定→后面否定（用缩写）；前面否定→后面肯定。主语用代词。",warn:"<b>易错</b>：反意疑问句特殊情况——①I am... → aren't I? ②Let's... → shall we? ③Let us... → will you? ④祈使句 → will you? ⑤nobody/nothing等否定词→附加部分用肯定。⑥I think he is..., <u>isn't he</u>?（看从句不看主句）。",tip:"<b>What/How判断口诀</b>：名前What其余How。What a beautiful girl! / How beautiful the girl is!",method:"",ex:"<u>What</u> a clever boy (he is)!\n<u>How</u> fast he runs!\nYou like music, <u>don't you</u>?\nHe can't swim, <u>can he</u>?",tags:["感叹句","反意疑问句","What/How"]},
+{ch:"重点句型",cat:"gram",name:"主将从现（总结）★",freq:3,formula:"在if/when/until/before/after/as soon as\n引导的时间和条件状语从句中：\n从句用一般现在时表将来\n主句用一般将来时",desc:"这是中考语法填空/选择的超高频考点。",warn:"<b>易错</b>：只有做状语从句时才\"主将从现\"。if引导宾语从句时不适用此规则：I don't know <u>if he will come</u> tomorrow.（宾语从句→正常用will）。对比：<u>If he comes</u> tomorrow, I will tell him.（条件状语从句→从句用comes）。",tip:"<b>如何区分if是宾语从句还是条件状语从句</b>：if = \"是否\"→宾语从句（翻译试试看能否说\"是否\"）；if = \"如果\"→条件状语从句。",method:"",ex:"I will call you <u>when</u> I <u>arrive</u>.\nWe'll go hiking <u>if</u> it <u>doesn't rain</u> tomorrow.\n<u>As soon as</u> he <u>gets</u> home, he'll do his homework.",tags:["主将从现","if","when","条件"]},
+
+// ===== 词法 =====
+{ch:"比较级与最高级",cat:"word",name:"形容词/副词比较级和最高级★",freq:3,formula:"比较级：-er / more + adj\n最高级：-est / most + adj\n比较级 + than... / the + 最高级 + of/in...",desc:"规则变化：①一般加er/est ②e结尾加r/st ③辅+元+辅双写加er/est ④多音节前加more/most ⑤辅音+y变i加er/est。不规则：good/well→better→best; bad/badly→worse→worst; many/much→more→most; little→less→least; far→farther/further→farthest/furthest。",warn:"<b>易错</b>：①比较级前不加the（但\"the+比较级，the+比较级\"除外）②比较对象要一致：The weather in Beijing is colder than <u>that in</u> Guangzhou.（用that代替weather避免重复）③as...as之间用原级：He is <u>as tall as</u> his father.（not so/as...as表示不如）④比较级+and+比较级=越来越…：more and more beautiful。",tip:"<b>常用句型</b>：one of the + 最高级 + 复数名词（最…之一）。Who/Which is + 比较级, A or B?",method:"<b>常见题型</b>：填写比较级最高级形式 / 句型转换 / 语境选择。",ex:"She is <u>taller than</u> her sister.\nThis is <u>the most beautiful</u> park in the city.\n<u>The harder</u> you work, <u>the luckier</u> you get.",tags:["比较级","最高级","than","as...as"]},
+{ch:"非谓语动词",cat:"word",name:"动词不定式 to do★",freq:3,formula:"做宾语：want/decide/hope/plan/agree + to do\n做目的状语：I came here to see you.\n做宾补：ask/tell/want/invite sb to do\ntoo...to / enough to / It's adj to do",desc:"特殊：①make/let/have sb <u>do</u> sth（使役动词后省to）②see/hear/watch sb <u>do</u> sth（感官动词后省to，表全过程）/ see sb <u>doing</u>（表正在进行）③would like to do / used to do。",warn:"<b>易错</b>：make/let/have后面用原形不加to！I'll have him <u>call</u> you.（对）。但在被动语态中to要还原：He was made <u>to clean</u> the room. It takes sb time <u>to do</u> sth.（花时间做某事→后面一定是to do）。",tip:"",method:"<b>常见题型</b>：语法选择/填空中判断to do/doing/do原形。",ex:"He decided <u>to study</u> abroad.\nMy mother asked me <u>to clean</u> my room.\nThe teacher made us <u>practice</u> speaking English.",tags:["不定式","to do","使役动词","感官动词"]},
+{ch:"非谓语动词",cat:"word",name:"动名词 V-ing★",freq:3,formula:"做宾语：enjoy/finish/mind/practice/keep/suggest/avoid/consider + doing\n介词后 + doing：be good at doing / look forward to doing\n做主语：Reading is fun.",desc:"常考动词+doing搭配：enjoy doing享受、finish doing完成、mind doing介意、practice doing练习、keep doing持续、give up doing放弃、can't help doing忍不住、feel like doing想要、be worth doing值得、be busy doing忙于、spend time (in) doing花时间做。",warn:"<b>超级易错</b>：①to是介词（不是不定式）的情况→后面加doing！look forward to <u>doing</u>（期待做）/ be used to <u>doing</u>（习惯做，区分used to do过去常常做）/ pay attention to <u>doing</u> / prefer doing to doing / devote...to doing。②有些动词既能接to do又能接doing但意思不同：stop to do（停下来去做另一件事）vs stop doing（停止正在做的事）；remember/forget to do（记得/忘记去做）vs remember/forget doing（记得/忘记做过了）；try to do（努力做）vs try doing（尝试做）。",tip:"<b>口诀</b>：\"完成实践值得忙(finish/practice/be worth/be busy)，继续保持莫放弃(keep/give up)，喜欢介意别逃避(enjoy/mind/avoid)，考虑建议不可离(consider/suggest)\"——后面都加doing。",method:"<b>中考高频考点</b>：to do vs doing辨析、介词后加doing。",ex:"She enjoys <u>reading</u> novels.\nI look forward to <u>seeing</u> you.\nStop <u>talking</u>! (停止说话) vs Stop <u>to talk</u>. (停下来去说话)",tags:["动名词","doing","stop","remember"]},
+{ch:"词汇辨析",cat:"word",name:"常考词汇辨析★",freq:3,formula:"spend/take/cost/pay 花费\nborrow/lend/keep 借\nspeak/say/tell/talk 说\nbring/take/carry/fetch 拿",desc:"<b>花费四词</b>：sb spend time/money (in) doing / on sth（人做主语）。It takes sb time to do sth（it做主语）。sth cost sb money（物做主语）。sb pay money for sth（人做主语）。<b>借三词</b>：borrow…from（从…借来→非延续）→keep（借了多久→延续）。lend…to（借给→非延续）。<b>说四词</b>：speak+语言、say+内容、tell sb sth/tell sb to do、talk to/with/about。",warn:"<b>易错</b>：spend后面doing（不是to do！）。cost的过去式还是cost（不规则）。borrow和lend不能与for+时间段连用（非延续性），要改用keep。I have <u>kept</u> the book for two weeks.（不能说 have borrowed for two weeks）",tip:"",method:"<b>年年考</b>：通常在完形填空和语法选择中出现。",ex:"She <u>spent</u> two hours <u>doing</u> homework.\nIt <u>took</u> me an hour <u>to</u> finish it.\nThe book <u>cost</u> me 50 yuan.\nI <u>paid</u> 50 yuan <u>for</u> the book.",tags:["花费","借","辨析"]},
+{ch:"词汇辨析",cat:"word",name:"易混词组★",freq:3,formula:"used to do 过去常常做\nbe used to doing 习惯于做\nbe used to do 被用来做\n\nso...that 如此…以至于\nsuch...that 如此…以至于(修饰名词)",desc:"更多高频辨析：①a number of+复数（许多，谓语复数）vs the number of+复数（…的数量，谓语单数）②a little/a few（有一些，肯定）vs little/few（几乎没有，否定）③another/other/the other/others/the others ④each/every（each强调个体可做主语宾语，every只做定语）。",warn:"<b>易错</b>：used to do是\"过去常常\"表示现在不了：I <u>used to</u> get up late, but now I get up early. be/get used to doing是\"习惯于\"：I <u>am used to getting</u> up early now.",tip:"<b>another/other辨析</b>：another+单数（三者及以上的另一个）；the other+单数（两者中的另一个）；other+复数=others（其他的一些）；the other+复数=the others（其余所有的）。",method:"",ex:"I <u>used to</u> play games, but now I study hard.\nShe <u>is used to living</u> alone.\nWood <u>is used to make</u> paper.",tags:["used to","another","other","a number of"]},
+{ch:"构词法",cat:"word",name:"常考构词法",freq:2,formula:"前缀：un-/im-/dis- 表否定\n后缀：-ful/-less/-ly/-ness/-tion/-ment\n合成词：something/anything/everyone",desc:"常考转换：①名词→形容词：-ful(careful/helpful), -less(careless/homeless), -y(cloudy/rainy/snowy), -ous(dangerous/famous) ②动词→名词：-tion(education/invention), -ment(development/agreement), -er/-or(teacher/inventor) ③形容词→副词：-ly(quickly/happily) ④形容词→名词：-ness(happiness/kindness/illness)。",warn:"<b>易错</b>：happy→happily（y变i加ly）；true→truly（去e加ly）；possible→possibly。careful→carefully（别漏了l）。有些-ly结尾的词是形容词不是副词：friendly/lovely/lonely/lively。",tip:"<b>中考语法填空必考</b>：给出词根要求变形。如：give(发明)→inventor(发明家)→invention(发明)。",method:"",ex:"China is a <u>developing</u> country. (develop→developing)\nThe story is very <u>interesting</u>. (interest→interesting)\nHe finished the work <u>successfully</u>. (success→successful→successfully)",tags:["构词法","前缀","后缀","词性转换"]},
+
+// ===== 阅读技巧 =====
+{ch:"阅读理解",cat:"read",name:"细节理解题",freq:3,formula:"题型：根据文章回答who/what/when/where/why/how\n方法：定位关键词→回原文找对应信息→比对选项",desc:"做题步骤：①先看题目（带着问题读文章）②划出题目中的关键词 ③在原文中找到对应句子 ④将选项与原文信息对比。",warn:"<b>易错</b>：注意同义替换（原文用一个词，选项用近义词表述）。注意否定词和范围词（all/every/never/always等绝对词往往是错误选项）。注意时间/数字/人物的对应关系不要张冠李戴。",tip:"<b>技巧</b>：正确选项通常是原文的同义改写，而不是原文原话。选项中出现过于绝对的词（all/every/never/always/only）通常是干扰项。",method:"",tags:["细节理解","定位","关键词"]},
+{ch:"阅读理解",cat:"read",name:"主旨大意题",freq:2,formula:"题型：What is the main idea? / The best title is...\n方法：看首尾段+每段首句→归纳中心",desc:"文章主旨通常在首段或末段。每段首句往往是该段中心句。标题要简洁概括全文而非某一细节。",warn:"<b>易错</b>：不要选只涵盖部分内容的选项（太窄）。也不要选超出文章范围的选项（太宽）。",tip:"<b>技巧</b>：如果文章是议论文→找论点。记叙文→概括事件和启示。说明文→找说明对象和特点。",method:"",tags:["主旨","标题","中心句"]},
+{ch:"阅读理解",cat:"read",name:"推理判断·词义猜测",freq:2,formula:"推理题：We can infer/learn that...\n词义题：The underlined word means...\n方法：结合上下文语境推断",desc:"推理题要基于原文信息进行合理推断（不能凭空想象）。词义猜测利用上下文线索：①同义/反义词 ②定义解释 ③举例 ④因果关系 ⑤前后文语境。",warn:"<b>易错</b>：推理题正确答案不会在原文中直接出现（那是细节题）。但也不能过度推断。词义猜测不要只看词本身→一定要看上下文。",tip:"<b>猜词技巧</b>：看转折词（but/however/although后面意思相反）。看因果（because/so/therefore）。看举例（for example/such as后面的例子暗示含义）。",method:"",tags:["推理","词义猜测","上下文"]},
+{ch:"完形填空",cat:"read",name:"完形填空技巧★",freq:3,formula:"步骤：①通读全文把握大意 ②逐题选择（注意上下文）③回填检查",desc:"完形填空考察：①词义辨析（近义词选择）②语法知识（时态/从句/固定搭配）③逻辑关系（因果/转折/并列）④篇章理解（整体语境）。",warn:"<b>易错</b>：不能只看空格所在句子→要看前后句子的逻辑关系。转折词（but/however）后面意思要反转。",tip:"<b>技巧</b>：①先跳过难题做简单的→再回头做难的 ②利用固定搭配排除选项 ③注意复现（文章中重复出现的词/概念）④利用文章首尾句（通常没有空格，包含重要信息）。",method:"",tags:["完形填空","上下文","逻辑"]},
+
+// ===== 写作 =====
+{ch:"写作模板",cat:"writ",name:"书信/邮件格式★",freq:3,formula:"Dear...,\n  I'm writing to... (目的)\n  Firstly,... Secondly,... Besides,...\n  I'm looking forward to your reply.\nYours,\nLi Hua",desc:"开头表明写信目的→中间分点展开→结尾表达期待/祝愿。邮件格式和书信类似。注意人称（给谁写的→用you称呼对方）。",warn:"<b>易错</b>：不要忘记称呼(Dear...)和结尾(Yours,...)。人名首字母大写。段首要缩进。",tip:"",method:"",tags:["书信","邮件","格式"]},
+{ch:"写作模板",cat:"writ",name:"开头万能句型★",freq:3,formula:"话题引入：Nowadays, ... has become increasingly important.\n经历引入：I still remember the day when...\n观点引入：In my opinion, / I think that...\n问题引入：With the development of..., more and more people...",desc:"好开头标准：简洁（1-2句）、点题、引出下文。",warn:"<b>易错</b>：不要用中式英语。不要开头太长。",tip:"<b>高分开头</b>：用一个具体场景/问题引入比用\"Nowadays\"更好。如 Have you ever thought about...? / It was a sunny day when...",method:"",ex:"Nowadays, protecting the environment <u>has become</u> an important task for everyone.",tags:["开头","万能句"]},
+{ch:"写作模板",cat:"writ",name:"中间展开句型★",freq:3,formula:"给建议：I think we should... / It's a good idea to... / Why not...? / How about doing...?\n表因果：because / so / therefore / as a result\n表递进：What's more / Besides / In addition / Moreover\n表转折：However / Although / On the other hand\n举例子：For example / such as / like",desc:"中间部分要分点（firstly/secondly/finally），每点1-2句，有论点有论据。",warn:"<b>易错</b>：不要全篇只用and/but/so连接→要用丰富的连接词。不要只写简单句→适当用从句（宾语从句/定语从句/状语从句）提高档次。",tip:"<b>高分技巧</b>：用1-2个复合句（从句）+ 合适的连接词 + 多样的句式开头（不要每句都是I开头）。",method:"",ex:"First of all, we should... Besides, it would be better if we could... What's more,...",tags:["展开","连接词","建议"]},
+{ch:"写作模板",cat:"writ",name:"结尾万能句型★",freq:3,formula:"总结：In a word / All in all / In conclusion\n呼吁：Let's try our best to... / It's time for us to...\n希望：I hope that... / I believe that...\n期待回复：I'm looking forward to your reply/hearing from you.",desc:"好结尾：简洁有力，总结全文或升华主题。",warn:"<b>易错</b>：不要引入新的话题。不要太长（1-2句即可）。looking forward to后面加doing不是to do！",tip:"",method:"",ex:"All in all, I believe that if everyone does their part, our city will become more beautiful.",tags:["结尾","总结","希望"]},
+{ch:"写作模板",cat:"writ",name:"常考话题模板★",freq:3,formula:"建议信/邀请信/感谢信/介绍类/看图写作/话题讨论",desc:"<b>建议信</b>：I'm glad to hear... Here are my suggestions. First... Second... I hope my advice will help you. <b>邀请信</b>：I'm writing to invite you to... We'll meet at... I'm sure you'll have a great time. <b>介绍类</b>（介绍城市/学校/节日）：...is located in... It is famous for... I'd like to recommend... <b>话题讨论</b>（利弊/观点）：Some people think...while others believe... In my opinion... <b>看图写作</b>：先描述图片内容→分析原因/问题→提出建议/感想。",warn:"<b>易错</b>：看清字数要求（通常80-100词）。不要偏题。不要出现真实姓名和学校名。时态根据题目要求选择。书写要工整！",tip:"<b>高分秘诀</b>：①卷面整洁 ②无语法错误 ③用2-3个高级词汇/句型 ④逻辑清晰分段写 ⑤字数合适（不少不多）。",method:"<b>广州中考作文评分</b>：内容（切题完整）+ 语言（语法正确、词汇丰富）+ 结构（连贯有逻辑）+ 书写（整洁美观）。",tags:["作文模板","建议信","邀请信","高分"]},
+{ch:"写作模板",cat:"writ",name:"高分词汇替换★",freq:2,formula:"good → great/excellent/wonderful/amazing\nlike → be fond of/be interested in/enjoy\nthink → believe/consider/hold the view that\nvery → extremely/quite/rather/incredibly\nimportant → essential/vital/significant/crucial",desc:"更多替换：want to → would like to / be eager to。many → a large number of / quite a few。because → owing to / due to / thanks to。but → however / nevertheless。so → therefore / as a result / consequently。must → be supposed to / it is necessary to。can → be able to / have the ability to。",warn:"<b>易错</b>：高级词汇不要堆砌→自然使用1-3个即可。不确定的词不要用→用错不如不用。",tip:"<b>黄金法则</b>：简单句写正确 &gt; 复杂句写错误。保证正确的前提下再追求高级。",method:"",ex:"普通：I think English is very important.\n高分：I <u>firmly believe</u> that English is <u>of great importance</u> in our daily life.",tags:["高分词汇","替换","高级表达"]},
+];
+
+const PBANNERS={
+"八大时态":[{cat:"gram",text:"★核心中的核心★ 八大时态是英语语法的骨架。现在完成时是广州中考最高频考点（since/for/been to/gone to/非延续转化）"}],
+"被动语态":[{cat:"gram",text:"be + done 五种时态形式 + 主动变被动步骤。注意不及物动词没有被动语态"}],
+"三大从句":[{cat:"gram",text:"★年年必考★ 宾语从句（陈述语序+主过从过）/ 定语从句（who/which/that）/ 状语从句（主将从现！）"}],
+"重点句型":[{cat:"gram",text:"there be / it形式主语 / too...to / enough to / so...that互换 / 感叹句 / 反意疑问句 / 主将从现"}],
+"比较级与最高级":[{cat:"word",text:"规则变化+不规则变化 + as...as / 比较级+than / the+最高级+of/in + the+比较级,the+比较级"}],
+"非谓语动词":[{cat:"word",text:"★超高频★ to do vs doing vs do原形的选择。背熟接doing的动词 + 使役感官动词后省to + 介词后doing"}],
+"词汇辨析":[{cat:"word",text:"花费四词(spend/take/cost/pay) + used to三种 + another/other系列 + 借的三词 + 说的四词"}],
+"构词法":[{cat:"word",text:"语法填空必考题型：给词根写正确形式。掌握常用前缀后缀和词性转换规则"}],
+"阅读理解":[{cat:"read",text:"细节题（定位关键词）+ 主旨题（首尾段+段首句）+ 推理题（基于原文合理推断）+ 词义猜测（上下文语境）"}],
+"完形填空":[{cat:"read",text:"通读→逐题→回检。重点看上下文逻辑关系和固定搭配。转折词后意思反转"}],
+"写作模板":[{cat:"writ",text:"★背熟模板 + 替换高级词汇 + 保证语法正确 + 卷面整洁 = 高分作文★ 常考：建议信/邀请信/话题讨论"}],
+};
+
+const CHAPTERS=["全部","八大时态","被动语态","三大从句","重点句型","比较级与最高级","非谓语动词","词汇辨析","构词法","阅读理解","完形填空","写作模板"];
+const CAT_LABELS={gram:"语法",word:"词法",read:"阅读",writ:"写作"};
+const FREQ_LABELS={3:"每年必考",2:"常考",1:"偶考"};
+let curCh="全部",curCat="all",openItems=new Set();
+function getFiltered(){let d=DATA;if(curCh!=="全部")d=d.filter(x=>x.ch===curCh);if(curCat!=="all")d=d.filter(x=>x.cat===curCat);return d}
+function render(){
+  const items=getFiltered();
+  const grouped={};items.forEach(x=>{if(!grouped[x.ch])grouped[x.ch]=[];grouped[x.ch].push(x)});
+  const chOrder=CHAPTERS.slice(1);
+  const chEmoji={"八大时态":"⏰","被动语态":"🔄","三大从句":"🔗","重点句型":"⭐","比较级与最高级":"📊","非谓语动词":"📝","词汇辨析":"🔤","构词法":"🧩","阅读理解":"📖","完形填空":"📋","写作模板":"✍️"};
+  const gc=items.filter(x=>x.cat==='gram').length,wc=items.filter(x=>x.cat==='word').length,rc=items.filter(x=>x.cat==='read').length,wrc=items.filter(x=>x.cat==='writ').length;
+  let tl='';
+  chOrder.forEach(ch=>{
+    if(!grouped[ch])return;
+    let bn='';if(PBANNERS[ch]){const bs=curCat==='all'?PBANNERS[ch]:PBANNERS[ch].filter(b=>b.cat===curCat);bn=bs.map(b=>`<div class="pbanner ${b.cat}">${b.text}</div>`).join('')}
+    tl+=`<div class="era"><div class="era-title">${chEmoji[ch]||''} ${ch}<div class="era-line"></div></div>${bn}`;
+    grouped[ch].forEach(ev=>{
+      const id=ch+ev.name,o=openItems.has(id);
+      tl+=`<div class="evt ${o?'open':''}" data-toggle="${id}"><div class="evt-bar ${ev.cat}"></div><div class="evt-body"><div class="evt-top"><span class="evt-freq f${ev.freq}">${FREQ_LABELS[ev.freq]}</span><span class="evt-cat ${ev.cat}">${CAT_LABELS[ev.cat]}</span></div><div class="evt-name">${ev.name}</div><div class="evt-detail"><div class="formula-box">${ev.formula.replace(/\n/g,'<br>')}</div>${ev.ex?`<div class="ex-box">${ev.ex.replace(/\n/g,'<br>')}</div>`:''}<div class="evt-desc">${ev.desc}</div>${ev.warn?`<div class="evt-warn">${ev.warn}</div>`:''}${ev.tip?`<div class="evt-tip">${ev.tip}</div>`:''}${ev.method?`<div class="evt-method">${ev.method}</div>`:''}<div class="evt-tags">${ev.tags.map(t=>`<span class="evt-tag">${t}</span>`).join('')}</div></div></div></div>`;
+    });tl+=`</div>`;
+  });
+  document.getElementById('app').innerHTML=`
+    <div class="hd"><div class="hd-sub">广州中考 · 英语必备</div><div class="hd-title">英语<span>四线</span>知识图谱</div><div class="hd-desc">语法·词法·阅读·写作<br>${DATA.length}个知识点 · 语法+例句+易错+模板</div>
+    <div class="legend"><div class="legend-item"><div class="legend-dot" style="background:#7B50F2"></div><span style="color:rgba(255,255,255,.7)">语法</span></div><div class="legend-item"><div class="legend-dot" style="background:#2E86DE"></div><span style="color:rgba(255,255,255,.7)">词法</span></div><div class="legend-item"><div class="legend-dot" style="background:#27AE60"></div><span style="color:rgba(255,255,255,.7)">阅读</span></div><div class="legend-item"><div class="legend-dot" style="background:#F39C12"></div><span style="color:rgba(255,255,255,.7)">写作</span></div></div></div>
+    <div class="periods">${CHAPTERS.map(c=>`<button class="per-btn ${curCh===c?'on':''}" data-ch="${c}">${c}</button>`).join('')}</div>
+    <div class="filters"><div class="fil ${curCat==='all'?'on-all':''}" data-cat="all">全部</div><div class="fil ${curCat==='gram'?'on-gram':''}" data-cat="gram">🟣语法</div><div class="fil ${curCat==='word'?'on-word':''}" data-cat="word">🔵词法</div><div class="fil ${curCat==='read'?'on-read':''}" data-cat="read">🟢阅读</div><div class="fil ${curCat==='writ'?'on-writ':''}" data-cat="writ">🟡写作</div></div>
+    <div class="stats"><span>共<span class="stat-num">${items.length}</span>点</span><span>语法<span class="stat-num">${gc}</span></span><span>词法<span class="stat-num">${wc}</span></span><span>阅读<span class="stat-num">${rc}</span></span><span>写作<span class="stat-num">${wrc}</span></span></div>
+    <div class="timeline">${tl}</div>
+    <div class="bottom">广州中考英语 · ${DATA.length}个知识点 · 四线梳理</div>`;
+  bindEvents();
+}
+function bindEvents(){
+  document.querySelectorAll('[data-ch]').forEach(el=>el.onclick=function(){curCh=this.dataset.ch;render()});
+  document.querySelectorAll('[data-cat]').forEach(el=>el.onclick=function(){curCat=this.dataset.cat;render()});
+  document.querySelectorAll('[data-toggle]').forEach(el=>el.onclick=function(){const id=this.dataset.toggle;if(openItems.has(id))openItems.delete(id);else openItems.add(id);this.classList.toggle('open')});
+}
+render();
+</script>
+</body>
+</html>

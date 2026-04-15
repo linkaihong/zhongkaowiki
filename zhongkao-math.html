@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>广州中考 · 数学四线知识图谱</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans SC',-apple-system,sans-serif;background:#f8f9fc;color:#2c2c2c;-webkit-font-smoothing:antialiased}
+.app{max-width:430px;margin:0 auto;min-height:100vh}
+@keyframes su{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+
+.hd{padding:54px 20px 20px;background:linear-gradient(165deg,#0d1b3e 0%,#1a2f6e 50%,#2748a8 100%);color:#fff;position:relative;overflow:hidden}
+.hd::before{content:'';position:absolute;top:-60px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(74,140,255,.2),transparent 70%)}
+.hd-sub{font-size:10px;color:rgba(255,255,255,.45);font-weight:500;letter-spacing:2px}
+.hd-title{font-family:'Noto Serif SC',serif;font-size:26px;font-weight:900;margin-top:6px;line-height:1.25}
+.hd-title span{color:#5BA3FF}
+.hd-desc{font-size:12px;color:rgba(255,255,255,.5);margin-top:8px;line-height:1.5}
+.legend{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600}
+.legend-dot{width:10px;height:10px;border-radius:3px}
+
+.periods{display:flex;gap:6px;padding:14px 20px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.periods::-webkit-scrollbar{display:none}
+.per-btn{padding:6px 14px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid #dde;font-family:inherit;background:#fff;color:#888;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.per-btn:active{transform:scale(.96)}
+.per-btn.on{background:#1a2f6e;color:#fff;border-color:#1a2f6e}
+
+.filters{display:flex;gap:0;padding:0 20px;margin-bottom:6px}
+.fil{flex:1;text-align:center;padding:10px 0;font-size:11px;font-weight:700;cursor:pointer;border-bottom:2.5px solid transparent;color:#aaa;transition:all .15s}
+.fil:active{opacity:.7}
+.fil.on-all{color:#1a2f6e;border-color:#1a2f6e}
+.fil.on-alg{color:#E05555;border-color:#E05555}
+.fil.on-func{color:#2E86DE;border-color:#2E86DE}
+.fil.on-geo{color:#27AE60;border-color:#27AE60}
+.fil.on-stat{color:#F39C12;border-color:#F39C12}
+
+.stats{display:flex;gap:7px;padding:6px 20px 8px;font-size:10px;color:#aaa;font-weight:500;flex-wrap:wrap}
+.stat-num{font-weight:800;color:#666}
+
+.pbanner{margin:6px 20px 10px;padding:9px 14px;border-radius:10px;font-size:11px;font-weight:600;line-height:1.55}
+.pbanner.alg{background:#E0555508;border-left:3px solid #E05555;color:#993333}
+.pbanner.func{background:#2E86DE08;border-left:3px solid #2E86DE;color:#1a5276}
+.pbanner.geo{background:#27AE6008;border-left:3px solid #27AE60;color:#1a6b3c}
+.pbanner.stat{background:#F39C1208;border-left:3px solid #F39C12;color:#8a6d10}
+
+.timeline{padding:0 20px 40px}
+.era{margin-bottom:20px}
+.era-title{font-family:'Noto Serif SC',serif;font-size:15px;font-weight:900;color:#1a2f6e;margin-bottom:8px;padding-left:2px;display:flex;align-items:center;gap:8px}
+.era-line{flex:1;height:1px;background:linear-gradient(to right,#ccd,transparent)}
+
+.evt{display:flex;gap:0;margin-bottom:4px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,.04);transition:all .15s;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.02)}
+.evt:active{transform:scale(.985)}
+.evt.open{box-shadow:0 2px 12px rgba(0,0,0,.06);border-color:rgba(0,0,0,.08)}
+.evt-bar{width:4px;flex-shrink:0}
+.evt-bar.alg{background:#E05555}.evt-bar.func{background:#2E86DE}.evt-bar.geo{background:#27AE60}.evt-bar.stat{background:#F39C12}
+.evt-body{flex:1;padding:11px 13px}
+.evt-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.evt-freq{font-size:9px;font-weight:800;padding:1px 6px;border-radius:99px}
+.evt-freq.f3{background:#D4380D10;color:#D4380D}
+.evt-freq.f2{background:#E4A54115;color:#B8860B}
+.evt-freq.f1{background:#eee;color:#999}
+.evt-cat{font-size:8px;font-weight:700;padding:1px 6px;border-radius:99px}
+.evt-cat.alg{background:#E0555512;color:#E05555}.evt-cat.func{background:#2E86DE12;color:#2E86DE}.evt-cat.geo{background:#27AE6012;color:#27AE60}.evt-cat.stat{background:#F39C1212;color:#F39C12}
+.evt-name{font-size:13px;font-weight:700;margin-top:3px;line-height:1.35}
+.evt-detail{display:none;margin-top:8px;animation:fi .25s}
+.evt.open .evt-detail{display:block}
+
+.formula-box{margin:6px 0;padding:10px 12px;border-radius:9px;background:#f0f4ff;font-size:15px;font-weight:800;color:#1a2f6e;letter-spacing:.3px;line-height:1.5;word-break:break-all}
+.evt-desc{font-size:11.5px;color:#777;line-height:1.75;margin-top:6px}
+.evt-warn{font-size:11px;margin-top:7px;padding:7px 10px;border-radius:8px;background:#fff5f5;color:#c0392b;line-height:1.6;font-weight:500}
+.evt-warn b{font-weight:700}
+.evt-tip{font-size:11px;margin-top:5px;padding:7px 10px;border-radius:8px;background:#f0faf0;color:#27713a;line-height:1.6;font-weight:500}
+.evt-tip b{font-weight:700}
+.evt-method{font-size:11px;margin-top:5px;padding:7px 10px;border-radius:8px;background:#f8f6f0;color:#666;line-height:1.6;font-weight:500}
+.evt-method b{font-weight:700;color:#333}
+.evt-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
+.evt-tag{font-size:9px;font-weight:600;padding:2px 8px;border-radius:99px;background:#f0eff5;color:#888}
+.bottom{text-align:center;padding:0 20px 40px;font-size:10px;color:#ccc}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+// cat: alg=代数 func=函数 geo=几何 stat=统计概率
+// ch: chapter group name
+// freq: 3=每年必考 2=常考 1=偶尔考
+// formula: main formula display
+// desc: detailed explanation & conditions
+// warn: 易错点/陷阱
+// tip: 解题技巧
+// method: 常见题型/方法
+
+const DATA=[
+// ============ 数与式 ============
+{ch:"数与式",cat:"alg",name:"实数分类",freq:1,formula:"有理数（整数+分数）∪ 无理数 = 实数",desc:"整数：正整数/0/负整数。分数包含有限小数和无限循环小数。无理数是无限不循环小数（如√2、π）。",warn:"<b>易错</b>：π是无理数不是有理数！3.14是有理数（有限小数），π≈3.14159…是无理数。",tip:"",method:"",tags:["实数","无理数","有理数"]},
+{ch:"数与式",cat:"alg",name:"绝对值",freq:2,formula:"|a| = a（a≥0）或 |a| = −a（a<0）",desc:"|a| ≥ 0 恒成立。|a| 表示数轴上 a 到原点的距离。|a−b| 表示 a 与 b 之间的距离。",warn:"<b>易错</b>：|−3| = 3，不是−3。|a| = −a 时 a≤0（不仅是a<0，a=0也成立）。",tip:"<b>技巧</b>：含绝对值方程/不等式 → 分类讨论去绝对值（分 ≥0 和 <0 两种情况）。",method:"",tags:["绝对值","分类讨论"]},
+{ch:"数与式",cat:"alg",name:"平方根与立方根",freq:2,formula:"√a（a≥0）表示a的算术平方根（≥0）\n±√a 为 a 的平方根 · ³√a 为 a 的立方根",desc:"正数有两个平方根（互为相反数），0的平方根是0，负数没有平方根。任何实数都有唯一的立方根。",warn:"<b>易错</b>：√4 = 2（不是±2）。±√4 = ±2。√ 符号只表示非负的那个根。",tip:"",method:"",tags:["平方根","算术平方根","立方根"]},
+{ch:"数与式",cat:"alg",name:"科学记数法",freq:1,formula:"a × 10ⁿ（1 ≤ |a| < 10）",desc:"大数：302000 = 3.02×10⁵（小数点左移5位）。小数：0.00056 = 5.6×10⁻⁴（小数点右移4位）。",warn:"<b>易错</b>：n的值 = 小数点移动位数。大数n为正，小数n为负。a必须满足1≤|a|<10。",tip:"",method:"",tags:["科学记数法"]},
+{ch:"数与式",cat:"alg",name:"整式运算·乘法公式",freq:3,formula:"(a+b)(a−b) = a²−b²\n(a±b)² = a² ± 2ab + b²",desc:"平方差公式：两数和×两数差 = 两数的平方差。完全平方公式：首平方±2倍乘积+末平方。",warn:"<b>易错</b>：(a+b)² ≠ a²+b²，漏掉了中间项2ab！(a−b)² = a²−2ab+b²，中间项为负。(−a+b)² = (b−a)² = a²−2ab+b²。",tip:"<b>技巧</b>：看到 a²−b² 想到因式分解为 (a+b)(a−b)。看到 a²±2ab+b² 想到 (a±b)²。",method:"",tags:["乘法公式","平方差","完全平方"]},
+{ch:"数与式",cat:"alg",name:"因式分解",freq:3,formula:"提公因式 → 公式法（平方差/完全平方）→ 十字相乘",desc:"步骤：①先看有没有公因式可提取 ②再看能否用公式（平方差/完全平方）③最后考虑十字相乘。结果必须分解到不能再分解为止。",warn:"<b>易错</b>：分解不彻底。如 x⁴−1 = (x²+1)(x²−1) = (x²+1)(x+1)(x−1)，要分到底。忘记提公因式：2x²−8 = 2(x²−4) = 2(x+2)(x−2)。",tip:"<b>口诀</b>：一提（公因式）二套（公式）三分组（十字相乘）。",method:"<b>常见题型</b>：直接因式分解 / 利用因式分解求值 / 因式分解解方程。",tags:["因式分解","提公因式","十字相乘"]},
+{ch:"数与式",cat:"alg",name:"分式",freq:2,formula:"分式有意义：分母 ≠ 0\n分式值为0：分子=0 且 分母≠0",desc:"分式运算规则与分数相同。通分→运算→约分。分式方程需要检验（增根使分母=0）。",warn:"<b>易错</b>：分式值为0时忘记检查分母≠0。约分时分子分母都要约（不能只约一个）。",tip:"",method:"",tags:["分式","增根","验根"]},
+{ch:"数与式",cat:"alg",name:"二次根式",freq:2,formula:"√a（a≥0）· √(a²) = |a|\n√a · √b = √(ab)（a≥0,b≥0）",desc:"最简根式：被开方数不含能开得尽的因式，不含分母。化简步骤：先把被开方数分解因式。",warn:"<b>易错</b>：√(a²) = |a|（不是a！当a<0时结果不同）。√4 × √9 = √36 = 6，不是 √(4×9)=√36=6（结果一样但过程要对）。分母有根号要有理化。",tip:"",method:"",tags:["二次根式","有理化"]},
+
+// ============ 方程与不等式 ============
+{ch:"方程与不等式",cat:"alg",name:"一元一次方程",freq:1,formula:"ax + b = 0（a≠0）→ x = −b/a",desc:"解法：去分母→去括号→移项→合并同类项→系数化为1。",warn:"<b>易错</b>：去分母时每一项都要乘，不能漏项。移项要变号。",tip:"",method:"<b>应用题</b>：设未知数→列方程→解方程→验证→作答。一定要检验是否符合实际意义。",tags:["一元一次方程","应用题"]},
+{ch:"方程与不等式",cat:"alg",name:"一元二次方程",freq:3,formula:"ax² + bx + c = 0（a≠0）\n求根公式：x = (−b ± √Δ) / (2a)\nΔ = b² − 4ac",desc:"三种解法：①直接开平方法 ②配方法 ③公式法 ④因式分解法（最常用）。Δ>0 两个不等实根；Δ=0 两个相等实根；Δ<0 无实数根。",warn:"<b>易错</b>：忘记 a≠0 的前提！用公式法时Δ算错（特别是b为负数时b²容易算错符号）。因式分解法只适用于容易分解的情况。",tip:"<b>优先顺序</b>：先看能否因式分解 → 不能则用公式法。配方法考试很少直接考但要会用。",method:"<b>常见题型</b>：求根/求参数取值范围（利用Δ）/根与系数关系（韦达定理）/实际应用题。",tags:["一元二次方程","判别式","求根公式"]},
+{ch:"方程与不等式",cat:"alg",name:"韦达定理（根与系数关系）",freq:2,formula:"x₁ + x₂ = −b/a\nx₁ · x₂ = c/a",desc:"已知两根之和与积，可以反推方程：x² − (x₁+x₂)x + x₁·x₂ = 0。也可以由两根求含根的代数式。",warn:"<b>易错</b>：使用韦达定理的前提是Δ≥0（方程有实数根）。不要忘记先验证Δ≥0。",tip:"<b>技巧</b>：求 x₁²+x₂² = (x₁+x₂)² − 2x₁x₂。求 |x₁−x₂| = √[(x₁+x₂)²−4x₁x₂]。",method:"",tags:["韦达定理","根与系数"]},
+{ch:"方程与不等式",cat:"alg",name:"分式方程",freq:2,formula:"解法：去分母 → 转化为整式方程 → 解方程 → 验根！",desc:"去分母即两边同乘最小公分母。解出结果后必须代入原方程检验——使分母为0的根是增根，必须舍去。",warn:"<b>易错</b>：忘记验根！增根一定要排除。验根方法：把解代入最小公分母，看是否=0。",tip:"",method:"<b>常见题型</b>：解分式方程 / 已知方程有增根求参数值。",tags:["分式方程","验根","增根"]},
+{ch:"方程与不等式",cat:"alg",name:"一元一次不等式（组）",freq:2,formula:"不等式性质：两边同乘/除负数→变号！\n组解口诀：同大取大 同小取小 大小小大取中间 大大小小无解",desc:"解法与解方程类似，关键区别：乘除负数要变号。不等式组取交集。",warn:"<b>易错</b>：变号！乘以−1时忘记改变不等号方向，这是最高频错误。",tip:"<b>技巧</b>：画数轴标出每个不等式的解集，取交集部分就是答案。",method:"<b>常见题型</b>：解不等式组 / 含参不等式求参数范围 / 实际应用（利润、成本等限制条件）。",tags:["不等式","变号","数轴"]},
+{ch:"方程与不等式",cat:"alg",name:"二元一次方程组",freq:1,formula:"消元法：代入消元 / 加减消元",desc:"两个方程两个未知数。消去一个未知数→变为一元一次方程→求解→回代求另一个。",warn:"<b>易错</b>：代入消元时代错了方程。加减消元时忘记两边同时操作。",tip:"",method:"",tags:["方程组","消元"]},
+
+// ============ 函数 ============
+{ch:"函数基础",cat:"func",name:"函数概念·自变量取值范围",freq:1,formula:"y = f(x)，每个x对应唯一的y",desc:"自变量取值范围：①整式→全体实数 ②分式→分母≠0 ③根式→被开方数≥0 ④实际问题→需考虑实际意义。",warn:"<b>易错</b>：求自变量取值范围时漏掉条件。如 y=√(x−1)/(x−2)，需 x−1≥0 且 x−2≠0，即 x≥1 且 x≠2。",tip:"",method:"",tags:["函数","自变量","定义域"]},
+{ch:"函数基础",cat:"func",name:"正比例函数",freq:1,formula:"y = kx（k≠0）",desc:"图像过原点的直线。k>0经一三象限，y随x增大而增大；k<0经二四象限，y随x增大而减小。|k|越大直线越陡。",warn:"",tip:"",method:"",tags:["正比例函数"]},
+{ch:"函数基础",cat:"func",name:"一次函数",freq:2,formula:"y = kx + b（k≠0）",desc:"图像为直线。k>0递增，k<0递减。b为y轴截距（与y轴交于(0,b)）。与x轴交于(−b/k, 0)。k相同→平行。",warn:"<b>易错</b>：求与x轴交点要令y=0解方程，不是令x=0。两条直线平行的条件是k相同且b不同。",tip:"<b>技巧</b>：已知两点→待定系数法（代入两点坐标列方程组求k和b）。",method:"<b>常见题型</b>：求解析式 / 判断图像位置 / 求交点 / k和b的符号判断 / 实际问题建模。",tags:["一次函数","待定系数法"]},
+{ch:"函数基础",cat:"func",name:"反比例函数",freq:2,formula:"y = k/x（k≠0）",desc:"图像为双曲线。k>0在一三象限，k<0在二四象限。每个象限内y随x增大而减小（k>0时）。图像关于原点对称。|k|表示矩形面积：过双曲线上任一点向两轴作垂线，与坐标轴围成的矩形面积 = |k|。",warn:"<b>易错</b>：说\"y随x增大而减小\"必须加\"在每个象限内\"。不能笼统说反比例函数递减。x≠0（定义域不包含0）。",tip:"<b>技巧</b>：面积公式 S = |k| 是高频考点。与一次函数交点问题→联立方程组。",method:"<b>常见题型</b>：求k值 / 比较函数值大小 / 面积计算 / 与直线的交点。",tags:["反比例函数","双曲线","面积=|k|"]},
+{ch:"二次函数",cat:"func",name:"二次函数三种形式★",freq:3,formula:"一般式：y = ax² + bx + c（a≠0）\n顶点式：y = a(x−h)² + k\n交点式：y = a(x−x₁)(x−x₂)",desc:"一般式→可直接读出c（y轴截距）。顶点式→可直接读出顶点(h,k)和对称轴x=h。交点式→可直接读出与x轴两交点x₁和x₂。三种形式可以互相转化。",warn:"<b>易错</b>：顶点式中是 (x−h)²，如果顶点为(2,3)则为 y=a(x−2)²+3，不是(x+2)²。交点式只在Δ≥0（有x轴交点）时才能用。",tip:"<b>技巧</b>：看题目给什么信息选什么形式。给顶点→用顶点式；给两个x轴交点→用交点式；给三个点→用一般式。",method:"<b>广州中考必考</b>：几乎每年压轴题都涉及二次函数（22-24分大题）。",tags:["二次函数","一般式","顶点式","交点式"]},
+{ch:"二次函数",cat:"func",name:"二次函数图像性质★",freq:3,formula:"对称轴：x = −b/(2a)\n顶点：(−b/(2a), (4ac−b²)/(4a))\n开口：a>0向上，a<0向下",desc:"a>0图像开口向上，有最低点（最小值）；a<0开口向下，有最高点（最大值）。|a|越大开口越小（越窄）。c是y轴截距（令x=0）。",warn:"<b>易错</b>：对称轴公式x=−b/(2a)，注意负号和除以2a不是2。顶点纵坐标计算容易出错→建议用对称轴代入原式计算。",tip:"<b>系数符号判断</b>：看图→a看开口方向，c看y轴截距正负，b看对称轴（−b/(2a)在y轴左还是右），Δ看与x轴交点个数。",method:"",tags:["对称轴","顶点","开口方向","系数判断"]},
+{ch:"二次函数",cat:"func",name:"二次函数与x轴交点（判别式）★",freq:3,formula:"Δ = b²−4ac\nΔ>0 → 两个交点\nΔ=0 → 一个交点（顶点在x轴上）\nΔ<0 → 无交点",desc:"x轴交点横坐标就是方程 ax²+bx+c=0 的根。交点坐标为 (x₁, 0) 和 (x₂, 0)。两交点之间的距离 = |x₁−x₂| = √Δ/|a|。",warn:"<b>易错</b>：\"图像与x轴有交点\"等价于\"Δ≥0\"（包括等于0只有一个交点的情况）。\"图像与x轴有两个交点\"才是\"Δ>0\"。",tip:"<b>技巧</b>：求与x轴交点→令y=0解方程。求参数取值范围→由题意转化为Δ>0或Δ≥0或Δ<0的不等式。",method:"<b>常见题型</b>：求交点 / 已知交点求参数 / Δ的符号判断 / 含参数时求参数范围。",tags:["判别式","交点","Δ"]},
+{ch:"二次函数",cat:"func",name:"二次函数最值问题★",freq:3,formula:"a>0 → 最小值 y_min = k（在x=h处取得）\na<0 → 最大值 y_max = k（在x=h处取得）",desc:"无限制定义域时：顶点纵坐标即最值。有限制定义域时（如 m≤x≤n）：需比较对称轴与区间的位置关系，最值可能在端点取得。",warn:"<b>易错</b>：闭区间上求最值时，不能只看顶点！如果对称轴不在区间内，最值在端点取得。做题时一定要分对称轴在区间左侧/内部/右侧三种情况讨论。",tip:"<b>技巧</b>：先求对称轴 → 判断是否在给定区间内 → 在区间内则顶点为极值，再比较端点 → 不在区间内则两端点分别代入比较大小。",method:"<b>常见题型</b>：利润最大化问题 / 面积最大化问题 / 存在性问题。",tags:["最值","闭区间","实际应用"]},
+{ch:"二次函数",cat:"func",name:"二次函数与几何综合★",freq:3,formula:"抛物线 + 直线 / 三角形 / 四边形",desc:"综合题常见模式：①在抛物线上找点使三角形面积最大 ②在抛物线上找点使四边形为平行四边形/菱形 ③动点问题（点在抛物线上运动，求面积/周长与x的关系）④存在性问题（是否存在点使某条件成立）。",warn:"<b>易错</b>：存在性问题要先假设存在，列方程求解，验证是否有实数解。没有则\"不存在\"。",tip:"<b>技巧</b>：面积 = 底×高/2。在坐标系中底和高尽量取平行于坐标轴的线段（方便计算长度）。用\"铅垂距离\"法求三角形面积效率更高。",method:"<b>这是广州中考压轴题的核心</b>：函数+几何综合，一般分3-4小问，从易到难。",tags:["压轴题","函数几何综合","存在性"]},
+
+// ============ 几何 ============
+{ch:"三角形",cat:"geo",name:"三角形基本性质",freq:2,formula:"内角和 = 180°\n三边关系：任意两边之和 > 第三边",desc:"外角 = 两个不相邻内角之和。三角形的稳定性（不可变形）。",warn:"<b>易错</b>：三边关系要验证三次（每对都要满足），实际操作中只需验证\"两短边之和 > 最长边\"即可。",tip:"",method:"",tags:["三角形","内角和","三边关系"]},
+{ch:"三角形",cat:"geo",name:"全等三角形判定★",freq:3,formula:"SSS / SAS / ASA / AAS / HL（直角△）",desc:"SSS：三边相等。SAS：两边及其夹角相等。ASA：两角及其夹边相等。AAS：两角及一边相等。HL：斜边和一直角边相等（仅限直角三角形）。",warn:"<b>易错</b>：SSA（两边及非夹角）不能判定全等！AAA（三角相等）只能判定相似不能判定全等。SAS中的角必须是两边的\"夹角\"。",tip:"<b>技巧</b>：找全等的思路：找已知条件→差什么条件→通过公共边/公共角/对顶角/平行线等补充。",method:"<b>常考证明路径</b>：先证全等→再得出对应边相等或对应角相等→进而证明其他结论。",tags:["全等","SSS","SAS","ASA","AAS","HL"]},
+{ch:"三角形",cat:"geo",name:"相似三角形判定★",freq:3,formula:"AA / SAS（比例+夹角）/ SSS（三边比例相等）\n对应边之比 = 相似比 k\n面积比 = k² · 周长比 = k",desc:"平行线截三角形→产生相似三角形（最常用的构造方法）。直角三角形中斜边上的高将原三角形分为两个与原三角形相似的小三角形。",warn:"<b>易错</b>：相似比有顺序！△ABC∽△DEF，则AB/DE = BC/EF = AC/DF。注意对应顶点的顺序。面积比是相似比的平方，不是相似比本身。",tip:"<b>技巧</b>：看到平行线→想相似。看到比例关系→想相似。中考几何大题常用相似建立比例关系。",method:"<b>常见题型</b>：证明相似 / 利用相似求线段长 / 与圆的综合 / 动点产生的相似。",tags:["相似","AA","面积比","平行线"]},
+{ch:"三角形",cat:"geo",name:"勾股定理★",freq:3,formula:"a² + b² = c²（c为斜边）\n逆定理：若a²+b²=c² → 直角三角形",desc:"直角三角形中，两直角边的平方和等于斜边的平方。常用勾股数：3-4-5 / 5-12-13 / 8-15-17 / 6-8-10 / 7-24-25。勾股逆定理用于证明某三角形是直角三角形。",warn:"<b>易错</b>：用逆定理时，c必须是最长边！要先找出最长边再验证。不等腰三角形中不要想当然哪条是斜边。",tip:"<b>技巧</b>：构造直角三角形是中考几何题的核心技巧。看到斜线→作辅助线构造直角→用勾股定理列方程。",method:"<b>常见题型</b>：直接计算 / 折叠问题 / 坐标系中求距离 / 实际问题（梯子靠墙等）。",tags:["勾股定理","勾股数","逆定理"]},
+{ch:"三角形",cat:"geo",name:"中位线定理",freq:1,formula:"三角形中位线 ∥ 第三边 且 = 第三边的 ½",desc:"连接三角形两边中点的线段叫中位线。梯形中位线 = (上底+下底)/2 且平行于两底。",warn:"<b>易错</b>：中位线≠中线。中位线连接两边中点，中线连接顶点与对边中点。",tip:"",method:"",tags:["中位线","梯形"]},
+{ch:"四边形",cat:"geo",name:"平行四边形·特殊四边形性质",freq:2,formula:"平行四边形：对边平行且相等/对角相等/对角线互相平分\n矩形：四角=90°/对角线相等\n菱形：四边相等/对角线互相垂直\n正方形：四边相等+四角90°",desc:"判定方法：平行四边形→一组对边平行且相等/两组对边分别相等/对角线互相平分。矩形→有一角=90°的平行四边形。菱形→有一组邻边相等的平行四边形。",warn:"<b>易错</b>：\"对角线互相垂直\"只能判定菱形（前提是已知是平行四边形）。单独说对角线互相垂直不能判定为菱形。各种判定都有前提条件。",tip:"<b>技巧</b>：在坐标系中判定四边形类型 → 用两点间距离公式判断边长 → 用斜率判断平行和垂直。",method:"<b>常见题型</b>：判定/证明特殊四边形 / 求面积 / 动点产生的四边形类型判断。",tags:["平行四边形","矩形","菱形","正方形"]},
+{ch:"圆",cat:"geo",name:"圆的基本性质",freq:2,formula:"圆周角 = 同弧圆心角的 ½\n直径所对圆周角 = 90°\n同弧上的圆周角相等",desc:"垂径定理：过圆心垂直于弦的直径，平分弦及弦所对的弧。圆心角、弧、弦的关系：相等的圆心角对应相等的弧和弦。",warn:"<b>易错</b>：\"同弧\"或\"等弧\"是前提条件，不同弧上的圆周角不一定相等。直径所对圆周角=90°的逆定理：如果三角形一边所对的圆周角为90°，则该边为直径。",tip:"",method:"",tags:["圆周角","圆心角","垂径定理"]},
+{ch:"圆",cat:"geo",name:"切线性质与判定★",freq:3,formula:"切线 ⊥ 过切点的半径\n从外一点向圆作两条切线 → 切线长相等",desc:"切线判定：①过半径外端且垂直于半径的直线是切线 ②与圆只有一个公共点的直线是切线。切线长定理：从外一点向圆作两切线，切线长相等，圆心与该点的连线平分两切线的夹角。",warn:"<b>易错</b>：证明切线时，如果已知过圆上的点→连半径→证垂直。如果未知是否过圆上的点→作垂线→证距离=半径。两种思路不同！",tip:"<b>技巧</b>：切线问题几乎必然要\"连半径\"→构造直角三角形→用勾股定理或相似。",method:"<b>广州中考常考</b>：切线证明 + 求线段长（勾股定理/相似三角形配合使用）。",tags:["切线","切线长","证明切线"]},
+{ch:"圆",cat:"geo",name:"弧长与扇形面积",freq:2,formula:"弧长 l = nπr/180\n扇形面积 S = nπr²/360 = lr/2",desc:"n为圆心角度数，r为半径。圆锥侧面展开图是扇形：侧面积=πrl（l为母线长，r为底面半径），弧长=底面周长。",warn:"<b>易错</b>：公式中的n是角度数（如60°中的60），不是弧度。圆锥侧面积公式中l是母线长不是弧长。",tip:"",method:"<b>常见题型</b>：求弧长和扇形面积 / 圆锥展开图的计算。",tags:["弧长","扇形面积","圆锥"]},
+{ch:"圆",cat:"geo",name:"直线与圆的位置关系",freq:2,formula:"d < r → 相交（两个交点）\nd = r → 相切（一个交点）\nd > r → 相离（无交点）",desc:"d为圆心到直线的距离，r为半径。圆与圆的位置关系：外离/外切/相交/内切/内含（由两圆心距与半径之和/差的关系判断）。",warn:"<b>易错</b>：两圆相切包括外切和内切两种。外切：d=R+r。内切：d=|R−r|。",tip:"",method:"",tags:["直线与圆","圆与圆","位置关系"]},
+
+// ============ 图形变换 ============
+{ch:"图形变换",cat:"geo",name:"平移·旋转·轴对称",freq:2,formula:"平移：形状大小不变，对应点连线平行且相等\n旋转：对应点到旋转中心距离相等\n轴对称：对应点连线被对称轴垂直平分",desc:"这三种变换都是等距变换（保持图形的形状和大小不变）。中心对称是旋转180°的特殊情况。",warn:"<b>易错</b>：旋转方向（顺时针/逆时针）和旋转角度要看清。轴对称的对称轴是对应点连线的垂直平分线。",tip:"<b>技巧</b>：折叠问题本质是轴对称→折叠前后对应线段相等、对应角相等。翻折后线段重合的部分设为x列方程。",method:"<b>常见题型</b>：折叠问题（求角度/线段长）/ 旋转求角度 / 坐标系中的对称。",tags:["平移","旋转","轴对称","折叠"]},
+
+// ============ 统计与概率 ============
+{ch:"统计",cat:"stat",name:"平均数·中位数·众数",freq:3,formula:"平均数 x̄ = Σxi/n\n加权平均数 x̄ = Σ(xi·fi)/Σfi\n中位数：排序后最中间的值\n众数：出现次数最多的值",desc:"平均数受极端值影响大。中位数把数据分成两半。众数可以有多个。三者各有优缺点，结合使用才能全面描述数据。",warn:"<b>易错</b>：求中位数必须先排序！偶数个数据取中间两个的平均值。加权平均数中不要搞混频率和频数。众数是出现次数最多的\"数据值\"而不是\"次数\"。",tip:"<b>技巧</b>：选择代表数据特征的统计量→受极端值影响→不用平均数→用中位数。强调集中趋势→用众数。需精确→用平均数。",method:"<b>常考</b>：给频率分布直方图/表→求平均数/中位数/众数→给出建议。",tags:["平均数","中位数","众数","加权"]},
+{ch:"统计",cat:"stat",name:"方差·标准差",freq:2,formula:"方差 S² = Σ(xi − x̄)² / n\n标准差 S = √(方差)",desc:"方差衡量数据的波动程度。方差越小→数据越集中/稳定。方差越大→数据越分散/不稳定。比较两组数据的稳定性→比较方差（平均数相同时）。",warn:"<b>易错</b>：方差公式中是每个数据减平均数的差的平方的平均值，不要漏掉\"平方\"。如果两组数据平均数不同，不能直接比较方差来说明稳定性（需先统一平均数或用变异系数）。",tip:"<b>技巧</b>：所有数据都加上（或减去）同一个常数→方差不变，平均数变。所有数据都乘以k→方差变为原来的k²倍。",method:"<b>常见题型</b>：比较两组数据的稳定性 / 给频率分布表求方差 / 选拔问题（谁更稳定）。",tags:["方差","标准差","稳定性"]},
+{ch:"统计",cat:"stat",name:"频率分布直方图",freq:2,formula:"频率 = 频数/总数\n各组频率之和 = 1\n频率/组距 = 纵轴（频率分布直方图）",desc:"直方图中每个小矩形的面积=该组频率。从直方图中可以读出各组频率、估算平均数和中位数。",warn:"<b>易错</b>：纵轴是\"频率/组距\"不是频率本身。面积才是频率。中位数是使左右面积各为0.5的位置。",tip:"",method:"",tags:["直方图","频率","频数"]},
+{ch:"概率",cat:"stat",name:"概率基础★",freq:3,formula:"P(A) = 事件A发生的次数 / 总的等可能事件数\n0 ≤ P ≤ 1 · 必然事件P=1 · 不可能事件P=0",desc:"求概率的方法：①列举法（直接列出所有等可能结果）②列表法（两步实验）③树状图法（多步实验）。",warn:"<b>易错</b>：列举时必须保证每个结果等可能。如\"掷两枚硬币\"有4种结果（正正/正反/反正/反反）不是3种。两枚骰子(1,2)和(2,1)是不同的结果。",tip:"<b>技巧</b>：两步实验→列表法（横纵分别列两步的结果）。三步及以上→树状图法。",method:"<b>常见题型</b>：掷骰子/抽牌/摸球概率 / 转盘问题 / 实际方案选择。",tags:["概率","列表法","树状图"]},
+
+// ============ 坐标几何 ============
+{ch:"坐标几何",cat:"geo",name:"坐标系中的距离与中点",freq:2,formula:"两点距离：d = √[(x₂−x₁)²+(y₂−y₁)²]\n中点坐标：((x₁+x₂)/2, (y₁+y₂)/2)",desc:"在坐标系中求线段长度→用距离公式。特别地，点到x轴距离=|y|，点到y轴距离=|x|。",warn:"<b>易错</b>：距离公式中是差的平方再开根号，不要忘记开根号。两点在同一水平线上(y相同)时距离=|x₂−x₁|。",tip:"<b>技巧</b>：坐标系中的几何问题→用坐标计算代替几何推理，更精确不易出错。",method:"<b>常见题型</b>：求线段长/判断三角形类型/求四边形面积/动点轨迹。",tags:["距离公式","中点公式","坐标"]},
+{ch:"坐标几何",cat:"geo",name:"坐标系中直线的k（斜率）",freq:2,formula:"k = (y₂−y₁)/(x₂−x₁)\n平行：k₁ = k₂\n垂直：k₁ · k₂ = −1",desc:"斜率表示直线的倾斜程度。k>0从左往右上升，k<0从左往右下降。与x轴平行k=0，与y轴平行斜率不存在。",warn:"<b>易错</b>：与y轴平行的直线（如x=2）斜率不存在，不是0！在用垂直条件k₁·k₂=−1时要排除斜率不存在的情况。",tip:"",method:"",tags:["斜率","平行","垂直"]},
+];
+
+// PERIOD BANNERS
+const PBANNERS={
+"数与式":[
+  {cat:"alg",text:"基础中的基础：实数分类→运算→整式→因式分解→分式→根式，层层递进，计算能力是一切的根基"}
+],
+"方程与不等式":[
+  {cat:"alg",text:"核心工具：一元一次→一元二次→分式方程→不等式（组），所有应用题的解题钥匙。一元二次方程是重中之重"}
+],
+"函数基础":[
+  {cat:"func",text:"三种基本函数：正比例→一次函数→反比例函数。掌握图像性质和待定系数法"}
+],
+"二次函数":[
+  {cat:"func",text:"★ 广州中考必考压轴 ★ 分值最高、综合性最强。三种形式互相转化 + 图像性质 + 最值 + 与几何综合"}
+],
+"三角形":[
+  {cat:"geo",text:"全等（5种判定）→ 相似（3种判定）→ 勾股定理。几何证明和计算的基石"}
+],
+"四边形":[
+  {cat:"geo",text:"平行四边形→矩形→菱形→正方形，层层特殊化。性质和判定条件要对应清楚"}
+],
+"圆":[
+  {cat:"geo",text:"圆周角/切线/弧长扇形面积。切线证明是高频考点，几乎必连接半径构造直角三角形"}
+],
+"图形变换":[
+  {cat:"geo",text:"平移/旋转/轴对称/折叠。折叠问题是中考热点：折叠前后对应相等 + 勾股定理列方程"}
+],
+"统计":[
+  {cat:"stat",text:"平均数/中位数/众数三大统计量 + 方差衡量稳定性 + 频率分布直方图读图分析"}
+],
+"概率":[
+  {cat:"stat",text:"列表法/树状图法求概率。注意等可能性条件，分清\"有序\"和\"无序\""}
+],
+"坐标几何":[
+  {cat:"geo",text:"坐标化方法：距离公式/中点公式/斜率。坐标系中的几何问题→数形结合"}
+],
+};
+
+const CHAPTERS=["全部","数与式","方程与不等式","函数基础","二次函数","三角形","四边形","圆","图形变换","统计","概率","坐标几何"];
+const CAT_LABELS={alg:"代数",func:"函数",geo:"几何",stat:"统计概率"};
+const CAT_COLORS={alg:"#E05555",func:"#2E86DE",geo:"#27AE60",stat:"#F39C12"};
+const FREQ_LABELS={3:"每年必考",2:"常考",1:"偶考"};
+let curCh="全部",curCat="all",openItems=new Set();
+
+function getFiltered(){
+  let d=DATA;
+  if(curCh!=="全部") d=d.filter(x=>x.ch===curCh);
+  if(curCat!=="all") d=d.filter(x=>x.cat===curCat);
+  return d;
+}
+
+function render(){
+  const items=getFiltered();
+  const grouped={};
+  items.forEach(x=>{if(!grouped[x.ch])grouped[x.ch]=[];grouped[x.ch].push(x)});
+  const chOrder=["数与式","方程与不等式","函数基础","二次函数","三角形","四边形","圆","图形变换","统计","概率","坐标几何"];
+  const chEmoji={"数与式":"🔢","方程与不等式":"📝","函数基础":"📈","二次函数":"📐","三角形":"🔺","四边形":"⬜","圆":"⭕","图形变换":"🔄","统计":"📊","概率":"🎲","坐标几何":"📍"};
+
+  const algC=items.filter(x=>x.cat==='alg').length;
+  const funcC=items.filter(x=>x.cat==='func').length;
+  const geoC=items.filter(x=>x.cat==='geo').length;
+  const statC=items.filter(x=>x.cat==='stat').length;
+
+  let timeline='';
+  chOrder.forEach(ch=>{
+    if(!grouped[ch])return;
+    let banners='';
+    if(PBANNERS[ch]){
+      const bs=curCat==='all'?PBANNERS[ch]:PBANNERS[ch].filter(b=>b.cat===curCat);
+      banners=bs.map(b=>`<div class="pbanner ${b.cat}">${b.text}</div>`).join('');
+    }
+    timeline+=`<div class="era"><div class="era-title">${chEmoji[ch]||''} ${ch}<div class="era-line"></div></div>${banners}`;
+    grouped[ch].forEach(ev=>{
+      const id=ch+ev.name,o=openItems.has(id);
+      timeline+=`<div class="evt ${o?'open':''}" data-toggle="${id}">
+        <div class="evt-bar ${ev.cat}"></div>
+        <div class="evt-body">
+          <div class="evt-top">
+            <span class="evt-freq f${ev.freq}">${FREQ_LABELS[ev.freq]}</span>
+            <span class="evt-cat ${ev.cat}">${CAT_LABELS[ev.cat]}</span>
+          </div>
+          <div class="evt-name">${ev.name}</div>
+          <div class="evt-detail">
+            <div class="formula-box">${ev.formula.replace(/\n/g,'<br>')}</div>
+            <div class="evt-desc">${ev.desc}</div>
+            ${ev.warn?`<div class="evt-warn">${ev.warn}</div>`:''}
+            ${ev.tip?`<div class="evt-tip">${ev.tip}</div>`:''}
+            ${ev.method?`<div class="evt-method">${ev.method}</div>`:''}
+            <div class="evt-tags">${ev.tags.map(t=>`<span class="evt-tag">${t}</span>`).join('')}</div>
+          </div>
+        </div>
+      </div>`;
+    });
+    timeline+=`</div>`;
+  });
+
+  document.getElementById('app').innerHTML=`
+    <div class="hd"><div class="hd-sub">广州中考 · 数学必备</div><div class="hd-title">数学<span>四线</span>知识图谱</div><div class="hd-desc">代数 · 函数 · 几何 · 统计概率<br>${DATA.length} 个知识点 · 公式 + 条件 + 易错 + 题型</div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#E05555"></div><span style="color:rgba(255,255,255,.7)">代数线</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#2E86DE"></div><span style="color:rgba(255,255,255,.7)">函数线</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#27AE60"></div><span style="color:rgba(255,255,255,.7)">几何线</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#F39C12"></div><span style="color:rgba(255,255,255,.7)">统计概率</span></div>
+    </div></div>
+    <div class="periods">${CHAPTERS.map(c=>`<button class="per-btn ${curCh===c?'on':''}" data-ch="${c}">${c}</button>`).join('')}</div>
+    <div class="filters">
+      <div class="fil ${curCat==='all'?'on-all':''}" data-cat="all">全部</div>
+      <div class="fil ${curCat==='alg'?'on-alg':''}" data-cat="alg">🔴代数</div>
+      <div class="fil ${curCat==='func'?'on-func':''}" data-cat="func">🔵函数</div>
+      <div class="fil ${curCat==='geo'?'on-geo':''}" data-cat="geo">🟢几何</div>
+      <div class="fil ${curCat==='stat'?'on-stat':''}" data-cat="stat">🟡统计</div>
+    </div>
+    <div class="stats"><span>共 <span class="stat-num">${items.length}</span> 点</span><span>代数 <span class="stat-num">${algC}</span></span><span>函数 <span class="stat-num">${funcC}</span></span><span>几何 <span class="stat-num">${geoC}</span></span><span>统计 <span class="stat-num">${statC}</span></span></div>
+    <div class="timeline">${timeline}</div>
+    <div class="bottom">广州中考数学 · ${DATA.length}个知识点 · 四线梳理</div>`;
+  bindEvents();
+}
+function bindEvents(){
+  document.querySelectorAll('[data-ch]').forEach(el=>el.onclick=function(){curCh=this.dataset.ch;render()});
+  document.querySelectorAll('[data-cat]').forEach(el=>el.onclick=function(){curCat=this.dataset.cat;render()});
+  document.querySelectorAll('[data-toggle]').forEach(el=>el.onclick=function(){const id=this.dataset.toggle;if(openItems.has(id))openItems.delete(id);else openItems.add(id);this.classList.toggle('open')});
+}
+render();
+</script>
+</body>
+</html>

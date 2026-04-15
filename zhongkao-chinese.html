@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>广州中考 · 语文四线知识图谱</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans SC',-apple-system,sans-serif;background:#faf8f5;color:#2c2c2c;-webkit-font-smoothing:antialiased}
+.app{max-width:430px;margin:0 auto;min-height:100vh}
+@keyframes su{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.hd{padding:54px 20px 20px;background:linear-gradient(165deg,#3b0a0a 0%,#7a1a1a 50%,#c0392b 100%);color:#fff;position:relative;overflow:hidden}
+.hd::before{content:'';position:absolute;top:-60px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,120,.15),transparent 70%)}
+.hd-sub{font-size:10px;color:rgba(255,255,255,.45);font-weight:500;letter-spacing:2px}
+.hd-title{font-family:'Noto Serif SC',serif;font-size:26px;font-weight:900;margin-top:6px}
+.hd-title span{color:#F5B041}
+.hd-desc{font-size:12px;color:rgba(255,255,255,.5);margin-top:8px;line-height:1.5}
+.legend{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600}
+.legend-dot{width:10px;height:10px;border-radius:3px}
+.periods{display:flex;gap:6px;padding:14px 20px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.periods::-webkit-scrollbar{display:none}
+.per-btn{padding:6px 14px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid #e0d8d0;font-family:inherit;background:#fff;color:#888;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.per-btn:active{transform:scale(.96)}
+.per-btn.on{background:#7a1a1a;color:#fff;border-color:#7a1a1a}
+.filters{display:flex;gap:0;padding:0 20px;margin-bottom:6px}
+.fil{flex:1;text-align:center;padding:10px 0;font-size:11px;font-weight:700;cursor:pointer;border-bottom:2.5px solid transparent;color:#aaa;transition:all .15s}
+.fil:active{opacity:.7}
+.fil.on-all{color:#7a1a1a;border-color:#7a1a1a}
+.fil.on-poem{color:#C0392B;border-color:#C0392B}
+.fil.on-wen{color:#2E86DE;border-color:#2E86DE}
+.fil.on-read{color:#27AE60;border-color:#27AE60}
+.fil.on-writ{color:#F39C12;border-color:#F39C12}
+.stats{display:flex;gap:7px;padding:6px 20px 8px;font-size:10px;color:#aaa;font-weight:500;flex-wrap:wrap}
+.stat-num{font-weight:800;color:#666}
+.pbanner{margin:6px 20px 10px;padding:9px 14px;border-radius:10px;font-size:11px;font-weight:600;line-height:1.55}
+.pbanner.poem{background:#C0392B08;border-left:3px solid #C0392B;color:#922b21}
+.pbanner.wen{background:#2E86DE08;border-left:3px solid #2E86DE;color:#1a5276}
+.pbanner.read{background:#27AE6008;border-left:3px solid #27AE60;color:#1a6b3c}
+.pbanner.writ{background:#F39C1208;border-left:3px solid #F39C12;color:#8a6d10}
+.timeline{padding:0 20px 40px}
+.era{margin-bottom:20px}
+.era-title{font-family:'Noto Serif SC',serif;font-size:15px;font-weight:900;color:#7a1a1a;margin-bottom:8px;padding-left:2px;display:flex;align-items:center;gap:8px}
+.era-line{flex:1;height:1px;background:linear-gradient(to right,#ddd,transparent)}
+.evt{display:flex;gap:0;margin-bottom:4px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,.04);transition:all .15s;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.02)}
+.evt:active{transform:scale(.985)}
+.evt.open{box-shadow:0 2px 12px rgba(0,0,0,.06);border-color:rgba(0,0,0,.08)}
+.evt-bar{width:4px;flex-shrink:0}
+.evt-bar.poem{background:#C0392B}.evt-bar.wen{background:#2E86DE}.evt-bar.read{background:#27AE60}.evt-bar.writ{background:#F39C12}
+.evt-body{flex:1;padding:11px 13px}
+.evt-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.evt-freq{font-size:9px;font-weight:800;padding:1px 6px;border-radius:99px}
+.evt-freq.f3{background:#D4380D10;color:#D4380D}.evt-freq.f2{background:#E4A54115;color:#B8860B}.evt-freq.f1{background:#eee;color:#999}
+.evt-cat{font-size:8px;font-weight:700;padding:1px 6px;border-radius:99px}
+.evt-cat.poem{background:#C0392B12;color:#C0392B}.evt-cat.wen{background:#2E86DE12;color:#2E86DE}.evt-cat.read{background:#27AE6012;color:#27AE60}.evt-cat.writ{background:#F39C1212;color:#F39C12}
+.evt-name{font-size:13px;font-weight:700;margin-top:3px;line-height:1.35}
+.evt-detail{display:none;margin-top:8px;animation:fi .25s}
+.evt.open .evt-detail{display:block}
+.formula-box{margin:6px 0;padding:10px 12px;border-radius:9px;background:#fdf5f0;font-family:'Noto Serif SC',serif;font-size:14px;font-weight:700;color:#7a1a1a;letter-spacing:.5px;line-height:1.8;word-break:break-all}
+.evt-desc{font-size:11.5px;color:#777;line-height:1.75;margin-top:6px}
+.evt-warn{font-size:11px;margin-top:7px;padding:7px 10px;border-radius:8px;background:#fff5f5;color:#c0392b;line-height:1.6;font-weight:500}
+.evt-warn b{font-weight:700}
+.evt-tip{font-size:11px;margin-top:5px;padding:7px 10px;border-radius:8px;background:#f0faf0;color:#27713a;line-height:1.6;font-weight:500}
+.evt-tip b{font-weight:700}
+.evt-method{font-size:11px;margin-top:5px;padding:7px 10px;border-radius:8px;background:#f8f6f0;color:#666;line-height:1.6;font-weight:500}
+.evt-method b{font-weight:700;color:#333}
+.evt-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
+.evt-tag{font-size:9px;font-weight:600;padding:2px 8px;border-radius:99px;background:#f5f0ee;color:#888}
+.bottom{text-align:center;padding:0 20px 40px;font-size:10px;color:#ccc}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+// cat: poem=古诗文 wen=文言文 read=现代文阅读 writ=写作
+const DATA=[
+// ===== 古诗文默写（高频必背） =====
+{ch:"爱国忧民类",cat:"poem",name:"《春望》杜甫",freq:3,formula:"国破山河在，城春草木深。\n感时花溅泪，恨别鸟惊心。\n烽火连三月，家书抵万金。\n白头搔更短，浑欲不胜簪。",desc:"背景：安史之乱，长安沦陷。主题：忧国思家。",warn:"<b>易错字</b>：「簪」不要写成「替」。「搔」不要写成「骚」。",tip:"<b>手法</b>：「感时花溅泪」——拟人/移情于物（以乐景写哀情）。「家书抵万金」——夸张，表达思家之切。",method:"<b>常考默写</b>：「感时花溅泪，恨别鸟惊心」「烽火连三月，家书抵万金」。常考手法赏析。",tags:["杜甫","忧国","安史之乱","拟人"]},
+{ch:"爱国忧民类",cat:"poem",name:"《茅屋为秋风所破歌》杜甫",freq:2,formula:"安得广厦千万间，大庇天下寒士俱欢颜！\n风雨不动安如山。\n呜呼！何时眼前突兀见此屋，吾庐独破受冻死亦足！",desc:"主题：推己及人的忧民情怀——宁可自己受冻也要天下寒士安居。",warn:"<b>易错字</b>：「庇」不要写成「蔽」。「厦」读shà。「见」通\"现\"读xiàn。",tip:"<b>手法</b>：直抒胸臆。舍己为人的博大胸怀。与范仲淹\"先天下之忧而忧\"异曲同工。",method:"<b>常考</b>：「安得广厦千万间，大庇天下寒士俱欢颜」——表达忧民济世情怀。",tags:["杜甫","忧民","舍己为人"]},
+{ch:"爱国忧民类",cat:"poem",name:"《岳阳楼记》范仲淹",freq:3,formula:"先天下之忧而忧，后天下之乐而乐。\n不以物喜，不以己悲。\n居庙堂之高则忧其民，处江湖之远则忧其君。",desc:"主题：忧国忧民的政治抱负。\"古仁人\"的胸襟：不因外物和个人遭遇而悲喜。",warn:"<b>易错字</b>：「庙」不写成「廟」简化错误。注意\"不以物喜\"的\"以\"是\"因为\"的意思。",tip:"<b>手法</b>：对比（悲喜/庙堂江湖）。骈散结合，气势磅礴。\"览物之情，得无异乎\"引出两种不同心境的描写。",method:"<b>高频默写+赏析</b>：几乎每年都考。注意文言实词虚词。",tags:["范仲淹","忧国忧民","旷达"]},
+{ch:"爱国忧民类",cat:"poem",name:"《渔家傲·秋思》范仲淹",freq:2,formula:"浊酒一杯家万里，燕然未勒归无计。\n羌管悠悠霜满地，人不寐，将军白发征夫泪。",desc:"背景：范仲淹镇守边塞。主题：思乡与报国之间的矛盾。",warn:"<b>易错字</b>：「燕」读yān（燕然山）。「勒」是刻的意思（勒石记功）。「寐」不写成「味」。",tip:"<b>典故</b>：「燕然未勒」——东汉窦宪大破匈奴后在燕然山刻石记功。意思是战功未建不能回家。",method:"<b>常考</b>：思乡与报国矛盾的句子。",tags:["范仲淹","边塞","思乡报国"]},
+{ch:"爱国忧民类",cat:"poem",name:"《破阵子》辛弃疾",freq:2,formula:"醉里挑灯看剑，梦回吹角连营。\n了却君王天下事，赢得生前身后名。可怜白发生！",desc:"主题：壮志难酬的悲愤。词人渴望北伐收复失地，但英雄暮年壮志未酬。",warn:"<b>易错字</b>：「了却」的「了」读liǎo。「可怜」是\"可惜\"的意思。",tip:"<b>手法</b>：虚实结合（梦中驰骋沙场→现实白发苍苍）。结尾\"可怜白发生\"以沉痛收束，梦境与现实的反差极具感染力。",method:"",tags:["辛弃疾","壮志难酬","豪放"]},
+{ch:"爱国忧民类",cat:"poem",name:"《己亥杂诗》龚自珍",freq:2,formula:"落红不是无情物，化作春泥更护花。",desc:"背景：龚自珍辞官离京。主题：虽离开朝廷仍关心国家，以落花自喻表达奉献精神。",warn:"<b>易错字</b>：「己亥」的「亥」。",tip:"<b>手法</b>：比喻。落红（落花）比喻自己，春泥比喻滋养后人。表达奉献精神。",method:"",tags:["龚自珍","奉献","比喻"]},
+{ch:"爱国忧民类",cat:"poem",name:"《出师表》诸葛亮（节选）",freq:2,formula:"受任于败军之际，奉命于危难之间。\n亲贤臣远小人，此先汉所以兴隆也。\n亲小人远贤臣，此后汉所以倾颓也。",desc:"主题：鞠躬尽瘁，死而后已。向后主刘禅提出三条建议：广开言路、赏罚分明、亲贤远佞。",warn:"<b>易错字</b>：「倾颓」。「败军」不写成「拜军」。",tip:"<b>手法</b>：正反对比（亲贤臣/亲小人→兴隆/倾颓）。感情真挚恳切，\"此臣所以报先帝而忠陛下之职分也\"。",method:"<b>常考</b>：诸葛亮的三条建议 + 鞠躬尽瘁的精神。",tags:["诸葛亮","鞠躬尽瘁","亲贤远佞"]},
+
+{ch:"哲理感悟类",cat:"poem",name:"《望岳》杜甫",freq:2,formula:"会当凌绝顶，一览众山小。",desc:"主题：勇于攀登、俯视一切的雄心壮志。写泰山的雄伟气势。",warn:"<b>易错字</b>：「凌」不写成「临」。",tip:"<b>手法</b>：虚实结合（前三联写实景，尾联写想象）。化用孔子\"登泰山而小天下\"。表达青年杜甫的远大抱负。",method:"",tags:["杜甫","壮志","登高"]},
+{ch:"哲理感悟类",cat:"poem",name:"《游山西村》陆游",freq:3,formula:"山重水复疑无路，柳暗花明又一村。",desc:"哲理：困境中往往蕴含着希望和转机。也可形容进入一个别有天地的境界。",warn:"<b>易错字</b>：「疑」不写成「凝」。",tip:"<b>手法</b>：对偶。\"山重水复\"对\"柳暗花明\"，\"疑无路\"对\"又一村\"。既是写实景又蕴含哲理——在逆境中不要放弃。",method:"<b>高频默写</b>。常用来比喻绝境逢生。",tags:["陆游","哲理","逆境希望"]},
+{ch:"哲理感悟类",cat:"poem",name:"《行路难》李白",freq:2,formula:"长风破浪会有时，直挂云帆济沧海。",desc:"背景：李白被\"赐金放还\"离开长安。主题：虽遭挫折仍乐观自信，相信终将实现理想。",warn:"<b>易错字</b>：「沧」不写成「苍」。",tip:"<b>手法</b>：用典（\"长风破浪\"出自南朝宗悫的典故）。全诗情感波折：苦闷→彷徨→执着→自信。",method:"",tags:["李白","乐观","理想"]},
+{ch:"哲理感悟类",cat:"poem",name:"《水调歌头》苏轼",freq:3,formula:"人有悲欢离合，月有阴晴圆缺，此事古难全。\n但愿人长久，千里共婵娟。",desc:"背景：中秋思念弟弟苏辙。主题：旷达胸怀，对亲人的美好祝愿。婵娟指月亮。",warn:"<b>易错字</b>：「婵娟」。「阙」（宫阙）不要和「缺」混。",tip:"<b>手法</b>：借景抒情/以月寓情。由对月的追问→出世与入世的矛盾→对人生的感悟→对亲人的祝福。情感从消极转为旷达。",method:"<b>高频默写+赏析</b>。\"但愿人长久\"是千古名句。",tags:["苏轼","旷达","中秋","思亲"]},
+{ch:"哲理感悟类",cat:"poem",name:"《醉翁亭记》欧阳修",freq:2,formula:"醉翁之意不在酒，在乎山水之间也。\n山水之乐，得之心而寓之酒也。",desc:"主题：寄情山水、与民同乐。被贬滁州后的旷达情怀。",warn:"<b>易错字</b>：「翁」「寓」。",tip:"<b>手法</b>：21个\"也\"字形成独特的骈散结合风格。以\"乐\"贯穿全文：山水之乐→宴酣之乐→与民同乐→太守之乐（乐其乐）。",method:"",tags:["欧阳修","与民同乐","旷达"]},
+
+{ch:"托物言志类",cat:"poem",name:"《陋室铭》刘禹锡",freq:3,formula:"山不在高，有仙则名。水不在深，有龙则灵。\n斯是陋室，惟吾德馨。\n谈笑有鸿儒，往来无白丁。",desc:"主题：安贫乐道、品德高尚使陋室不陋。以陋室自况表达高洁志趣。",warn:"<b>易错字</b>：「馨」（不是「罄」）。「鸿儒」不是「鸿濡」。「陋」有时写作「陋」。",tip:"<b>手法</b>：①类比（山/水→陋室）②对偶（\"谈笑有鸿儒，往来无白丁\"）③托物言志。结尾引孔子\"何陋之有\"点题升华。铭是一种韵文文体。",method:"<b>高频默写+文体常识</b>。",tags:["刘禹锡","安贫乐道","托物言志"]},
+{ch:"托物言志类",cat:"poem",name:"《爱莲说》周敦颐",freq:3,formula:"出淤泥而不染，濯清涟而不妖。\n中通外直，不蔓不枝。\n莲，花之君子者也。",desc:"主题：以莲自况，表达不与世俗同流合污的高洁品格。莲=君子，菊=隐逸者（陶渊明），牡丹=富贵者。",warn:"<b>易错字</b>：「濯」「涟」「蔓」「亵」。「不蔓不枝」的\"蔓\"和\"枝\"是名词用作动词。",tip:"<b>手法</b>：托物言志+正衬（菊衬莲的高洁）+反衬（牡丹衬莲的不追名逐利）。\"说\"是古代议论性文体。",method:"<b>高频默写+赏析</b>。常考对比衬托手法。",tags:["周敦颐","高洁","托物言志","对比"]},
+{ch:"托物言志类",cat:"poem",name:"《江城子·密州出猎》苏轼",freq:2,formula:"老夫聊发少年狂。\n会挽雕弓如满月，西北望，射天狼。",desc:"主题：报效国家的壮志豪情。天狼星代指西夏（边患）。",warn:"<b>易错字</b>：「聊」「雕」。",tip:"<b>手法</b>：用典（\"亲射虎\"引孙权射虎，\"遣冯唐\"引汉文帝派冯唐安抚魏尚，\"射天狼\"引星名代指敌人）。豪放词风，一洗绮罗香泽之态。",method:"",tags:["苏轼","豪放","报国"]},
+
+{ch:"思乡怀人类",cat:"poem",name:"《天净沙·秋思》马致远",freq:3,formula:"枯藤老树昏鸦，小桥流水人家，古道西风瘦马。\n夕阳西下，断肠人在天涯。",desc:"主题：天涯游子的思乡之情。\"秋思之祖\"。",warn:"<b>易错字</b>：「藤」「昏鸦」。天净沙是曲牌名，秋思是题目。",tip:"<b>手法</b>：①白描/意象叠加（前三句9个名词意象）②以乐景衬哀情（\"小桥流水人家\"温馨反衬游子孤独）③直抒胸臆（\"断肠\"）。",method:"<b>高频默写+赏析</b>。常考意象分析和衬托手法。",tags:["马致远","思乡","意象","白描"]},
+{ch:"思乡怀人类",cat:"poem",name:"《关雎》《诗经》",freq:2,formula:"关关雎鸠，在河之洲。窈窕淑女，君子好逑。\n求之不得，寤寐思服。悠哉悠哉，辗转反侧。",desc:"《诗经》第一篇。主题：对美好爱情的追求。",warn:"<b>易错字</b>：「雎鸠」（jū jiū）「窈窕」「好逑」（hǎo qiú）「寤寐」。",tip:"<b>手法</b>：比兴（以雎鸠起兴引出淑女）。重章叠句（\"参差荇菜，左右X之\"反复）。《诗经》六义：风雅颂赋比兴。",method:"<b>常考</b>：比兴手法 + 《诗经》文学常识。",tags:["诗经","比兴","爱情"]},
+{ch:"思乡怀人类",cat:"poem",name:"《蒹葭》《诗经》",freq:2,formula:"蒹葭苍苍，白露为霜。所谓伊人，在水一方。",desc:"主题：对意中人的追寻。朦胧美——可望不可即。",warn:"<b>易错字</b>：「蒹葭」（jiān jiā）。",tip:"<b>手法</b>：起兴（以蒹葭/白露起兴）。重章叠句（三段结构相同，换词递进）。意境朦胧含蓄。",method:"",tags:["诗经","朦胧","追寻"]},
+
+{ch:"田园山水类",cat:"poem",name:"《桃花源记》陶渊明",freq:3,formula:"土地平旷，屋舍俨然，有良田美池桑竹之属。\n黄发垂髫，并怡然自乐。\n不知有汉，无论魏晋。",desc:"主题：虚构了一个没有剥削压迫、人人安居乐业的理想社会，表达对和平美好生活的向往和对黑暗现实的不满。",warn:"<b>易错字</b>：「俨」「髫」（tiáo，小孩垂发）「怡」。",tip:"<b>手法</b>：虚构/想象。\"桃花源\"成为理想社会的代名词。以渔人\"忘路之远近\"→发现→进入→离开→再寻不得的线索贯穿，增添神秘感。文中古今异义词多：鲜美/交通/妻子/绝境/无论。",method:"<b>高频考</b>：古今异义词 + 翻译 + 主题理解。",tags:["陶渊明","理想社会","古今异义"]},
+{ch:"田园山水类",cat:"poem",name:"《小石潭记》柳宗元",freq:2,formula:"潭中鱼可百许头，皆若空游无所依。\n凄神寒骨，悄怆幽邃。",desc:"主题：借景抒情，以小石潭的清幽凄寒映衬被贬后的孤寂心情。永州八记之一。",warn:"<b>易错字</b>：「悄怆」（qiǎo chuàng）「幽邃」（suì）。",tip:"<b>手法</b>：①侧面描写（写鱼\"空游无所依\"实则写水清澈）②情景交融/借景抒情（先乐后忧——发现小潭时的惊喜→\"凄神寒骨\"的凄凉）③动静结合。",method:"<b>常考</b>：侧面描写手法 + 情感变化分析。",tags:["柳宗元","借景抒情","被贬","侧面描写"]},
+
+// ===== 文言文阅读 =====
+{ch:"文言虚词",cat:"wen",name:"「之」的用法★",freq:3,formula:"①代词（代人/事/物）：学而时习之\n②助词「的」：水陆草木之花\n③动词「到/去」：送杜少府之任蜀州\n④主谓间取消独立性：予独爱莲之出淤泥\n⑤凑音节无实义：久之/顷之",desc:"这是中考最高频的虚词。判断方法：①能译为\"他/她/它/这件事\"→代词 ②前后是名词→\"的\" ③后面接地点→\"去\" ④主语和谓语之间→取消独立性。",warn:"<b>易错</b>：\"何陋之有\"中的\"之\"是宾语前置的标志（\"有何陋\"→\"何陋之有\"）。\"之\"在不同语境中用法不同，要结合上下文判断。",tip:"",method:"<b>答题模板</b>：指出用法+翻译+说明具体代什么/修饰什么。",tags:["之","虚词","代词","助词"]},
+{ch:"文言虚词",cat:"wen",name:"「而」的用法★",freq:3,formula:"①转折「但是/却」：人不知而不愠\n②顺承「就/然后」：温故而知新\n③并列「和/又」：中峨冠而多髯者\n④修饰「地」：河曲智叟笑而止之曰\n⑤递进「而且」：饮少辄醉，而年又最高",desc:"判断方法：①前后意思相反→转折 ②前后有先后顺序→顺承 ③前后并列描述→并列 ④前面是状态后面是动作→修饰。",warn:"<b>易错</b>：\"而\"的修饰用法容易和顺承混淆——修饰是同时发生（\"笑着说\"），顺承是先后发生（\"学了然后\"）。",tip:"",method:"",tags:["而","虚词","转折","顺承"]},
+{ch:"文言虚词",cat:"wen",name:"「以」的用法★",freq:2,formula:"①介词「用/凭借」：以刀劈狼首\n②介词「因为」：不以物喜\n③连词「来/用来」：以光先帝遗德\n④介词「按照」：策之不以其道\n⑤动词「认为」：皆以美于徐公",desc:"\"以\"的用法非常灵活，要根据上下文判断。",warn:"<b>易错</b>：\"以\"做\"认为\"时常被忽略。\"以为\"可以是\"认为\"也可以是\"把…当作\"。",tip:"",method:"",tags:["以","虚词"]},
+{ch:"文言虚词",cat:"wen",name:"「其」「于」「为」",freq:2,formula:"「其」①他的：择其善者 ②那个：其中 ③表语气（难道/大概）：其真无马邪\n「于」①在：战于长勺 ②到：至于夏水 ③对/向：未尝不叹息痛恨于桓灵 ④比：苛政猛于虎\n「为」①做/当：为人谋 ②是：中峨冠而多髯者为东坡 ③被：仅有「敌船」为火所焚 ④替/给：为天下唱",desc:"三个字都是多义虚词，要结合上下文判断。",warn:"<b>易错</b>：\"于\"做\"比\"容易忽略。\"为\"做\"被\"的被动句要注意（\"为…所…\"结构）。",tip:"",method:"",tags:["其","于","为","虚词"]},
+{ch:"文言实词",cat:"wen",name:"古今异义词★",freq:3,formula:"妻子：古=妻子和儿女 今=男方配偶\n交通：古=交错相通 今=运输\n可以：古=可以凭借 今=表示允许\n绝境：古=与世隔绝的地方 今=走投无路\n无论：古=不要说/更不必说 今=不管",desc:"更多：鲜美（古=鲜艳美丽）、走（古=跑）、去（古=离开）、池（古=护城河）、但（古=只）、汤（古=热水）、牺牲（古=祭祀用的猪牛羊）、虽（古=即使）、或（古=有的人/有时候）、属（古=类/zhǔ通\"嘱\"）。",warn:"<b>易错</b>：这是中考最常考的文言文题型之一。很多词字面看懂了但意思完全不同。一定要放在原文语境中理解。",tip:"<b>技巧</b>：看到\"熟悉\"的词反而要警惕——越像现代汉语越可能是古今异义。",method:"<b>常见题型</b>：选择题（选出与现代意思相同/不同的）/ 翻译中出现古今异义。",tags:["古今异义","高频","翻译"]},
+{ch:"文言实词",cat:"wen",name:"词类活用★",freq:2,formula:"名词→动词：驴不胜怒，蹄之（蹄→用蹄踢）\n名词→状语：箕畚运于渤海（箕畚→用箕畚）\n形容词→动词：亲贤臣远小人（亲→亲近 远→疏远）\n形容词→名词：温故而知新（故→旧知识 新→新知识）\n使动/意动：无案牍之劳形（劳→使…劳累）",desc:"词类活用是文言文的重要语法现象，要在翻译时准确转换。",warn:"<b>易错</b>：翻译时要把活用词翻译成对应的词性。\"名词作动词\"最常考。",tip:"<b>判断方法</b>：名词前面不应该有名词做主语时→该名词可能活用为动词。形容词后面有宾语→可能活用为动词。",method:"",tags:["词类活用","名词动用","使动"]},
+{ch:"文言实词",cat:"wen",name:"通假字★",freq:2,formula:"说→悦（学而时习之不亦说乎）\n女→汝（你）：诲女知之乎\n知→智：是知也\n反→返：寒暑易节始一反焉\n亡→无：河曲智叟亡以应\n惠→慧：甚矣汝之不惠\n已→矣：死而后已（这个不是通假）",desc:"通假字：古代写别字，用发音相同或相近的字代替本字。翻译时要翻译成本字的意思。",warn:"<b>易错</b>：不是所有\"看起来用错了\"的字都是通假字。有些是古今字、异体字。通假字要记住\"通\"什么字以及本字的意思。",tip:"<b>格式</b>：\"X\"通\"Y\"，意思是…。",method:"",tags:["通假字","说悦","女汝"]},
+{ch:"文言句式",cat:"wen",name:"特殊句式★",freq:2,formula:"判断句：…者…也 / …也 / 乃/为/即\n倒装句：宾语前置「何陋之有」/状语后置「战于长勺」\n省略句：省主语/省介词\n被动句：为…所… / 于（受制于人）",desc:"判断句：\"陈胜者，阳城人也\"（…者…也格式）。\"环滁皆山也\"（…也格式）。倒装句：\"何陋之有\"=有何陋（宾语前置）。\"战于长勺\"=于长勺战（状语后置）。",warn:"<b>易错</b>：翻译倒装句时要还原正常语序再翻译。省略句要把省略的成分补出来。\"微斯人，吾谁与归\"→\"吾与谁归\"（宾语前置）。",tip:"<b>翻译原则</b>：信（忠实原文）、达（通顺流畅）、雅（文采）。具体做到：留（人名地名保留）、换（古语换今语）、补（补省略）、调（调语序）、删（删不翻译的虚词）。",method:"<b>常见题型</b>：翻译句子（每年必考2-3句）。",tags:["判断句","倒装","省略","翻译"]},
+
+// ===== 现代文阅读 =====
+{ch:"记叙文阅读",cat:"read",name:"记叙文六要素·线索·顺序",freq:2,formula:"六要素：时间·地点·人物·起因·经过·结果\n线索：人/物/事/情/时间/地点\n顺序：顺叙/倒叙/插叙",desc:"线索作用：贯穿全文，使文章结构紧凑。倒叙作用：设悬念，吸引读者。插叙作用：补充交代，丰富内容，为下文铺垫。",warn:"<b>易错</b>：插叙≠倒叙。倒叙是先写后面的事再回到前面。插叙是中途插入另一件事。",tip:"<b>找线索方法</b>：看标题→反复出现的词/物→感情变化→时间推移。",method:"",tags:["记叙文","六要素","线索","顺序"]},
+{ch:"记叙文阅读",cat:"read",name:"人物描写·环境描写作用★",freq:3,formula:"人物描写：外貌/语言/动作/心理/神态\n→ 表现了人物…的性格特点/心理状态\n环境描写：自然环境/社会环境\n→ 渲染气氛/烘托心情/推动情节/暗示主题",desc:"自然环境（景物描写）的作用：①渲染…气氛 ②烘托人物…心情 ③为下文…做铺垫 ④推动情节发展 ⑤象征/暗示。社会环境作用：交代时代背景/揭示社会状况/为人物活动提供舞台。",warn:"<b>易错</b>：回答描写作用时要结合具体内容。不能只说\"烘托心情\"，要说\"烘托了人物…（什么样的）心情\"。",tip:"<b>答题模板</b>：运用了…描写+写出了…+表现了…的性格/心理/（主题）。",method:"<b>常见题型</b>：赏析句子 / 描写方法及作用 / 人物形象分析。",tags:["描写","人物","环境","赏析"]},
+{ch:"记叙文阅读",cat:"read",name:"修辞手法及作用★",freq:3,formula:"比喻：化抽象为形象，生动\n拟人：赋予人的感情，亲切\n排比：增强气势，强调\n夸张：突出强调，印象深刻\n反复：强调突出，增强节奏\n设问：引起思考，引出下文\n反问：加强语气，强调",desc:"赏析句子时要先找修辞→分析效果→联系内容和情感。",warn:"<b>易错</b>：比喻要有本体和喻体且两者本质不同。\"他像他爸爸\"不是比喻（同类事物）。\"含苞欲放的花骨朵\"如果说的就是花→不是比喻。",tip:"<b>赏析答题模板</b>：运用了…修辞手法，将…比作/写成…（具体内容），生动形象地写出了…（对象特点），表达了…（情感/主题）。",method:"<b>每年必考</b>：赏析句子（修辞+描写+词语赏析三选一）。",tags:["修辞","比喻","拟人","排比","赏析"]},
+{ch:"记叙文阅读",cat:"read",name:"标题/开头/结尾的作用★",freq:3,formula:"标题作用：①概括内容 ②揭示主题 ③设悬念 ④线索 ⑤比喻/象征义\n开头作用：①开篇点题 ②设悬念 ③引出下文 ④奠定感情基调\n结尾作用：①总结全文 ②点明中心 ③呼应开头 ④留白引思考 ⑤升华主题",desc:"结合具体文章内容回答，不能只说套话。",warn:"<b>易错</b>：分析标题含义要答\"表层义+深层义\"。表层义是字面意思，深层义是比喻义/象征义/主题相关含义。",tip:"<b>标题含义答题模板</b>：表层义：…（字面意思/情节相关）。深层义：…（比喻/象征…，表达了…主题/情感）。",method:"",tags:["标题","开头","结尾","含义"]},
+{ch:"记叙文阅读",cat:"read",name:"概括内容·分析主题",freq:2,formula:"概括模板：谁 + 在什么情况下 + 做了什么 + 结果怎样\n主题模板：通过…（事件），表现了…（品质/情感），表达了…（思想/态度）",desc:"概括要简洁完整。主题分析要结合标题、关键句（尤其是结尾段/抒情议论句）。",warn:"<b>易错</b>：概括不能太详细（变成复述）也不能太笼统。要抓住主要事件和主要人物。",tip:"<b>找主题的方法</b>：①看标题 ②看开头结尾 ③找抒情议论句 ④分析人物行为和命运。",method:"",tags:["概括","主题","中心思想"]},
+{ch:"说明文阅读",cat:"read",name:"说明方法及作用★",freq:3,formula:"举例子：具体真切地说明了…\n列数字：准确具体地说明了…\n作比较：突出强调了…的特点\n打比方：生动形象地说明了…\n分类别：条理清楚地说明了…\n下定义：科学准确地揭示了…的本质",desc:"说明文语言特点：准确性（\"约\"\"大约\"\"可能\"\"几乎\"等词不能删——删了就不准确了）。说明顺序：时间顺序/空间顺序/逻辑顺序。",warn:"<b>易错</b>：「能否删去」题的答题格式：不能删。\"X\"表示…（限定/估计等），删去后变成…（太绝对），与事实不符，体现了说明文语言的准确性。",tip:"<b>说明方法答题模板</b>：运用了…说明方法，…（具体效果）地说明了…（说明对象的特点）。",method:"<b>常考题型</b>：判断说明方法/分析语言准确性/概括说明内容。",tags:["说明文","说明方法","准确性"]},
+{ch:"议论文阅读",cat:"read",name:"议论文三要素·论证方法★",freq:2,formula:"三要素：论点·论据·论证\n论证方法：举例论证/道理论证/比喻论证/对比论证\n论证结构：总分总/总分/分总/递进/并列",desc:"举例论证：具体有力地论证了…。道理论证（引用论证）：有说服力地论证了…。比喻论证：生动形象地论证了…使深奥的道理通俗易懂。对比论证：突出强调了…。",warn:"<b>易错</b>：论点是一句完整的判断句（有明确态度），不是疑问句或短语。中心论点通常在标题/开头/结尾。论据分事实论据和道理论据。",tip:"<b>找中心论点</b>：①看标题（是否就是论点）②看开头（开门见山）③看结尾（总结归纳）④如果以上都不明显→自己概括。",method:"",tags:["议论文","论证方法","论点"]},
+
+// ===== 写作 =====
+{ch:"作文结构",cat:"writ",name:"记叙文写作结构★",freq:3,formula:"倒叙开头 → 事件起因 → 发展经过 → 高潮转折 → 感悟结尾\n或：悬念开头 → 主体叙事 → 点题升华",desc:"标准结构：首段点题引入（简短有力）→中间详写关键事件（细节描写）→结尾感悟升华（呼应标题+点明主题）。总字数600-800字。段落5-8段为宜。",warn:"<b>易错</b>：不要开头写太长（控制在3-4行）。不要\"流水账\"式叙事→要有重点（高潮部分要详写、要有细节描写）。结尾不要强行拔高→自然引出感悟。",tip:"<b>亮点技巧</b>：①倒叙/悬念开头引人入胜 ②对话/场景开头增加画面感 ③细节描写（动作+神态+心理）让人物立体 ④首尾呼应加分。",method:"",tags:["记叙文","结构","详略"]},
+{ch:"作文结构",cat:"writ",name:"议论文写作结构",freq:2,formula:"提出论点 → 论据1（举例）→ 论据2（道理/名言）→ 联系实际 → 总结强化",desc:"开头提出论点（简洁明确）→正文用2-3个论据论证（举例+道理配合）→联系现实生活→结尾总结重申论点。论据要典型、有说服力。",warn:"<b>易错</b>：论点要鲜明（别模棱两可）。举例不要只说古人→要有古今中外的搭配。不要全文都是例子没有分析→每个例子后面要有几句分析论证。",tip:"",method:"",tags:["议论文","论点","论据"]},
+{ch:"作文技巧",cat:"writ",name:"开头方法★",freq:3,formula:"①开门见山：直接点题入手\n②场景描写：用一个画面引入\n③设问/反问：引起读者思考\n④引用名言/诗句：增加文采\n⑤倒叙/悬念：制造吸引力",desc:"好开头标准：简短（3-4行）、点题（出现标题关键词）、引人入胜。",warn:"<b>易错</b>：不要用\"在我的记忆长河中…\"\"人生是一场旅途…\"等陈词滥调。不要开头太长（超过5行就太长了）。",tip:"<b>万能开头</b>：那一刻/那一幕/那句话+具体场景描写→点明这件事给你的触动→引出下文。",method:"<b>广州中考常考题型</b>：半命题作文/全命题作文。如\"那一刻，我___\"\"这也是一种___\"\"给___的一封信\"。",tags:["开头","技巧","点题"]},
+{ch:"作文技巧",cat:"writ",name:"结尾方法★",freq:3,formula:"①呼应开头：首尾呼应\n②点明中心：直接揭示主题\n③抒情升华：由事及理\n④留白含蓄：言有尽意无穷\n⑤引用收束：名言/诗句结尾",desc:"好结尾标准：简洁有力（3-5行）、点明主题、呼应标题、有感染力。",warn:"<b>易错</b>：不要口号式结尾（\"让我们一起努力吧\"太空洞）。不要突然结束（没有总结升华）。",tip:"<b>万能结尾模板</b>：回到开头的场景+现在的感悟+由个人上升到普遍意义。",method:"",tags:["结尾","升华","呼应"]},
+{ch:"作文技巧",cat:"writ",name:"细节描写技巧★",freq:3,formula:"动作描写：用准确动词（分解动作）\n神态描写：捕捉表情变化\n心理描写：内心独白/感受\n环境描写：烘托心情/渲染气氛",desc:"好的细节描写要\"慢镜头\"——把关键时刻的动作、表情、心理、环境都展开来写。一个好的细节比十段叙述更有感染力。",warn:"<b>易错</b>：不要\"他很感动\"→要写出怎么感动的（眼睛红了/声音颤抖/紧紧握住我的手…）。不要\"告诉\"读者→要\"展示\"给读者看。",tip:"<b>技巧</b>：五感法（看到/听到/闻到/触到/感到）。动作分解法（把一个大动作拆成3-5个小动作依次描写）。",method:"<b>例</b>：不好写法→\"妈妈很高兴\"。好写法→\"妈妈嘴角不自觉地上扬，眼睛弯成了月牙，连声音都带上了笑意：'回来啦！'她快步走到我面前，伸手摸了摸我的头。\"",tags:["细节","动作描写","五感法"]},
+{ch:"作文素材",cat:"writ",name:"常用主题与素材★",freq:3,formula:"成长类：那一刻我长大了/挫折中的成长\n亲情类：父母的爱/隔代情\n友情类：真正的朋友\n感恩类：感谢有你\n坚持类：永不放弃",desc:"每个主题准备2-3个自己的真实经历（最好是小事，因为小事更真实感人）。万能素材：①一次考试失利后的重新振作 ②父母不经意间的一个细节让你感动 ③与朋友发生矛盾后和好 ④一次体育/才艺比赛中的坚持。",warn:"<b>易错</b>：不要写假大空的事件（\"我扶老奶奶过马路\"太老套）。不要写负能量结尾。素材要真实、有细节、有自己的独特感受。",tip:"<b>素材积累</b>：每个主题准备好一个核心素材，考试时根据题目微调就行。不需要太多素材，关键是一个素材写深写透。",method:"<b>广州中考作文评分</b>：内容（是否切题/充实）+ 语言（是否生动/通顺）+ 结构（是否完整/清晰）+ 书写（是否整洁）。书写非常重要！",tags:["作文素材","主题","真实"]},
+{ch:"名著导读",cat:"read",name:"必考名著概要★",freq:3,formula:"《朝花夕拾》鲁迅：回忆性散文集10篇\n《西游记》吴承恩：神魔小说\n《骆驼祥子》老舍：三起三落\n《水浒传》施耐庵：108将\n《钢铁是怎样炼成的》奥斯特洛夫斯基：保尔",desc:"《朝花夕拾》：原名《旧事重提》。重要篇目：《从百草园到三味书屋》（童趣与封建教育对比）、《藤野先生》（弃医从文/怀念恩师）、《阿长与山海经》（底层劳动妇女的善良）。《西游记》：孙悟空（反抗精神/勇敢机智）、唐僧（善良坚定/迂腐）、猪八戒（贪吃懒惰但忠诚可爱）。",warn:"",tip:"<b>《骆驼祥子》</b>：祥子三起三落（买车→被抢/攒钱→被骗/再买→为虎妞丧事卖车），主题：旧社会把人变成鬼。<b>《水浒传》</b>：官逼民反，核心人物记住林冲/武松/鲁智深/宋江的经典情节。<b>《钢铁》</b>：保尔名言\"人最宝贵的是生命…\"",method:"<b>常考题型</b>：人物形象分析 / 情节概括 / 主题理解 / 阅读感悟。",tags:["名著","朝花夕拾","西游记","骆驼祥子"]},
+{ch:"名著导读",cat:"read",name:"更多必考名著",freq:2,formula:"《儒林外史》吴敬梓：讽刺科举\n《艾青诗选》：土地与太阳意象\n《简·爱》夏洛蒂·勃朗特\n《昆虫记》法布尔",desc:"《儒林外史》：范进（中举发疯→讽刺科举毒害）、严监生（临死两根灯芯→讽刺吝啬）、匡超人（由好变坏→社会风气败坏）。《艾青诗选》：意象——土地=祖国/太阳=光明希望。风格：忧郁中见坚强。《简·爱》：自尊自爱、追求平等的女性形象。《昆虫记》：科学与文学的结合，\"昆虫的史诗\"。",warn:"",tip:"",method:"",tags:["名著","儒林外史","艾青","简爱"]},
+];
+
+const PBANNERS={
+"爱国忧民类":[{cat:"poem",text:"家国情怀是古诗文最大主题。杜甫/范仲淹/辛弃疾/龚自珍/诸葛亮——忧国忧民、壮志报国、鞠躬尽瘁"}],
+"哲理感悟类":[{cat:"poem",text:"从自然/人生中悟出道理。常考赏析：\"山重水复\"的哲理义、\"但愿人长久\"的旷达、\"会当凌绝顶\"的壮志"}],
+"托物言志类":[{cat:"poem",text:"以物寓志：莲→高洁/陋室→安贫乐道。注意衬托手法（正衬/反衬）和比喻象征"}],
+"思乡怀人类":[{cat:"poem",text:"游子思乡/亲友分离。意象：月/雁/秋/柳等。手法：以乐景衬哀情/白描/典故"}],
+"田园山水类":[{cat:"poem",text:"桃花源→理想社会。小石潭→借景抒情（情景交融）。侧面描写/动静结合是常考手法"}],
+"文言虚词":[{cat:"wen",text:"★高频考点★「之」「而」「以」「其」「于」「为」六大虚词，每个4-5种用法要分清"}],
+"文言实词":[{cat:"wen",text:"古今异义词（最高频）+ 词类活用 + 通假字 + 一词多义。翻译题必考"}],
+"文言句式":[{cat:"wen",text:"判断句/倒装句/省略句/被动句。翻译时要还原正常语序、补出省略成分"}],
+"记叙文阅读":[{cat:"read",text:"★每年必考一篇★ 六要素+描写手法+修辞赏析+标题含义+主题理解+人物分析"}],
+"说明文阅读":[{cat:"read",text:"说明方法（举例子/列数字/作比较最常考）+ 语言准确性分析（\"能否删去\"题型）"}],
+"议论文阅读":[{cat:"read",text:"三要素（论点/论据/论证）+ 论证方法（举例/道理/对比/比喻）+ 找中心论点"}],
+"作文结构":[{cat:"writ",text:"记叙文为主。标准结构：点题开头→主体叙事（详写高潮+细节描写）→感悟升华（呼应标题）"}],
+"作文技巧":[{cat:"writ",text:"★得分关键★ 好开头+好结尾+细节描写。书写整洁也很重要！"}],
+"作文素材":[{cat:"writ",text:"真实生活小事比假大空更感人。每个主题准备1-2个核心素材，考试时微调即可"}],
+"名著导读":[{cat:"read",text:"★必考★ 人物形象+经典情节+主题理解。重点：《朝花夕拾》《西游记》《骆驼祥子》《水浒传》"}],
+};
+
+const CHAPTERS=["全部","爱国忧民类","哲理感悟类","托物言志类","思乡怀人类","田园山水类","文言虚词","文言实词","文言句式","记叙文阅读","说明文阅读","议论文阅读","作文结构","作文技巧","作文素材","名著导读"];
+const CAT_LABELS={poem:"古诗文",wen:"文言文",read:"阅读",writ:"写作"};
+const FREQ_LABELS={3:"每年必考",2:"常考",1:"偶考"};
+let curCh="全部",curCat="all",openItems=new Set();
+function getFiltered(){let d=DATA;if(curCh!=="全部")d=d.filter(x=>x.ch===curCh);if(curCat!=="all")d=d.filter(x=>x.cat===curCat);return d}
+function render(){
+  const items=getFiltered();
+  const grouped={};items.forEach(x=>{if(!grouped[x.ch])grouped[x.ch]=[];grouped[x.ch].push(x)});
+  const chOrder=CHAPTERS.slice(1);
+  const chEmoji={"爱国忧民类":"🏛️","哲理感悟类":"💡","托物言志类":"🌸","思乡怀人类":"🌙","田园山水类":"🏞️","文言虚词":"📝","文言实词":"📖","文言句式":"🔤","记叙文阅读":"📚","说明文阅读":"🔬","议论文阅读":"💬","作文结构":"🏗️","作文技巧":"✨","作文素材":"💎","名著导读":"📕"};
+  const pc=items.filter(x=>x.cat==='poem').length,wc=items.filter(x=>x.cat==='wen').length,rc=items.filter(x=>x.cat==='read').length,wrc=items.filter(x=>x.cat==='writ').length;
+  let tl='';
+  chOrder.forEach(ch=>{
+    if(!grouped[ch])return;
+    let bn='';if(PBANNERS[ch]){const bs=curCat==='all'?PBANNERS[ch]:PBANNERS[ch].filter(b=>b.cat===curCat);bn=bs.map(b=>`<div class="pbanner ${b.cat}">${b.text}</div>`).join('')}
+    tl+=`<div class="era"><div class="era-title">${chEmoji[ch]||''} ${ch}<div class="era-line"></div></div>${bn}`;
+    grouped[ch].forEach(ev=>{
+      const id=ch+ev.name,o=openItems.has(id);
+      tl+=`<div class="evt ${o?'open':''}" data-toggle="${id}"><div class="evt-bar ${ev.cat}"></div><div class="evt-body"><div class="evt-top"><span class="evt-freq f${ev.freq}">${FREQ_LABELS[ev.freq]}</span><span class="evt-cat ${ev.cat}">${CAT_LABELS[ev.cat]}</span></div><div class="evt-name">${ev.name}</div><div class="evt-detail"><div class="formula-box">${ev.formula.replace(/\n/g,'<br>')}</div><div class="evt-desc">${ev.desc}</div>${ev.warn?`<div class="evt-warn">${ev.warn}</div>`:''}${ev.tip?`<div class="evt-tip">${ev.tip}</div>`:''}${ev.method?`<div class="evt-method">${ev.method}</div>`:''}<div class="evt-tags">${ev.tags.map(t=>`<span class="evt-tag">${t}</span>`).join('')}</div></div></div></div>`;
+    });tl+=`</div>`;
+  });
+  document.getElementById('app').innerHTML=`
+    <div class="hd"><div class="hd-sub">广州中考 · 语文必备</div><div class="hd-title">语文<span>四线</span>知识图谱</div><div class="hd-desc">古诗文·文言文·现代文阅读·写作<br>${DATA.length}个知识点 · 名句+手法+答题模板+作文技巧</div>
+    <div class="legend"><div class="legend-item"><div class="legend-dot" style="background:#C0392B"></div><span style="color:rgba(255,255,255,.7)">古诗文</span></div><div class="legend-item"><div class="legend-dot" style="background:#2E86DE"></div><span style="color:rgba(255,255,255,.7)">文言文</span></div><div class="legend-item"><div class="legend-dot" style="background:#27AE60"></div><span style="color:rgba(255,255,255,.7)">阅读</span></div><div class="legend-item"><div class="legend-dot" style="background:#F39C12"></div><span style="color:rgba(255,255,255,.7)">写作</span></div></div></div>
+    <div class="periods">${CHAPTERS.map(c=>`<button class="per-btn ${curCh===c?'on':''}" data-ch="${c}">${c}</button>`).join('')}</div>
+    <div class="filters"><div class="fil ${curCat==='all'?'on-all':''}" data-cat="all">全部</div><div class="fil ${curCat==='poem'?'on-poem':''}" data-cat="poem">🔴古诗文</div><div class="fil ${curCat==='wen'?'on-wen':''}" data-cat="wen">🔵文言</div><div class="fil ${curCat==='read'?'on-read':''}" data-cat="read">🟢阅读</div><div class="fil ${curCat==='writ'?'on-writ':''}" data-cat="writ">🟡写作</div></div>
+    <div class="stats"><span>共<span class="stat-num">${items.length}</span>点</span><span>古诗文<span class="stat-num">${pc}</span></span><span>文言<span class="stat-num">${wc}</span></span><span>阅读<span class="stat-num">${rc}</span></span><span>写作<span class="stat-num">${wrc}</span></span></div>
+    <div class="timeline">${tl}</div>
+    <div class="bottom">广州中考语文 · ${DATA.length}个知识点 · 四线梳理</div>`;
+  bindEvents();
+}
+function bindEvents(){
+  document.querySelectorAll('[data-ch]').forEach(el=>el.onclick=function(){curCh=this.dataset.ch;render()});
+  document.querySelectorAll('[data-cat]').forEach(el=>el.onclick=function(){curCat=this.dataset.cat;render()});
+  document.querySelectorAll('[data-toggle]').forEach(el=>el.onclick=function(){const id=this.dataset.toggle;if(openItems.has(id))openItems.delete(id);else openItems.add(id);this.classList.toggle('open')});
+}
+render();
+</script>
+</body>
+</html>

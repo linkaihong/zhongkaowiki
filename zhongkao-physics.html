@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>广州中考 · 物理四线知识图谱</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans SC',-apple-system,sans-serif;background:#f9f8f4;color:#2c2c2c;-webkit-font-smoothing:antialiased}
+.app{max-width:430px;margin:0 auto;min-height:100vh}
+@keyframes su{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.hd{padding:54px 20px 20px;background:linear-gradient(165deg,#2c1810 0%,#5a2d0c 50%,#c06014 100%);color:#fff;position:relative;overflow:hidden}
+.hd::before{content:'';position:absolute;top:-60px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,180,50,.18),transparent 70%)}
+.hd-sub{font-size:10px;color:rgba(255,255,255,.45);font-weight:500;letter-spacing:2px}
+.hd-title{font-family:'Noto Serif SC',serif;font-size:26px;font-weight:900;margin-top:6px}
+.hd-title span{color:#FFB84C}
+.hd-desc{font-size:12px;color:rgba(255,255,255,.5);margin-top:8px;line-height:1.5}
+.legend{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600}
+.legend-dot{width:10px;height:10px;border-radius:3px}
+.periods{display:flex;gap:6px;padding:14px 20px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.periods::-webkit-scrollbar{display:none}
+.per-btn{padding:6px 14px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid #e0dcd4;font-family:inherit;background:#fff;color:#888;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.per-btn:active{transform:scale(.96)}
+.per-btn.on{background:#5a2d0c;color:#fff;border-color:#5a2d0c}
+.filters{display:flex;gap:0;padding:0 20px;margin-bottom:6px}
+.fil{flex:1;text-align:center;padding:10px 0;font-size:11px;font-weight:700;cursor:pointer;border-bottom:2.5px solid transparent;color:#aaa;transition:all .15s}
+.fil:active{opacity:.7}
+.fil.on-all{color:#5a2d0c;border-color:#5a2d0c}
+.fil.on-mech{color:#2E86DE;border-color:#2E86DE}
+.fil.on-elec{color:#E05555;border-color:#E05555}
+.fil.on-opt{color:#27AE60;border-color:#27AE60}
+.fil.on-heat{color:#F39C12;border-color:#F39C12}
+.stats{display:flex;gap:7px;padding:6px 20px 8px;font-size:10px;color:#aaa;font-weight:500;flex-wrap:wrap}
+.stat-num{font-weight:800;color:#666}
+.pbanner{margin:6px 20px 10px;padding:9px 14px;border-radius:10px;font-size:11px;font-weight:600;line-height:1.55}
+.pbanner.mech{background:#2E86DE08;border-left:3px solid #2E86DE;color:#1a5276}
+.pbanner.elec{background:#E0555508;border-left:3px solid #E05555;color:#993333}
+.pbanner.opt{background:#27AE6008;border-left:3px solid #27AE60;color:#1a6b3c}
+.pbanner.heat{background:#F39C1208;border-left:3px solid #F39C12;color:#8a6d10}
+.timeline{padding:0 20px 40px}
+.era{margin-bottom:20px}
+.era-title{font-family:'Noto Serif SC',serif;font-size:15px;font-weight:900;color:#5a2d0c;margin-bottom:8px;padding-left:2px;display:flex;align-items:center;gap:8px}
+.era-line{flex:1;height:1px;background:linear-gradient(to right,#ddd,transparent)}
+.evt{display:flex;gap:0;margin-bottom:4px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,.04);transition:all .15s;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.02)}
+.evt:active{transform:scale(.985)}
+.evt.open{box-shadow:0 2px 12px rgba(0,0,0,.06);border-color:rgba(0,0,0,.08)}
+.evt-bar{width:4px;flex-shrink:0}
+.evt-bar.mech{background:#2E86DE}.evt-bar.elec{background:#E05555}.evt-bar.opt{background:#27AE60}.evt-bar.heat{background:#F39C12}
+.evt-body{flex:1;padding:11px 13px}
+.evt-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.evt-freq{font-size:9px;font-weight:800;padding:1px 6px;border-radius:99px}
+.evt-freq.f3{background:#D4380D10;color:#D4380D}
+.evt-freq.f2{background:#E4A54115;color:#B8860B}
+.evt-freq.f1{background:#eee;color:#999}
+.evt-cat{font-size:8px;font-weight:700;padding:1px 6px;border-radius:99px}
+.evt-cat.mech{background:#2E86DE12;color:#2E86DE}.evt-cat.elec{background:#E0555512;color:#E05555}.evt-cat.opt{background:#27AE6012;color:#27AE60}.evt-cat.heat{background:#F39C1212;color:#F39C12}
+.evt-name{font-size:13px;font-weight:700;margin-top:3px;line-height:1.35}
+.evt-detail{display:none;margin-top:8px;animation:fi .25s}
+.evt.open .evt-detail{display:block}
+.formula-box{margin:6px 0;padding:10px 12px;border-radius:9px;background:#fdf6ee;font-size:15px;font-weight:800;color:#5a2d0c;letter-spacing:.3px;line-height:1.5;word-break:break-all}
+.evt-desc{font-size:11.5px;color:#777;line-height:1.75;margin-top:6px}
+.evt-warn{font-size:11px;margin-top:7px;padding:7px 10px;border-radius:8px;background:#fff5f5;color:#c0392b;line-height:1.6;font-weight:500}
+.evt-warn b{font-weight:700}
+.evt-tip{font-size:11px;margin-top:5px;padding:7px 10px;border-radius:8px;background:#f0faf0;color:#27713a;line-height:1.6;font-weight:500}
+.evt-tip b{font-weight:700}
+.evt-method{font-size:11px;margin-top:5px;padding:7px 10px;border-radius:8px;background:#f8f6f0;color:#666;line-height:1.6;font-weight:500}
+.evt-method b{font-weight:700;color:#333}
+.evt-exp{font-size:11px;margin-top:5px;padding:7px 10px;border-radius:8px;background:#f0f0ff;color:#4a4a8a;line-height:1.6;font-weight:500}
+.evt-exp b{font-weight:700;color:#2d2d6b}
+.evt-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
+.evt-tag{font-size:9px;font-weight:600;padding:2px 8px;border-radius:99px;background:#f5f3ee;color:#888}
+.bottom{text-align:center;padding:0 20px 40px;font-size:10px;color:#ccc}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+// cat: mech=力学 elec=电学 opt=光学 heat=热学
+const DATA=[
+// ========== 运动与力 ==========
+{ch:"运动与力",cat:"mech",name:"速度",freq:2,formula:"v = s / t\n单位：m/s 或 km/h\n1 m/s = 3.6 km/h",desc:"速度描述物体运动的快慢。匀速直线运动：速度大小和方向不变。变速运动用平均速度描述：v̄ = 总路程 / 总时间。",warn:"<b>易错</b>：求平均速度不能用速度的平均值！如前半程4m/s后半程6m/s，平均速度≠5m/s，应该用总路程÷总时间。单位换算：km/h → m/s 要÷3.6。",tip:"<b>技巧</b>：画路程-时间图或速度-时间图辅助分析。匀速直线运动的s-t图是过原点的直线。",method:"<b>常见题型</b>：匀速直线运动计算 / 追及问题 / 平均速度计算 / 超声波测距（s = vt/2 来回）。",exp:"<b>实验</b>：测量平均速度——斜面+小车+秒表+刻度尺。注意：让小车从静止开始释放，全程时间和路程都要测。",tags:["速度","匀速","平均速度","单位换算"]},
+{ch:"运动与力",cat:"mech",name:"参照物·运动与静止的相对性",freq:1,formula:"运动和静止是相对的\n选不同参照物，对同一物体的运动描述可能不同",desc:"参照物是被选作标准的物体（假定不动）。不能选被研究的物体自身为参照物。",warn:"<b>易错</b>：说\"物体是运动的\"必须指明参照物。地面上的人以地面为参照物是静止的，以行驶的车为参照物则是运动的。",tip:"",method:"",tags:["参照物","相对运动"]},
+{ch:"运动与力",cat:"mech",name:"力的概念·力的三要素",freq:1,formula:"力是物体对物体的作用（相互的）\n三要素：大小、方向、作用点\n单位：牛顿（N）",desc:"力的作用效果：①改变物体的运动状态 ②使物体发生形变。力的作用是相互的（你推墙，墙也推你）。力的示意图：从作用点出发，沿力的方向画带箭头的线段。",warn:"<b>易错</b>：力不能脱离物体存在。物体间不接触也可以有力（如重力、磁力）。力的作用是相互的，大小相等方向相反（作用力与反作用力）。",tip:"",method:"",tags:["力","三要素","相互作用"]},
+{ch:"运动与力",cat:"mech",name:"重力",freq:2,formula:"G = mg\ng ≈ 10 N/kg（精确值9.8 N/kg）\n方向：竖直向下",desc:"重力是由于地球的吸引而使物体受到的力。作用点：重心（质地均匀的规则物体的重心在几何中心）。g在赤道最小极点最大（因赤道离地心远）。",warn:"<b>易错</b>：重力方向是\"竖直向下\"不是\"垂直向下\"。竖直向下指向地心方向。物体重心不一定在物体上（如空心球的重心在球心）。",tip:"<b>技巧</b>：重力是所有力学题的基础。一切在地球上的物体都受重力。",method:"",tags:["重力","g","竖直向下","重心"]},
+{ch:"运动与力",cat:"mech",name:"弹力·弹簧测力计",freq:1,formula:"物体由于发生弹性形变而产生的力\n弹簧测力计原理：在弹性限度内，弹簧伸长量与所受拉力成正比",desc:"弹簧测力计使用：①校零 ②量程 ③分度值 ④沿力的方向拉弹簧（不要与外壳摩擦）。",warn:"<b>易错</b>：弹簧测力计读数时视线要与刻度盘垂直。超出弹性限度后不能恢复原状。",tip:"",method:"",tags:["弹力","弹簧测力计"]},
+{ch:"运动与力",cat:"mech",name:"摩擦力",freq:2,formula:"影响因素：①压力大小 ②接触面粗糙程度\n与接触面积无关！与速度无关！",desc:"静摩擦力：物体没有运动但有运动趋势时的摩擦力。滑动摩擦力：物体滑动时受到的摩擦力。增大摩擦：增大压力/增大粗糙度。减小摩擦：减小压力/光滑表面/滚动代替滑动/加润滑剂/气垫。",warn:"<b>易错</b>：摩擦力方向与物体相对运动方向（或趋势）相反，不一定与运动方向相反。摩擦力可以是动力（如走路时脚底的摩擦力推人向前）。",tip:"",method:"<b>实验</b>：探究摩擦力——弹簧测力计水平匀速拉物块（二力平衡时拉力=摩擦力）。控制变量法：改变压力或粗糙程度。",tags:["摩擦力","控制变量","增减摩擦"]},
+{ch:"运动与力",cat:"mech",name:"牛顿第一定律·惯性",freq:3,formula:"一切物体在没有受到力的作用时\n总保持静止状态或匀速直线运动状态\n（即运动状态不改变）",desc:"惯性：物体保持原来运动状态不变的性质。一切物体都有惯性。惯性大小只与质量有关，质量越大惯性越大。",warn:"<b>易错</b>：牛顿第一定律不能用实验直接验证（无法真正消除所有力），但可以用实验推理得出。惯性不是力！不能说\"受到惯性的作用\"，应说\"由于惯性\"。力不是维持运动的原因，力是改变运动状态的原因。",tip:"<b>技巧</b>：解释惯性现象三步法：①原来物体处于什么运动状态 ②发生了什么变化（哪部分受力改变了状态）③由于惯性，另一部分保持原来的运动状态 → 所以出现了什么现象。",method:"<b>常见题型</b>：解释惯性现象（急刹车向前倾/抖落灰尘等）/ 判断运动状态是否改变。",tags:["牛顿第一定律","惯性","运动状态"]},
+{ch:"运动与力",cat:"mech",name:"二力平衡",freq:2,formula:"二力平衡条件：\n同体·等大·反向·共线\n（作用在同一物体上/大小相等/方向相反/作用在同一直线上）",desc:"平衡状态 = 静止或匀速直线运动。处于平衡状态的物体所受合力为零。",warn:"<b>易错</b>：\"同体\"是关键！作用力与反作用力也是等大反向共线，但它们作用在不同物体上，不是平衡力。平衡力的四个条件缺一不可。",tip:"<b>技巧</b>：物体静止→受力平衡→各方向合力为零→用来列方程求未知力。物体匀速运动→也是受力平衡。",method:"",tags:["二力平衡","平衡状态","合力"]},
+
+// ========== 密度 ==========
+{ch:"密度",cat:"mech",name:"密度★",freq:3,formula:"ρ = m / V\n单位：kg/m³ 或 g/cm³\n1 g/cm³ = 1000 kg/m³ = 1×10³ kg/m³",desc:"密度是物质的特性（同种物质密度相同），与物体质量和体积无关。水的密度 ρ水 = 1.0×10³ kg/m³ = 1 g/cm³。意义：1m³的水质量是1000kg。",warn:"<b>易错</b>：密度是物质特性不随质量体积变化。但温度变化会改变密度（热胀冷缩）。单位换算：kg/m³ 和 g/cm³ 之间差1000倍。水银密度13.6×10³ kg/m³，是水的13.6倍。",tip:"<b>三个变形公式</b>：ρ=m/V → m=ρV → V=m/ρ。根据已知量选公式。",method:"<b>常见题型</b>：求密度/质量/体积 / 鉴别物质（比较密度）/ 空心实心判断（求出密度与标准值比较，或求出体积与实际比较）。",exp:"<b>实验</b>：测量密度。固体：①天平测质量m ②量筒排水法测体积V（先测水的体积V₁，放入物体后V₂，V=V₂−V₁）③ρ=m/V。液体：①空杯质量m₁ ②杯+液体总质量m₂ ③倒入量筒测体积V ④ρ=(m₂−m₁)/V。注意先称总质量再倒（减少残留误差）。",tags:["密度","物质特性","空心实心"]},
+
+// ========== 压强 ==========
+{ch:"压强",cat:"mech",name:"压强★",freq:3,formula:"p = F / S\n单位：Pa（帕斯卡）= N/m²\n1Pa = 1N/m²",desc:"压强描述压力的作用效果（单位面积上受到的压力）。增大压强：增大压力 或 减小受力面积（如刀刃磨薄/图钉尖端）。减小压强：减小压力 或 增大受力面积（如书包宽带/坦克履带/铁轨枕木）。",warn:"<b>易错</b>：F是压力不是重力！只有物体放在水平面上时压力=重力（F=G=mg）。受力面积S是两个物体相互接触的面积，不一定是物体底面积。如正方体放在比它小的桌子上，S=桌面面积而不是正方体底面积。",tip:"<b>解题思路</b>：先判断F（压力是多少）→ 再确定S（受力面积是哪个面/多大）→ 代入 p=F/S。",method:"<b>常见题型</b>：固体压强计算 / 叠放问题（在上面放物体压力增加多少）/ 切割问题。",tags:["压强","增大减小","受力面积"]},
+{ch:"压强",cat:"mech",name:"液体压强★",freq:3,formula:"p = ρgh\nρ：液体密度（kg/m³）\ng ≈ 10 N/kg\nh：深度（m）= 到液面的竖直距离",desc:"液体压强特点：①液体内部向各个方向都有压强 ②同一深度各方向压强相等 ③深度越大压强越大 ④密度越大压强越大 ⑤与容器形状无关（只看ρ和h）。",warn:"<b>易错</b>：h是深度不是高度！深度 = 从液面到所求点的竖直距离。容器底部压强只看液体深度和密度，与容器粗细/形状无关。液体对容器底部的压力 F=pS=ρghS，注意这里h是液面到底部的深度，S是底面积。",tip:"<b>连通器</b>：连通器内同种液体不流动时各液面等高。应用：茶壶/船闸/水位计。",method:"<b>常见题型</b>：求液体某深度压强 / U形管问题 / 容器底部压力和压强 / 液体压强与固体压强综合比较。",exp:"<b>实验</b>：探究液体压强——U形管压强计。橡皮膜朝不同方向→各方向都有压强。深度增大→液面差增大。换液体→密度大的液面差大。",tags:["液体压强","深度","连通器"]},
+{ch:"压强",cat:"mech",name:"大气压强",freq:2,formula:"标准大气压 p₀ = 1.013×10⁵ Pa\n≈ 10⁵ Pa ≈ 760mmHg",desc:"大气压产生原因：空气受重力且有流动性。大气压随海拔升高而减小。液体沸点随气压降低而降低（高原上水不到100°C就沸腾）。",warn:"<b>易错</b>：标准大气压能支持约10.3米高的水柱（或76cm汞柱）。抽水机最多抽10.3米高的水（一个大气压的限制）。",tip:"",method:"<b>常见题型</b>：托里拆利实验原理 / 吸盘问题（F=p₀·S）/ 高压锅原理。",exp:"<b>实验</b>：托里拆利实验——玻璃管内水银柱高度76cm。管粗细/倾斜/上提下压都不影响水银柱高度（因为只要管口在水银面以下且管顶是真空即可）。",tags:["大气压","托里拆利","沸点"]},
+{ch:"压强",cat:"mech",name:"流体压强与流速",freq:1,formula:"流速大的地方压强小\n流速小的地方压强大",desc:"应用：飞机升力（上表面弧形→流速大→压强小；下表面平→流速小→压强大→产生向上压力差）。",warn:"<b>易错</b>：是\"流速大压强小\"，不要记反。",tip:"",method:"<b>常见应用</b>：飞机升力/喷雾器/火车站台安全线/刮风掀屋顶。",tags:["流体压强","伯努利","飞机升力"]},
+
+// ========== 浮力 ==========
+{ch:"浮力",cat:"mech",name:"浮力★",freq:3,formula:"阿基米德原理：F浮 = ρ液 g V排\n浮力 = 排开的液体所受的重力\nF浮 = G排液 = ρ液 g V排",desc:"浮力产生原因：液体对物体上下表面的压力差。V排是物体浸入液体中的体积（不一定等于物体体积）。浮力只与ρ液和V排有关，与物体密度/质量/深度无关。",warn:"<b>易错</b>：物体全部浸入（浸没）时V排=V物。部分浸入时V排&lt;V物。物体下沉到更深处V排不变（全浸没）→ 浮力不变（浮力不随深度变化！前提是全浸没）。在气体中也有浮力（热气球原理）。",tip:"<b>求浮力四种方法</b>：①称量法：F浮=G−F示（弹簧测力计在空气中称重G，浸入液体后示数F示）②阿基米德：F浮=ρ液gV排 ③平衡法：漂浮/悬浮时F浮=G ④压力差法：F浮=F下−F上。",method:"<b>常见题型</b>：求浮力/判断浮沉/漂浮问题/密度计原理/轮船排水量。",exp:"<b>实验</b>：验证阿基米德原理——弹簧测力计依次测：①物体重力G ②浸入水中示数F示 ③小桶重力G桶 ④小桶+排出水重力G桶+水。验证 G−F示 = G桶+水−G桶。",tags:["浮力","阿基米德","V排","四种求法"]},
+{ch:"浮力",cat:"mech",name:"浮沉条件★",freq:3,formula:"F浮 &gt; G → 上浮（最终漂浮）→ ρ物 &lt; ρ液\nF浮 = G → 悬浮 → ρ物 = ρ液\nF浮 &lt; G → 下沉 → ρ物 &gt; ρ液",desc:"漂浮：物体静止在液面上，F浮=G，V排&lt;V物。悬浮：物体静止在液体中任意位置，F浮=G，V排=V物。上浮是过程，漂浮是最终状态。",warn:"<b>易错</b>：漂浮和悬浮都是F浮=G，区别在于V排不同。漂浮时V排&lt;V物（部分露出），悬浮时V排=V物（全部浸入）。下沉到底后F浮+F支持力=G，不能用F浮=G。",tip:"<b>漂浮公式推导</b>：F浮=G → ρ液gV排=ρ物gV物 → V排/V物 = ρ物/ρ液。如冰在水中漂浮：V排/V冰 = ρ冰/ρ水 = 0.9/1 = 9/10，即90%在水下。",method:"<b>常见题型</b>：浮沉判断 / 漂浮时V排占比 / 冰融化水位变化 / 加盐使物体浮起。",tags:["浮沉条件","漂浮","悬浮"]},
+
+// ========== 简单机械与功 ==========
+{ch:"简单机械与功",cat:"mech",name:"杠杆平衡条件★",freq:2,formula:"F₁ × L₁ = F₂ × L₂\n动力 × 动力臂 = 阻力 × 阻力臂",desc:"力臂：从支点到力的作用线的垂直距离（不是从支点到力的作用点！）。省力杠杆：动力臂&gt;阻力臂（如撬棒/扳手）。费力杠杆：动力臂&lt;阻力臂（如筷子/鱼竿）。等臂杠杆：动力臂=阻力臂（如天平）。",warn:"<b>易错</b>：力臂是\"点到线的距离\"（垂直距离），不是支点到作用点的距离。画力臂：先确定支点→延长力的作用线→从支点向力的作用线作垂线段→该垂线段就是力臂。",tip:"<b>技巧</b>：动态分析（杠杆缓慢转动过程中F如何变化）→关键是看L₁和L₂如何变化→由F₁L₁=F₂L₂推导。",method:"<b>常见题型</b>：根据杠杆平衡求力/力臂 / 画力臂 / 判断杠杆类型 / 杠杆动态分析。",exp:"<b>实验</b>：探究杠杆平衡条件——杠杆在水平位置平衡（力臂在杠杆上方便读取）。调节平衡螺母使杠杆水平。多次测量找规律。",tags:["杠杆","力臂","省力","费力"]},
+{ch:"简单机械与功",cat:"mech",name:"滑轮·滑轮组",freq:2,formula:"定滑轮：不省力，改变力的方向\n动滑轮：省一半力（F=G/2），不改变方向\n滑轮组：F = G/(n)，n为绳子段数",desc:"定滑轮实质是等臂杠杆。动滑轮实质是动力臂为阻力臂2倍的杠杆。滑轮组：数绳子段数n（与动滑轮相连的绳子段数），则F=G总/n（不计摩擦和动滑轮重时F=G物/n）。考虑动滑轮重时F=(G物+G动)/n。",warn:"<b>易错</b>：数绳子段数时只数与动滑轮相连的段数。绳子自由端移动距离 s=nh（h为物体上升高度）。",tip:"<b>组装口诀</b>：偶定奇动（n为偶数从定滑轮绕起，n为奇数从动滑轮绕起）。",method:"",tags:["滑轮","定滑轮","动滑轮","滑轮组"]},
+{ch:"简单机械与功",cat:"mech",name:"功·功率★",freq:3,formula:"功：W = Fs\n功率：P = W/t = Fv\n单位：J（焦耳）/ W（瓦特）",desc:"做功两个必要条件：①有力 ②沿力的方向有位移。不做功三种情况：有力无位移（举着不动）/有位移无力方向分量（水平匀速运动时重力不做功）/力与位移垂直。功率衡量做功的快慢。",warn:"<b>易错</b>：W=Fs中的s必须是沿力F方向上的位移。如提着重物水平走，重力方向向下但位移水平，重力不做功。P=Fv中v必须是匀速时的速度（或瞬时速度）。",tip:"<b>功率与速度</b>：P=Fv。功率一定时，F大则v小（低档爬坡力大速度慢），F小则v大（高档平路力小速度快）。",method:"<b>常见题型</b>：计算做功/功率 / 判断是否做功 / 起重机问题（注意匀速时拉力=重力）。",tags:["功","功率","不做功"]},
+{ch:"简单机械与功",cat:"mech",name:"机械效率★",freq:3,formula:"η = W有用 / W总 × 100%\nη = Gh / (Fs)（滑轮组）\nη &lt; 100%（永远不可能等于或超过100%）",desc:"有用功：对人们有用的功（W有=Gh，提升物体）。额外功：不需要但不得不做的功（克服摩擦力、提升动滑轮等）。总功=有用功+额外功。",warn:"<b>易错</b>：提高机械效率的方法是减少额外功（润滑/减轻动滑轮重）或增大有用功（增加被提升物体重力），不是增大拉力。效率无单位，用百分比表示。不计绳重和摩擦时η=G物/(G物+G动)。",tip:"<b>斜面效率</b>：η = Gh/(FL)，G为物重，h为斜面高度，F为沿斜面的推力，L为斜面长。",method:"<b>常见题型</b>：求滑轮组效率 / 已知效率求拉力 / 如何提高效率。",exp:"<b>实验</b>：测量滑轮组机械效率——弹簧测力计匀速拉动绳子自由端，测F和s；用刻度尺测物体上升高度h；天平测物重G。η=Gh/(Fs)。",tags:["机械效率","有用功","额外功","滑轮组"]},
+{ch:"简单机械与功",cat:"mech",name:"动能·势能·机械能守恒",freq:2,formula:"动能：与质量和速度有关（m↑或v↑→动能↑）\n重力势能：与质量和高度有关（m↑或h↑→势能↑）\n弹性势能：与弹性形变程度有关",desc:"动能和势能统称机械能。动能和势能可以相互转化。在只有重力做功时，机械能守恒（总量不变）。如自由落体：势能→动能，总机械能不变。滚摆/秋千/过山车都是动能和势能的转化。",warn:"<b>易错</b>：机械能守恒的条件是\"只有重力做功\"（或者说没有摩擦等其他力做功）。有摩擦时机械能减少（转化为内能）。动能大小与v²成正比（速度增大2倍，动能增大4倍）。",tip:"<b>技巧</b>：分析能量转化先找\"什么在增大什么在减小\"→ 增大的是转化来的，减小的是转化走的。",method:"<b>常见题型</b>：判断动能/势能大小比较 / 能量转化分析 / 过山车最高点最低点分析。",exp:"<b>实验</b>：探究动能大小影响因素——控制变量法。质量相同改变速度（不同高度释放小球）；速度相同改变质量（不同质量小球从同一高度释放）。通过木块被推动的距离判断动能大小。",tags:["动能","势能","机械能守恒","能量转化"]},
+
+// ========== 电学基础 ==========
+{ch:"电路基础",cat:"elec",name:"电流·电路·串并联",freq:2,formula:"电流 I 单位：A（安培）\n串联：I₁ = I₂ = I（处处相等）\n并联：I = I₁ + I₂（干路=各支路之和）",desc:"电流方向：正极→用电器→负极（与电子移动方向相反）。串联：依次连接，电流只有一条路径。并联：并列连接，电流有多条路径。短路：电源短路（烧毁电源）/ 用电器短路（用电器不工作）。",warn:"<b>易错</b>：电流方向是正极出发，与电子实际移动方向相反。串联中一处断开全部不工作。并联中各支路互不影响。电流表串联在电路中，电压表并联在被测元件两端。",tip:"<b>识别串并联</b>：去掉一个用电器，另一个是否工作→是=并联，否=串联。或者看电流路径：只有一条=串联，分支=并联。",method:"",tags:["电流","串联","并联","短路"]},
+{ch:"电路基础",cat:"elec",name:"电压",freq:2,formula:"电压 U 单位：V（伏特）\n串联：U = U₁ + U₂（总=各部分之和）\n并联：U = U₁ = U₂（各支路相等）",desc:"电压是使电荷定向移动形成电流的原因。干电池1.5V，铅蓄电池2V，家庭电路220V。安全电压≤36V（潮湿环境≤12V）。",warn:"<b>易错</b>：电压表并联在被测元件两端（电压表内阻很大，几乎不通过电流）。串联中电压按电阻成正比分配：U₁/U₂ = R₁/R₂。",tip:"",method:"",tags:["电压","安全电压","220V"]},
+{ch:"电路基础",cat:"elec",name:"电阻",freq:2,formula:"R 单位：Ω（欧姆）\n影响因素：①材料 ②长度（正比）③横截面积（反比）④温度",desc:"电阻是导体对电流的阻碍作用，是导体本身的性质。导体电阻与是否通电、电流大小、电压大小无关。滑动变阻器：通过改变接入电路中电阻丝的长度来改变电阻。",warn:"<b>易错</b>：电阻是导体本身的性质，不随电压电流变化。R=U/I只是计算公式，不表示R与U成正比/与I成反比。滑动变阻器接法：\"一上一下\"（一个接线柱接上面，一个接下面）。",tip:"<b>滑动变阻器作用</b>：①保护电路（限流）②改变电路中的电流和电压。",method:"",exp:"<b>实验</b>：使用滑动变阻器——连入电路前应将阻值调到最大。",tags:["电阻","滑动变阻器","影响因素"]},
+
+// ========== 欧姆定律 ==========
+{ch:"欧姆定律",cat:"elec",name:"欧姆定律★",freq:3,formula:"I = U / R\n变形：U = IR · R = U/I",desc:"导体中的电流与导体两端电压成正比，与导体电阻成反比。适用条件：纯电阻电路（金属导体、电热器等）。",warn:"<b>易错</b>：欧姆定律中I、U、R必须是同一段电路中同一时刻的值（对应性）。R=U/I是计算公式不是定义式，电阻不随U和I变化。串联分压：U₁/U₂=R₁/R₂。并联分流：I₁/I₂=R₂/R₁。",tip:"<b>解题核心</b>：画等效电路图→找出各元件的串并联关系→标出已知的I、U、R→用欧姆定律逐步求解未知量。",method:"<b>常见题型</b>：基本计算 / 动态电路分析（滑动变阻器移动后各表示数如何变化）/ 电路故障分析（断路/短路判断）。",exp:"<b>实验</b>：探究欧姆定律——控制变量法。①R不变，改变U（通过调节滑动变阻器），测多组I-U数据→I与U成正比。②U不变（换不同R，调节滑动变阻器使R两端电压不变），测I-R数据→I与R成反比。",tags:["欧姆定律","I=U/R","动态分析","故障分析"]},
+
+// ========== 电功率 ==========
+{ch:"电功与电功率",cat:"elec",name:"电功·电能",freq:2,formula:"W = UIt = Pt\n1 kW·h = 3.6×10⁶ J\n（1度电 = 3.6×10⁶ J）",desc:"电功是电流做的功，即电能转化为其他形式能的多少。电能表（电度表）测量用电器消耗的电能。电能表读数：前后两次读数之差 = 消耗的电能（单位kW·h）。",warn:"<b>易错</b>：kW·h是电能（功）的单位，不是功率的单位。1kW·h不是1kW×1h=1000W×3600s=3.6×10⁶J。电能表上\"3000r/(kW·h)\"表示每消耗1kW·h电能转盘转3000转。",tip:"<b>技巧</b>：利用电能表测电功率→数转盘n圈的时间t→P = (n/N)×3600/t kW（N为每kW·h转数）。",method:"",tags:["电功","电能","kW·h","电能表"]},
+{ch:"电功与电功率",cat:"elec",name:"电功率★",freq:3,formula:"P = UI = I²R = U²/R\n单位：W（瓦特）\n额定功率：额定电压下的功率",desc:"额定电压：用电器正常工作时的电压。额定功率：额定电压下的功率。实际功率随实际电压变化。灯泡亮度取决于实际功率（不是额定功率）。",warn:"<b>易错</b>：P=I²R和P=U²/R不能混用！串联用P=I²R比较（电流相同，R大的功率大/亮）。并联用P=U²/R比较（电压相同，R小的功率大/亮）。额定功率是固定的，实际功率是变化的。",tip:"<b>串联规律</b>：P₁/P₂ = R₁/R₂（电流相同，功率与电阻成正比）。<b>并联规律</b>：P₁/P₂ = R₂/R₁（电压相同，功率与电阻成反比）。",method:"<b>常见题型</b>：已知额定参数求实际功率 / 灯泡亮度比较 / 电功率计算综合题。",exp:"<b>实验</b>：测量小灯泡电功率——伏安法P=UI。调节滑动变阻器使灯泡两端电压分别为额定电压、1.2倍额定电压、0.8倍额定电压，记录电流计算功率，观察亮度。",tags:["电功率","额定功率","实际功率","亮度"]},
+{ch:"电功与电功率",cat:"elec",name:"焦耳定律·电热",freq:2,formula:"Q = I²Rt\n纯电阻电路：Q = W = UIt = Pt",desc:"电流通过导体产生的热量与电流的平方成正比、与电阻成正比、与通电时间成正比。纯电阻电路（如电热器）中电能全部转化为内能：Q=W。非纯电阻电路（如电动机）中Q&lt;W。",warn:"<b>易错</b>：Q=I²Rt对所有电路都适用。但Q=UIt=Pt只在纯电阻电路中Q=W时成立。电动机：电能→机械能+内能，Q&lt;W=UIt。电热器：电能→全部转化为内能，Q=W=UIt。",tip:"<b>串联</b>：I相同 → Q₁/Q₂ = R₁/R₂（电阻大的发热多）。<b>并联</b>：U相同 → Q₁/Q₂ = R₂/R₁（电阻小的发热多）。",method:"<b>常见题型</b>：电热器功率和产生热量计算 / 电动机问题（区分纯电阻和非纯电阻）/ 比较串并联中各电阻发热多少。",tags:["焦耳定律","电热","纯电阻","电动机"]},
+{ch:"电功与电功率",cat:"elec",name:"家庭电路·安全用电",freq:2,formula:"家庭电路电压：220V · 频率：50Hz\n火线与零线之间电压220V\n触电类型：单线触电/双线触电",desc:"家庭电路组成：进户线（火线+零线）→电能表→总开关→保险丝→各用电器（并联）。开关接在火线上（控制灯具时开关断开灯不带电更安全）。三孔插座：上地左零右火。保险丝（空气开关）：电流过大时自动断开（过载或短路）。",warn:"<b>易错</b>：测电笔使用：手指触金属体，笔尖接触被测导线。氖管发光→火线，不发光→零线。触电急救：先切断电源，再施救（不能直接用手拉触电者）。",tip:"<b>电流过大原因</b>：①短路 ②总功率过大（P总=P₁+P₂+…过大时I=P/U过大）。",method:"<b>常见题型</b>：判断火线零线 / 安全用电常识 / 三孔插座接法 / 保险丝作用。",tags:["家庭电路","安全用电","火线零线","触电"]},
+
+// ========== 电磁 ==========
+{ch:"电与磁",cat:"elec",name:"磁现象·磁场",freq:1,formula:"磁极：N（北极）S（南极）\n同名磁极相斥，异名磁极相吸\n磁场方向：从N极到S极（外部）",desc:"磁体周围存在磁场。磁场方向：放在该点的小磁针N极所指方向。磁感线：从N极出发回到S极（外部）。地磁场：地理北极附近是地磁南极（所以指南针N极指向北方）。",warn:"<b>易错</b>：磁感线是人为画出的，实际不存在。磁感线不相交。地理北极≈地磁南极（有偏角）。",tip:"",method:"",tags:["磁场","磁感线","地磁场"]},
+{ch:"电与磁",cat:"elec",name:"电生磁·电磁铁",freq:2,formula:"通电导体周围有磁场（奥斯特实验）\n电磁铁优点：①磁性强弱可调（电流大小）②磁极可变（电流方向）③磁性可控（通断电）",desc:"螺线管磁极判断：安培定则（右手螺旋定则）——右手握螺线管，四指弯曲指向电流方向，大拇指所指为N极。电磁铁应用：电磁继电器、电铃、磁悬浮列车。",warn:"<b>易错</b>：安培定则要注意电流方向是从正极流出的方向。影响电磁铁磁性强弱：电流大小和线圈匝数。",tip:"",method:"",tags:["电磁铁","安培定则","电磁继电器"]},
+{ch:"电与磁",cat:"elec",name:"磁生电·电动机·发电机",freq:2,formula:"电动机原理：通电导体在磁场中受力运动（电能→机械能）\n发电机原理：电磁感应——闭合导体在磁场中做切割磁感线运动产生电流（机械能→电能）",desc:"电磁感应（法拉第发现）：产生感应电流的条件是闭合回路中磁通量发生变化。感应电流方向与磁场方向和运动方向有关。直流电动机需要换向器，交流发电机不需要。",warn:"<b>易错</b>：电动机是\"电→磁→力→动\"（非纯电阻）。发电机是\"动→磁→电\"。电动机中有电流通过但不能用欧姆定律（因为不是纯电阻电路）。",tip:"",method:"<b>常见题型</b>：判断电动机/发电机原理 / 区分电磁感应和通电导体受力。",tags:["电动机","发电机","电磁感应"]},
+
+// ========== 光学 ==========
+{ch:"光的传播与反射",cat:"opt",name:"光的直线传播",freq:1,formula:"光在同种均匀介质中沿直线传播\n光速 c = 3×10⁸ m/s（真空中）\n光年是距离单位不是时间单位",desc:"应用：影子、日食月食、小孔成像（倒立实像）。光在不同介质中传播速度不同（真空中最快）。",warn:"<b>易错</b>：小孔成像是倒立的实像（不是虚像），是由光的直线传播形成的（不是折射/反射）。",tip:"",method:"",tags:["直线传播","光速","小孔成像"]},
+{ch:"光的传播与反射",cat:"opt",name:"光的反射定律",freq:2,formula:"反射角 = 入射角\n三线共面·两线分居法线两侧\n法线⊥反射面",desc:"镜面反射：平行光射到光滑表面后沿同一方向反射。漫反射：平行光射到粗糙表面后向各方向反射。两种反射都遵守反射定律。平面镜成像特点：等大、等距、虚像、左右对称。",warn:"<b>易错</b>：是\"反射角等于入射角\"不是\"入射角等于反射角\"（因果关系：先有入射后有反射）。入射角和反射角都是与法线的夹角，不是与反射面的夹角。",tip:"",method:"",exp:"<b>实验</b>：探究平面镜成像——用玻璃板代替平面镜（便于确定像的位置）。用两支相同蜡烛（比较像和物的大小关系）。多次测量像距和物距的关系。",tags:["反射定律","法线","平面镜成像"]},
+{ch:"光的折射与透镜",cat:"opt",name:"光的折射",freq:2,formula:"光从空气→水/玻璃：折射角 &lt; 入射角（偏向法线）\n光从水/玻璃→空气：折射角 &gt; 入射角（偏离法线）",desc:"光从光疏介质进入光密介质时偏向法线（折射角&lt;入射角）。折射时入射角增大则折射角也增大。当入射角=0°时（垂直入射），折射角=0°（不偏折但速度变化）。",warn:"<b>易错</b>：折射角和入射角都是与法线的夹角。光路可逆。不是所有情况折射角都小于入射角，要看光从哪里射入哪里。生活中的折射现象：水中筷子\"折断\"、池底看起来变浅、海市蜃楼。",tip:"",method:"",tags:["折射","光密","光疏","偏向法线"]},
+{ch:"光的折射与透镜",cat:"opt",name:"凸透镜成像规律★★",freq:3,formula:"u &gt; 2f → 缩小倒立实像（照相机）\nf &lt; u &lt; 2f → 放大倒立实像（投影仪）\nu &lt; f → 放大正立虚像（放大镜）\nu = 2f → 等大倒立实像\nu = f → 不成像",desc:"物距u：物体到透镜的距离。像距v：像到透镜的距离。规律：物近像远像变大（物体靠近透镜→像远离透镜→像变大）。实像能成在光屏上、虚像不能。f为焦距。2f处是实像放大缩小的分界点，f处是实像虚像的分界点。",warn:"<b>易错</b>：凸透镜成的实像都是倒立的，虚像都是正立的。投影仪的胶片要倒放（因为成倒立放大实像）。照相机：想让像大一些→靠近物体（减小u）→同时拉长暗箱（增大v）。近视眼→晶状体太厚→像在视网膜前→用凹透镜矫正。远视眼→晶状体太薄→像在视网膜后→用凸透镜矫正。",tip:"<b>口诀</b>：一倍焦距分虚实，二倍焦距分大小。物近像远像变大（对实像而言）。实像倒虚像正。",method:"<b>常见题型</b>：成像规律判断 / 照相机/投影仪/放大镜分析 / 近视远视矫正 / 动态分析（物体移动后像如何变化）。",exp:"<b>实验</b>：探究凸透镜成像——蜡烛、凸透镜、光屏在光具座上。①先找焦距（平行光聚焦法）②调三者中心等高 ③依次将蜡烛放在u>2f、u=2f、f<u<2f、u=f、u<f处，记录成像特点。光屏上找不到像→可能是虚像或u=f不成像。",tags:["凸透镜","成像规律","照相机","近视远视"]},
+
+// ========== 热学 ==========
+{ch:"分子动理论与内能",cat:"heat",name:"分子动理论",freq:1,formula:"①物质由分子（原子）组成\n②分子在不停地做无规则运动\n③分子间存在引力和斥力",desc:"扩散现象（如墨水滴入水中扩散）说明分子不停运动。温度越高分子运动越剧烈（扩散越快）。分子间有间隙（如水和酒精混合后总体积减小）。",warn:"<b>易错</b>：扩散是分子运动不是宏观运动（不是风吹或搅拌）。\"灰尘飞扬\"不是分子运动（灰尘不是分子）。花香扑鼻是扩散现象，是分子运动。",tip:"",method:"",tags:["分子动理论","扩散","分子运动"]},
+{ch:"分子动理论与内能",cat:"heat",name:"内能·改变内能的方式",freq:2,formula:"一切物体都有内能（与温度有关）\n改变内能两种方式：①做功 ②热传递\n两种方式等效",desc:"内能是物体内所有分子热运动的动能和分子间相互作用的势能的总和。温度升高→分子运动加剧→内能增大。做功改变内能：压缩气体气体温度升高（内能增大）；气体膨胀温度降低（内能减小）。热传递改变内能：热量从高温物体传向低温物体。",warn:"<b>易错</b>：内能与温度有关但不完全由温度决定（还与质量、物态有关）。0°C的冰也有内能。\"热量\"只能说\"吸收\"或\"放出\"，不能说\"含有热量\"。热传递的条件是温度差（不是内能差）。",tip:"",method:"",tags:["内能","做功","热传递","热量"]},
+{ch:"比热容与热量计算",cat:"heat",name:"比热容★",freq:3,formula:"c = Q / (mΔt)\n单位：J/(kg·℃)\n水的比热容 c水 = 4.2×10³ J/(kg·℃)",desc:"比热容是物质的特性（同种物质比热容相同，与质量体积无关）。水的比热容最大。含义：1kg水温度升高1°C需吸收4200J热量。比热容大的物体吸热/放热多而温度变化小（升温慢/降温慢）。",warn:"<b>易错</b>：比热容是物质特性不随质量和温度变化。但物态变化时比热容会变（冰和水的比热容不同）。",tip:"<b>水比热容大的应用</b>：汽车发动机用水冷却（水吸热多温度升高少）、暖气用水作媒介（水放热多能长时间供暖）、沿海地区昼夜温差小（海水调节温度）。",method:"",tags:["比热容","水","物质特性"]},
+{ch:"比热容与热量计算",cat:"heat",name:"热量计算★",freq:3,formula:"吸热：Q吸 = cmΔt = cm(t − t₀)\n放热：Q放 = cmΔt = cm(t₀ − t)\nΔt = 末温 − 初温（吸热）或 初温 − 末温（放热）",desc:"Q为热量（J），c为比热容，m为质量（kg），Δt为温度变化量。热平衡时Q吸=Q放（不计热损失）。",warn:"<b>易错</b>：Δt是温度变化量不是温度值。吸热时Δt=末温−初温（正值）。放热时Δt=初温−末温（正值）。混合求末温：设末温为t，Q吸=Q放→c₁m₁(t−t₁)=c₂m₂(t₂−t)。",tip:"<b>技巧</b>：热平衡方程：高温物体放热=低温物体吸热。设末温为t列方程。",method:"<b>常见题型</b>：计算吸放热量 / 热平衡求末温 / 比较不同物质升温情况 / 与燃烧放热结合。",tags:["热量计算","Δt","热平衡"]},
+{ch:"比热容与热量计算",cat:"heat",name:"热值·燃料燃烧",freq:2,formula:"Q放 = mq（固体/液体燃料）\nQ放 = Vq（气体燃料）\nq为热值，单位：J/kg 或 J/m³",desc:"热值是燃料特性：1kg某种燃料完全燃烧放出的热量。热机效率η=W有/Q总×100%（把燃料燃烧放出的热量转化为有用功的比例）。",warn:"<b>易错</b>：\"完全燃烧\"是前提。不完全燃烧时Q<mq。热值是燃料本身的性质，与燃烧是否完全无关。热机效率<100%（有废气带走热量、摩擦等损失）。",tip:"<b>综合题</b>：Q放=mq → 有用热量Q有=ηQ放 → Q有用来加热水：Q有=c水m水Δt → 可以求出水温升高多少。",method:"<b>常见题型</b>：燃料燃烧放热 / 热机效率 / 烧水问题（燃料热量→水吸热）。",tags:["热值","热机效率","完全燃烧"]},
+
+// ========== 物态变化 ==========
+{ch:"物态变化",cat:"heat",name:"六种物态变化",freq:2,formula:"熔化/汽化/升华 → 吸热\n凝固/液化/凝华 → 放热",desc:"固→液：熔化（冰化水）。液→固：凝固（水结冰）。液→气：汽化（蒸发/沸腾）。气→液：液化（水蒸气→水珠）。固→气：升华（干冰→CO₂/樟脑丸变小）。气→固：凝华（霜/雪/冰花）。",warn:"<b>易错</b>：蒸发和沸腾都是汽化。蒸发在任何温度下都能发生（只在表面）。沸腾需达到沸点且持续加热（内部和表面同时发生）。沸腾时温度不变但继续吸热。液化两种方式：降温 或 压缩体积（液化气就是压缩体积）。",tip:"<b>判断技巧</b>：先判断变化前后的物态 → 确定是哪种变化 → 判断吸放热。\"白气\"\"雾\"\"露\"\"窗玻璃内侧水珠\"都是液化（水蒸气→小水珠）。\"霜\"\"雾凇\"\"冰花\"是凝华（水蒸气→固态冰晶）。",method:"<b>常见题型</b>：判断物态变化类型和吸放热 / 解释生活现象 / 温度-时间图像分析（晶体有熔点出现平台，非晶体没有）。",exp:"<b>实验</b>：探究水沸腾——温度计读数（视线与液面齐平）。水沸腾后继续加热温度不变。气泡在上升过程中逐渐变大。",tags:["物态变化","熔化","汽化","液化","升华","凝华"]},
+];
+
+const PBANNERS={
+"运动与力":[{cat:"mech",text:"力学基础链：参照物→速度→力的三要素→重力/弹力/摩擦力→牛顿第一定律/惯性→二力平衡。理解\"力是改变运动状态的原因\""}],
+"密度":[{cat:"mech",text:"密度是物质的特性。三个公式变形灵活运用。实验测密度是高频考题"}],
+"压强":[{cat:"mech",text:"固体压强p=F/S → 液体压强p=ρgh → 大气压 → 流体压强与流速。压强是中考力学重点"}],
+"浮力":[{cat:"mech",text:"★中考计算重点★ 阿基米德原理F浮=ρ液gV排 + 浮沉条件 + 四种求浮力方法。与密度/压强综合"}],
+"简单机械与功":[{cat:"mech",text:"杠杆→滑轮→功/功率/机械效率→动能势能转化。机械效率计算是高频大题"}],
+"电路基础":[{cat:"elec",text:"电学入门：电流→电压→电阻→串并联特点。认清电路图是解电学题的基础"}],
+"欧姆定律":[{cat:"elec",text:"★电学核心★ I=U/R贯穿所有电学计算。掌握动态电路分析方法"}],
+"电功与电功率":[{cat:"elec",text:"★中考电学大题★ P=UI=I²R=U²/R + 焦耳定律Q=I²Rt。串并联中功率和发热比较"}],
+"电与磁":[{cat:"elec",text:"电生磁（奥斯特）→ 电磁铁 → 磁生电（法拉第）→ 电动机/发电机。注意区分原理"}],
+"光的传播与反射":[{cat:"opt",text:"直线传播→反射定律→平面镜成像。光路图画法是基本功"}],
+"光的折射与透镜":[{cat:"opt",text:"★必考★ 凸透镜成像规律：一倍焦距分虚实，二倍焦距分大小。近视远视矫正"}],
+"分子动理论与内能":[{cat:"heat",text:"微观世界：分子运动→内能→改变内能两种方式（做功/热传递）"}],
+"比热容与热量计算":[{cat:"heat",text:"★计算重点★ Q=cmΔt + 热值Q=mq + 热机效率。综合计算题常考"}],
+"物态变化":[{cat:"heat",text:"六种变化（吸热三种/放热三种）+ 判断生活现象 + 温度图像分析"}],
+};
+
+const CHAPTERS=["全部","运动与力","密度","压强","浮力","简单机械与功","电路基础","欧姆定律","电功与电功率","电与磁","光的传播与反射","光的折射与透镜","分子动理论与内能","比热容与热量计算","物态变化"];
+const CAT_LABELS={mech:"力学",elec:"电学",opt:"光学",heat:"热学"};
+const FREQ_LABELS={3:"每年必考",2:"常考",1:"偶考"};
+let curCh="全部",curCat="all",openItems=new Set();
+
+function getFiltered(){let d=DATA;if(curCh!=="全部")d=d.filter(x=>x.ch===curCh);if(curCat!=="all")d=d.filter(x=>x.cat===curCat);return d}
+
+function render(){
+  const items=getFiltered();
+  const grouped={};items.forEach(x=>{if(!grouped[x.ch])grouped[x.ch]=[];grouped[x.ch].push(x)});
+  const chOrder=CHAPTERS.slice(1);
+  const chEmoji={"运动与力":"🏃","密度":"🧊","压强":"🔧","浮力":"🚢","简单机械与功":"⚙️","电路基础":"🔌","欧姆定律":"⚡","电功与电功率":"💡","电与磁":"🧲","光的传播与反射":"🔦","光的折射与透镜":"🔍","分子动理论与内能":"🔬","比热容与热量计算":"🌡️","物态变化":"❄️"};
+  const mc=items.filter(x=>x.cat==='mech').length,ec=items.filter(x=>x.cat==='elec').length,oc=items.filter(x=>x.cat==='opt').length,hc=items.filter(x=>x.cat==='heat').length;
+
+  let tl='';
+  chOrder.forEach(ch=>{
+    if(!grouped[ch])return;
+    let bn='';
+    if(PBANNERS[ch]){const bs=curCat==='all'?PBANNERS[ch]:PBANNERS[ch].filter(b=>b.cat===curCat);bn=bs.map(b=>`<div class="pbanner ${b.cat}">${b.text}</div>`).join('')}
+    tl+=`<div class="era"><div class="era-title">${chEmoji[ch]||''} ${ch}<div class="era-line"></div></div>${bn}`;
+    grouped[ch].forEach(ev=>{
+      const id=ch+ev.name,o=openItems.has(id);
+      tl+=`<div class="evt ${o?'open':''}" data-toggle="${id}"><div class="evt-bar ${ev.cat}"></div><div class="evt-body"><div class="evt-top"><span class="evt-freq f${ev.freq}">${FREQ_LABELS[ev.freq]}</span><span class="evt-cat ${ev.cat}">${CAT_LABELS[ev.cat]}</span></div><div class="evt-name">${ev.name}</div><div class="evt-detail"><div class="formula-box">${ev.formula.replace(/\n/g,'<br>')}</div><div class="evt-desc">${ev.desc}</div>${ev.warn?`<div class="evt-warn">${ev.warn}</div>`:''}${ev.tip?`<div class="evt-tip">${ev.tip}</div>`:''}${ev.method?`<div class="evt-method">${ev.method}</div>`:''}${ev.exp?`<div class="evt-exp">${ev.exp}</div>`:''}<div class="evt-tags">${ev.tags.map(t=>`<span class="evt-tag">${t}</span>`).join('')}</div></div></div></div>`;
+    });
+    tl+=`</div>`;
+  });
+
+  document.getElementById('app').innerHTML=`
+    <div class="hd"><div class="hd-sub">广州中考 · 物理必备</div><div class="hd-title">物理<span>四线</span>知识图谱</div><div class="hd-desc">力学·电学·光学·热学<br>${DATA.length}个知识点 · 公式+条件+易错+实验</div>
+    <div class="legend"><div class="legend-item"><div class="legend-dot" style="background:#2E86DE"></div><span style="color:rgba(255,255,255,.7)">力学</span></div><div class="legend-item"><div class="legend-dot" style="background:#E05555"></div><span style="color:rgba(255,255,255,.7)">电学</span></div><div class="legend-item"><div class="legend-dot" style="background:#27AE60"></div><span style="color:rgba(255,255,255,.7)">光学</span></div><div class="legend-item"><div class="legend-dot" style="background:#F39C12"></div><span style="color:rgba(255,255,255,.7)">热学</span></div></div></div>
+    <div class="periods">${CHAPTERS.map(c=>`<button class="per-btn ${curCh===c?'on':''}" data-ch="${c}">${c}</button>`).join('')}</div>
+    <div class="filters"><div class="fil ${curCat==='all'?'on-all':''}" data-cat="all">全部</div><div class="fil ${curCat==='mech'?'on-mech':''}" data-cat="mech">🔵力学</div><div class="fil ${curCat==='elec'?'on-elec':''}" data-cat="elec">🔴电学</div><div class="fil ${curCat==='opt'?'on-opt':''}" data-cat="opt">🟢光学</div><div class="fil ${curCat==='heat'?'on-heat':''}" data-cat="heat">🟡热学</div></div>
+    <div class="stats"><span>共<span class="stat-num">${items.length}</span>点</span><span>力学<span class="stat-num">${mc}</span></span><span>电学<span class="stat-num">${ec}</span></span><span>光学<span class="stat-num">${oc}</span></span><span>热学<span class="stat-num">${hc}</span></span></div>
+    <div class="timeline">${tl}</div>
+    <div class="bottom">广州中考物理 · ${DATA.length}个知识点 · 四线梳理</div>`;
+  bindEvents();
+}
+function bindEvents(){
+  document.querySelectorAll('[data-ch]').forEach(el=>el.onclick=function(){curCh=this.dataset.ch;render()});
+  document.querySelectorAll('[data-cat]').forEach(el=>el.onclick=function(){curCat=this.dataset.cat;render()});
+  document.querySelectorAll('[data-toggle]').forEach(el=>el.onclick=function(){const id=this.dataset.toggle;if(openItems.has(id))openItems.delete(id);else openItems.add(id);this.classList.toggle('open')});
+}
+render();
+</script>
+</body>
+</html>

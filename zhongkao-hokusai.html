@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>卓涵's Wonderland · 天河智考 X Paradox Live</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans SC',-apple-system,sans-serif;background:#f8faf9;color:#1a2e25;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.app{max-width:430px;margin:0 auto;min-height:100vh}
+@keyframes su{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+
+.home-hd{padding:52px 22px 18px;position:relative;overflow:hidden}
+.home-hd::before{content:'';position:absolute;top:-80px;right:-60px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(124,201,168,.18),transparent 70%)}
+.home-sub{font-size:11px;color:#7CC9A8;font-weight:700;letter-spacing:1.5px}
+.home-title{font-size:24px;font-weight:900;margin-top:6px;line-height:1.3}
+.home-title .main{background:linear-gradient(135deg,#1B6B4A,#3A9D7C);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.home-title .x{font-size:13px;font-weight:700;color:#7CC9A8;display:block;margin-top:2px;letter-spacing:.5px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:99px;margin-top:12px;font-size:12px;font-weight:600;background:rgba(27,107,74,.06);color:#1B6B4A;border:1px solid rgba(27,107,74,.12)}
+.pill b{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px 36px}
+.card{border-radius:16px;padding:18px;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s}
+.card:active{transform:scale(.96)}
+.card::after{content:'';position:absolute;top:-25px;right:-25px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.1)}
+.card .em{font-size:28px;display:block;margin-bottom:8px}
+.card .nm{font-size:16px;font-weight:800;color:#fff}
+.card .ds{font-size:10px;color:rgba(255,255,255,.65);margin-top:3px}
+.card .ct{font-size:9px;color:rgba(255,255,255,.45);margin-top:8px;font-weight:500}
+.foot{padding:0 20px 40px;text-align:center;font-size:11px;color:#b0c4b8}
+
+.det-hd{padding:50px 18px 18px;color:#fff;position:relative}
+.det-hd::after{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.07)}
+.back{display:flex;align-items:center;gap:3px;font-size:13px;font-weight:500;color:rgba(255,255,255,.8);cursor:pointer;background:none;border:none;padding:3px 0;margin-bottom:10px;font-family:inherit}
+.det-title{font-size:28px;font-weight:900}
+.det-desc{font-size:12px;opacity:.65;margin-top:3px}
+
+.tabs{display:flex;gap:5px;margin-top:14px}
+.tab{padding:5px 12px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid rgba(255,255,255,.25);font-family:inherit;background:transparent;color:#fff}
+.tab.on{background:rgba(255,255,255,.22)}
+
+.sec-title{font-size:14px;font-weight:800;margin-bottom:8px;padding:0 18px}
+.items{padding:0 14px}
+
+.item{padding:13px 15px;margin-bottom:5px;border-radius:13px;cursor:pointer;background:rgba(255,255,255,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(27,107,74,.06);transition:all .15s;box-shadow:0 1px 4px rgba(0,0,0,.03)}
+.item:active{transform:scale(.98)}
+.item.open{background:rgba(255,255,255,.9);border-color:rgba(27,107,74,.15);box-shadow:0 2px 12px rgba(27,107,74,.06)}
+.item .detail-content{display:none;animation:fi .25s}
+.item.open .detail-content{display:block}
+
+.tl-row{display:flex;gap:10px}
+.tl-bar{width:3px;border-radius:2px;flex-shrink:0}
+.tl-badges{display:flex;align-items:center;gap:6px;margin-bottom:2px}
+.tl-badge{font-size:9px;font-weight:700;padding:1px 5px;border-radius:99px}
+.tl-year{font-size:10px;font-weight:700}
+.tl-must{font-size:8px;padding:1px 4px;border-radius:4px;background:rgba(27,107,74,.1);color:#1B6B4A;font-weight:700}
+.tl-event{font-size:13.5px;font-weight:700}
+.tl-detail{font-size:11.5px;color:#6b8a7a;line-height:1.75;margin-top:7px}
+.tl-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.tl-tag{font-size:9px;font-weight:600;padding:1px 7px;border-radius:99px}
+
+.f-name{font-size:11px;font-weight:600;color:#6b8a7a}
+.f-text{font-size:17px;font-weight:800;margin-top:3px;line-height:1.35}
+.f-note{font-size:11px;color:#6b8a7a;line-height:1.7;margin-top:7px}
+
+.c-top{display:flex;justify-content:space-between;align-items:center}
+.c-name{font-size:12.5px;font-weight:700}
+.c-type{font-size:9px;font-weight:700;padding:1px 7px;border-radius:99px}
+.c-eq{font-size:14px;font-weight:800;margin-top:7px;padding:7px 11px;border-radius:9px;background:rgba(27,107,74,.03);letter-spacing:.2px;line-height:1.45}
+.c-info{font-size:11px;color:#6b8a7a;line-height:1.7;margin-top:7px}
+
+.p-title{font-size:13.5px;font-weight:700}
+.p-author{font-size:10.5px;color:#9bb5a8;margin-top:1px}
+.p-lines{margin-top:9px}
+.p-line{padding:7px 0;border-bottom:1px solid rgba(27,107,74,.05)}
+.p-line:last-child{border-bottom:none}
+.p-orig{font-size:14px;font-weight:600;line-height:1.55}
+.p-mean{font-size:11px;color:#6b8a7a;margin-top:2px;line-height:1.55}
+
+.g-tense{font-size:13.5px;font-weight:700}
+.g-str{font-size:14.5px;font-weight:800;margin-top:3px}
+.g-sig{font-size:11px;color:#6b8a7a}
+.g-ex{font-size:12.5px;font-weight:500;font-style:italic;margin-top:6px;padding:7px 11px;border-radius:9px;background:rgba(27,107,74,.03)}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+const SUBJECTS=[
+{id:"history",name:"历史",color:"#1B6B4A",desc:"中外对照时间线",emoji:"🏛️"},
+{id:"chemistry",name:"化学",color:"#2D9B6E",desc:"方程式·元素·实验",emoji:"⚗️"},
+{id:"math",name:"数学",color:"#3A8D7B",desc:"公式·定理·模型",emoji:"📐"},
+{id:"chinese",name:"语文",color:"#4CAF7D",desc:"古诗文·文言·写作",emoji:"📖"},
+{id:"english",name:"英语",color:"#5B9E8F",desc:"语法·时态·句型",emoji:"🌍"},
+{id:"physics",name:"物理",color:"#1A8A5C",desc:"力学·电学·光热",emoji:"⚡"},
+{id:"politics",name:"道法",color:"#7CC9A8",desc:"法治·国情·价值观",emoji:"⚖️"}
+];
+
+const HC=[
+{y:-221,p:"前221",e:"秦统一六国",d:"嬴政建立第一个统一中央集权国家。统一文字/度量衡/货币，修长城，郡县制。",t:["秦始皇","郡县制"],lv:3},
+{y:-202,p:"前202",e:"西汉建立",d:"刘邦建汉都长安。文景之治→汉武帝大一统：推恩令/罢黜百家独尊儒术/盐铁官营。",t:["刘邦","文景之治"],lv:2},
+{y:-138,p:"前138",e:"张骞出使西域",d:"汉武帝派张骞出使西域，开辟陆上丝绸之路。促进东西方经济文化交流。",t:["丝绸之路","汉武帝"],lv:3},
+{y:-60,p:"前60",e:"西域都护府",d:"标志西域(今新疆)正式归属中央政权管辖。",t:["西域"],lv:1},
+{y:105,p:"105",e:"蔡伦改进造纸术",d:"东汉蔡伦改进造纸术，四大发明之一。促进文化传播。",t:["四大发明","造纸"],lv:2},
+{y:208,p:"208",e:"赤壁之战",d:"孙刘联军大败曹操，奠定三国鼎立格局。以少胜多的经典战役。",t:["三国","以少胜多"],lv:2},
+{y:581,p:"581",e:"隋统一·大运河",d:"杨坚建隋589年灭陈统一。隋炀帝开凿大运河(涿郡→余杭)促进南北交流。",t:["隋文帝","大运河"],lv:2},
+{y:605,p:"605",e:"科举制创立",d:"隋炀帝设进士科，科举制正式创立，延续1300年。打破门阀垄断。",t:["科举","隋炀帝"],lv:3},
+{y:618,p:"618",e:"唐朝建立",d:"李渊建唐都长安。贞观之治(太宗)→开元盛世(玄宗)。三省六部制完善。",t:["贞观之治","开元盛世"],lv:2},
+{y:641,p:"641",e:"文成公主入藏",d:"唐太宗时期文成公主嫁松赞干布，促进唐蕃友好和藏族发展。",t:["唐蕃","民族交融"],lv:1},
+{y:755,p:"755",e:"安史之乱",d:"唐由盛转衰的转折点。安禄山史思明叛乱，持续8年。藩镇割据开始。",t:["转折","藩镇"],lv:2},
+{y:960,p:"960",e:"北宋建立",d:"赵匡胤陈桥兵变建宋。重文轻武。经济重心南移完成。出现交子(最早纸币)。",t:["赵匡胤","交子"],lv:2},
+{y:1040,p:"约1040",e:"活字印刷术",d:"北宋毕昇发明胶泥活字印刷术。四大发明之一。指南针用于航海。火药用于军事。",t:["四大发明","毕昇"],lv:3},
+{y:1206,p:"1206",e:"成吉思汗统一蒙古",d:"铁木真统一蒙古各部。后蒙古西征建横跨欧亚帝国。",t:["成吉思汗"],lv:2},
+{y:1271,p:"1271",e:"元朝·行省制",d:"忽必烈建元都大都(北京)。实行行省制度加强边疆管理。设宣政院管辖西藏。",t:["忽必烈","行省制"],lv:2},
+{y:1368,p:"1368",e:"明朝建立",d:"朱元璋建明。废丞相权分六部强化皇权。后迁都北京。设锦衣卫。",t:["朱元璋","废丞相"],lv:2},
+{y:1405,p:"1405",e:"郑和下西洋",d:"七次下西洋(1405-1433)到东南亚/印度洋/东非30多个国家。世界航海壮举。比哥伦布早87年。",t:["郑和","航海"],lv:3},
+{y:1616,p:"1616",e:"后金建立→清",d:"努尔哈赤建后金。1636年皇太极改国号清。1644年清军入关定都北京。",t:["清朝"],lv:1},
+{y:1662,p:"1662",e:"郑成功收复台湾",d:"打败荷兰殖民者收复台湾。1684年清设台湾府隶属福建。",t:["郑成功","台湾"],lv:2},
+{y:1757,p:"1757",e:"闭关锁国",d:"清乾隆时只保留广州一口通商(十三行)。导致中国落后于世界潮流。",t:["十三行","落后"],lv:2},
+{y:1839,p:"1839",e:"虎门销烟",d:"林则徐销毁鸦片237万斤。振奋民族精神。成为英国发动战争的借口。",t:["林则徐"],lv:2},
+{y:1840,p:"1840",e:"鸦片战争★近代史开端",d:"1842年签《南京条约》：割香港岛/赔款2100万/五口通商/协定关税。中国开始沦为半殖民地半封建社会。",t:["南京条约","开端"],lv:3},
+{y:1851,p:"1851",e:"太平天国运动",d:"洪秀全领导(1851-1864)。定都天京，颁布《天朝田亩制度》。规模最大的农民起义。",t:["洪秀全"],lv:2},
+{y:1856,p:"1856",e:"第二次鸦片战争",d:"英法联军1860年火烧圆明园。签《北京条约》《天津条约》。割九龙司。俄国侵占150多万平方公里。",t:["圆明园","俄国"],lv:2},
+{y:1861,p:"1861",e:"洋务运动",d:"口号：自强(军事)求富(民用)。创办江南制造总局/轮船招商局等。中国近代化开端。",t:["洋务运动","自强求富"],lv:2},
+{y:1894,p:"1894",e:"甲午中日战争",d:"1895年签《马关条约》：割台湾/辽东/赔2亿两/四口通商/允设厂。大大加深半殖民地化。",t:["马关条约","台湾"],lv:3},
+{y:1898,p:"1898",e:"戊戌变法",d:"康有为梁启超发起。百日维新仅103天。谭嗣同等六君子遇害。失败但起启蒙作用。",t:["百日维新","康梁"],lv:2},
+{y:1900,p:"1900",e:"八国联军侵华",d:"1901年《辛丑条约》：赔4.5亿两/使馆界/拆炮台/禁反帝。完全沦为半殖民地半封建社会。",t:["辛丑条约","完全沦为"],lv:3},
+{y:1911,p:"1911",e:"辛亥革命★",d:"武昌起义推翻清朝，结束两千多年封建帝制。1912年建中华民国。颁布《临时约法》。",t:["武昌起义","帝制终结"],lv:3},
+{y:1915,p:"1915",e:"新文化运动",d:"陈独秀创《新青年》。高举民主(德先生)科学(赛先生)两面旗帜。文学革命：白话文。",t:["新青年","德赛先生"],lv:2},
+{y:1919,p:"1919",e:"五四运动★新民主主义开端",d:"导火索：巴黎和会中国外交失败。口号：外争主权内除国贼。工人阶级登上政治舞台。",t:["巴黎和会","新民主主义"],lv:3},
+{y:1921,p:"1921",e:"中国共产党成立★",d:"中共一大在上海召开(后转嘉兴南湖)。确定党的名称和奋斗目标。",t:["一大","上海"],lv:3},
+{y:1927,p:"1927",e:"南昌起义·井冈山",d:"8.1南昌起义打响武装反抗第一枪。毛泽东秋收起义创建井冈山根据地(农村包围城市)。",t:["南昌起义","井冈山"],lv:3},
+{y:1934,p:"1934",e:"长征·遵义会议★",d:"1935年遵义会议确立毛泽东领导地位——党的历史上生死攸关的转折点。",t:["遵义会议","转折点"],lv:3},
+{y:1937,p:"1937",e:"全面抗战爆发★",d:"七七事变(卢沟桥事变)标志全面抗日战争开始。南京大屠杀30万同胞遇难。",t:["七七事变","南京大屠杀"],lv:3},
+{y:1945,p:"1945",e:"抗日战争胜利★",d:"百年来第一次取得完全胜利的民族解放战争。台湾回归祖国。",t:["胜利","台湾光复"],lv:3},
+{y:1949,p:"1949.10.1",e:"新中国成立★",d:"毛泽东在天安门宣告中华人民共和国成立。中国人民从此站起来了。",t:["开国大典","站起来"],lv:3},
+{y:1950,p:"1950",e:"抗美援朝·土地改革",d:"抗美援朝(1950-1953)保家卫国。土地改革废除封建土地制度。",t:["抗美援朝","土地改革"],lv:2},
+{y:1953,p:"1953",e:"一五计划",d:"优先发展重工业。鞍钢/长春一汽/沈阳机床等。1957年超额完成。",t:["一五计划","重工业"],lv:2},
+{y:1956,p:"1956",e:"三大改造完成",d:"标志社会主义基本制度在中国建立。",t:["三大改造","社会主义"],lv:2},
+{y:1964,p:"1964",e:"原子弹爆炸成功",d:"中国第一颗原子弹爆炸。1967年氢弹。1970年东方红一号人造卫星。两弹一星。",t:["原子弹","两弹一星"],lv:2},
+{y:1978,p:"1978",e:"十一届三中全会★",d:"①解放思想实事求是 ②重心转到经济建设 ③实行改革开放。伟大历史转折。",t:["改革开放","转折"],lv:3},
+{y:1980,p:"1980",e:"经济特区",d:"设深圳/珠海/汕头/厦门四个经济特区。深圳是对外开放窗口。",t:["经济特区","深圳"],lv:2},
+{y:1992,p:"1992",e:"南方谈话·市场经济",d:"邓小平南方谈话解放思想。十四大确立社会主义市场经济体制目标。",t:["南方谈话","市场经济"],lv:2},
+{y:1997,p:"1997.7.1",e:"香港回归★",d:"一国两制伟大实践。1999年澳门回归。",t:["一国两制"],lv:3},
+{y:2001,p:"2001",e:"加入WTO",d:"中国加入世界贸易组织。对外开放进入新阶段。",t:["WTO"],lv:2},
+{y:2020,p:"2020",e:"脱贫攻坚·全面小康",d:"9899万农村贫困人口全部脱贫。全面建成小康社会。",t:["脱贫","小康"],lv:2}
+];
+
+const HW=[
+{y:-500,p:"前5世纪",e:"雅典民主政治",d:"伯里克利时代民主达顶峰。公民大会最高权力机关。西方民主源头。",t:["雅典","民主"],lv:2},
+{y:1350,p:"14世纪",e:"文艺复兴★",d:"起源意大利。核心：人文主义。代表：但丁《神曲》/达芬奇/莎士比亚。",t:["人文主义","意大利"],lv:3},
+{y:1492,p:"1492",e:"哥伦布发现美洲★",d:"新航路开辟使世界连为整体——全球化起点。也带来殖民掠夺。",t:["哥伦布","新航路"],lv:3},
+{y:1640,p:"1640",e:"英国资产阶级革命★",d:"1689年《权利法案》确立君主立宪制。资本主义制度首次重大胜利。",t:["权利法案","君主立宪"],lv:3},
+{y:1765,p:"1760s",e:"第一次工业革命★",d:"从英国开始。瓦特蒸汽机/火车(史蒂芬孙)/轮船(富尔顿)。蒸汽时代。",t:["蒸汽机","英国"],lv:3},
+{y:1776,p:"1776",e:"美国独立★",d:"《独立宣言》宣告美国诞生。1787年宪法确立联邦制和三权分立。",t:["独立宣言","三权分立"],lv:3},
+{y:1789,p:"1789",e:"法国大革命★",d:"攻占巴士底狱。《人权宣言》宣告人生来自由平等。拿破仑《民法典》。",t:["人权宣言","拿破仑"],lv:3},
+{y:1848,p:"1848",e:"《共产党宣言》★",d:"马克思恩格斯发表。标志马克思主义诞生。科学社会主义诞生。",t:["马克思","科学社会主义"],lv:3},
+{y:1861,p:"1861",e:"美国南北战争 / 俄国农奴改革",d:"林肯废奴维护统一。亚历山大二世废农奴制。两国走上资本主义道路。",t:["林肯","俄国"],lv:2},
+{y:1868,p:"1868",e:"日本明治维新★",d:"废藩置县/殖产兴业/文明开化。日本走上资本主义道路成为亚洲强国。",t:["明治维新"],lv:3},
+{y:1870,p:"1870s",e:"第二次工业革命★",d:"电力广泛应用→电气时代。爱迪生电灯/本茨汽车/莱特兄弟飞机。",t:["电气时代","爱迪生"],lv:3},
+{y:1914,p:"1914",e:"第一次世界大战",d:"1914-1918。导火索萨拉热窝。凡尔登(绞肉机)。凡尔赛-华盛顿体系。",t:["一战","凡尔登"],lv:2},
+{y:1917,p:"1917",e:"俄国十月革命★",d:"列宁领导。建立世界第一个社会主义国家苏俄。",t:["十月革命","列宁"],lv:3},
+{y:1929,p:"1929",e:"经济大危机",d:"1929-1933从美国蔓延全球。罗斯福新政：国家干预经济新模式。",t:["罗斯福新政","政府干预"],lv:2},
+{y:1939,p:"1939",e:"第二次世界大战★",d:"1939-1945。法西斯轴心国vs反法西斯同盟。德闪击波兰→日本投降。",t:["二战","法西斯"],lv:3},
+{y:1945,p:"1945",e:"联合国成立",d:"维护国际和平与安全。中美苏英法为安理会常任理事国。",t:["联合国"],lv:2},
+{y:1947,p:"1947",e:"冷战开始",d:"杜鲁门主义→马歇尔计划→北约/华约。两极格局形成。",t:["冷战","杜鲁门"],lv:3},
+{y:1991,p:"1991",e:"苏联解体·冷战结束★",d:"世界格局由两极向多极化发展。",t:["苏联解体","多极化"],lv:3}
+];
+
+const CHEM=[
+{cat:"🔥 燃烧与氧化",items:[{n:"碳完全燃烧",eq:"C + O₂ →点燃 CO₂",tp:"化合",info:"发白光放热，石灰水变浑浊"},{n:"碳不完全燃烧",eq:"2C + O₂ →点燃 2CO",tp:"化合",info:"CO有毒！煤气中毒原因"},{n:"铁在O₂中燃烧",eq:"3Fe + 2O₂ →点燃 Fe₃O₄",tp:"化合",info:"火星四射生成黑色固体。瓶底放水防炸裂"},{n:"镁燃烧",eq:"2Mg + O₂ →点燃 2MgO",tp:"化合",info:"耀眼白光放热生成白色固体"},{n:"氢气燃烧",eq:"2H₂ + O₂ →点燃 2H₂O",tp:"化合",info:"淡蓝色火焰，杯壁水珠。先验纯再点燃！"},{n:"甲烷燃烧",eq:"CH₄ + 2O₂ →点燃 CO₂ + 2H₂O",tp:"氧化",info:"蓝色火焰，石灰水变浑浊。天然气主成分"},{n:"铁生锈",eq:"Fe与O₂和H₂O同时接触",tp:"缓慢氧化",info:"防锈：刷漆/涂油/电镀/制不锈钢"}]},
+{cat:"💧 分解反应",items:[{n:"过氧化氢分解",eq:"2H₂O₂ →MnO₂ 2H₂O + O₂↑",tp:"分解",info:"MnO₂是催化剂(一变两不变)。木条复燃"},{n:"水的电解",eq:"2H₂O →通电 2H₂↑ + O₂↑",tp:"分解",info:"正极O₂负极H₂，体积比1:2"},{n:"高锰酸钾加热",eq:"2KMnO₄ →△ K₂MnO₄ + MnO₂ + O₂↑",tp:"分解",info:"实验室制O₂。管口放棉花"},{n:"碳酸钙分解",eq:"CaCO₃ →高温 CaO + CO₂↑",tp:"分解",info:"工业制CO₂和生石灰"}]},
+{cat:"⚡ 置换反应",items:[{n:"铁+硫酸铜",eq:"Fe + CuSO₄ → FeSO₄ + Cu",tp:"置换",info:"铁表面析出红色固体，溶液蓝→浅绿"},{n:"锌+稀盐酸",eq:"Zn + 2HCl → ZnCl₂ + H₂↑",tp:"置换",info:"实验室制H₂"},{n:"铁+稀硫酸",eq:"Fe + H₂SO₄ → FeSO₄ + H₂↑",tp:"置换",info:"铁变+2价溶液变浅绿"},{n:"H₂还原CuO",eq:"H₂ + CuO →△ Cu + H₂O",tp:"置换",info:"黑变红，管壁水珠"},{n:"CO还原CuO",eq:"CO + CuO →△ Cu + CO₂",tp:"—",info:"黑变红+石灰水变浑浊。尾气处理！"}]},
+{cat:"🧂 酸碱盐",items:[{n:"NaOH+HCl",eq:"NaOH + HCl → NaCl + H₂O",tp:"中和",info:"无明显现象。酚酞验证红→无色"},{n:"CaCO₃+HCl",eq:"CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑",tp:"复分解",info:"实验室制CO₂！固体溶解冒泡"},{n:"Ca(OH)₂+CO₂",eq:"Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O",tp:"—",info:"石灰水变浑浊=检验CO₂！"},{n:"NaOH+CuSO₄",eq:"2NaOH + CuSO₄ → Cu(OH)₂↓ + Na₂SO₄",tp:"复分解",info:"蓝色沉淀Cu(OH)₂"},{n:"NaOH+FeCl₃",eq:"3NaOH + FeCl₃ → Fe(OH)₃↓ + 3NaCl",tp:"复分解",info:"红褐色沉淀Fe(OH)₃"},{n:"AgNO₃+HCl",eq:"AgNO₃ + HCl → AgCl↓ + HNO₃",tp:"复分解",info:"检验Cl⁻：白色沉淀不溶于稀硝酸"}]},
+{cat:"📋 必记速查",items:[{n:"金属活动性",eq:"K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au",tp:"从强→弱",info:"氢前能与稀酸反应放H₂"},{n:"质量守恒",eq:"反应前总质量 = 反应后总质量",tp:"定律",info:"原子种类/数量/质量不变"},{n:"pH判断",eq:"pH<7酸性 | =7中性 | >7碱性",tp:"判断",info:"越小酸性越强，越大碱性越强"},{n:"除杂原则",eq:"不增·不减·易分离",tp:"实验",info:"除CO₂中HCl→通NaHCO₃(不能NaOH)"},{n:"离子鉴别",eq:"Cl⁻→AgNO₃白↓ | SO₄²⁻→BaCl₂白↓ | CO₃²⁻→加酸冒泡",tp:"鉴别",info:"加稀硝酸验证"}]}
+];
+
+const MATH=[
+{cat:"📈 二次函数(必考压轴)",items:[{n:"一般式",f:"y = ax² + bx + c (a≠0)",note:"a>0开口向上 a<0向下。c是y轴截距"},{n:"顶点式",f:"y = a(x−h)² + k",note:"顶点(h,k) 对称轴x=h"},{n:"对称轴",f:"x = −b/(2a)",note:"代入得纵坐标"},{n:"判别式",f:"Δ = b²−4ac",note:"Δ>0两不等根 Δ=0两等根 Δ<0无实根"},{n:"韦达定理",f:"x₁+x₂=−b/a  x₁·x₂=c/a",note:"由两根反推系数"}]},
+{cat:"📝 方程与不等式",items:[{n:"求根公式",f:"x = (−b±√Δ)/(2a)",note:"Δ≥0时有解"},{n:"分式方程",f:"去分母→整式方程→验根！",note:"增根使分母=0。必须验根"},{n:"不等式组口诀",f:"同大取大 同小取小 大小小大取中间",note:"大大小小无解"}]},
+{cat:"📐 几何核心",items:[{n:"勾股定理",f:"a² + b² = c²",note:"常用：3-4-5 / 5-12-13 / 8-15-17"},{n:"相似判定",f:"AA / SAS / SSS(比例)",note:"面积比=相似比² 周长比=相似比"},{n:"全等判定",f:"SSS / SAS / ASA / AAS / HL",note:"SSA不行！HL限直角△"},{n:"圆周角",f:"圆周角 = 同弧圆心角的½",note:"直径所对圆周角=90°"},{n:"切线性质",f:"切线 ⊥ 过切点的半径",note:"从外一点两切线长相等"},{n:"弧长/扇形",f:"l=nπr/180  S=nπr²/360",note:""}]},
+{cat:"🔢 数与式",items:[{n:"平方差",f:"a²−b² = (a+b)(a−b)",note:""},{n:"完全平方",f:"(a±b)² = a²±2ab+b²",note:"注意中间项"},{n:"绝对值",f:"|a|≥0恒成立",note:"|a|=a(a≥0) 或−a(a<0)"},{n:"科学记数法",f:"a×10ⁿ (1≤|a|<10)",note:"302000=3.02×10⁵"}]},
+{cat:"📊 统计概率",items:[{n:"概率",f:"P = 有利/总数",note:"列表法/树状图法"},{n:"中位数",f:"排序后最中间",note:"偶数个取中间两个平均"},{n:"方差",f:"S²=Σ(xi−x̄)²/n",note:"越小越稳定"}]},
+{cat:"🔄 函数基础",items:[{n:"正比例",f:"y=kx (k≠0)",note:"过原点直线"},{n:"一次函数",f:"y=kx+b",note:"k>0递增 k<0递减"},{n:"反比例",f:"y=k/x (k≠0)",note:"双曲线"}]}
+];
+
+const CHN=[
+{cat:"📜 必背名句",items:[
+{t:"《论语》",a:"孔子",ls:[["学而时习之，不亦说乎？","学了按时复习(说=悦)"],["温故而知新，可以为师矣。","温习旧知获新理解"],["三人行，必有我师焉。","虚心学习"],["学而不思则罔，思而不学则殆。","学思结合"],["己所不欲，勿施于人。","推己及人"]]},
+{t:"《望岳》",a:"杜甫",ls:[["会当凌绝顶，一览众山小。","勇于攀登的壮志"]]},
+{t:"《春望》",a:"杜甫",ls:[["感时花溅泪，恨别鸟惊心。","拟人/移情于物"],["烽火连三月，家书抵万金。","夸张。思乡忧国"]]},
+{t:"《行路难》",a:"李白",ls:[["长风破浪会有时，直挂云帆济沧海。","乐观自信终将实现理想"]]},
+{t:"《游山西村》",a:"陆游",ls:[["山重水复疑无路，柳暗花明又一村。","困境现转机"]]},
+{t:"《水调歌头》",a:"苏轼",ls:[["但愿人长久，千里共婵娟。","美好祝愿(婵娟=月亮)"]]},
+{t:"《岳阳楼记》",a:"范仲淹",ls:[["先天下之忧而忧，后天下之乐而乐。","忧国忧民"],["不以物喜，不以己悲。","旷达胸怀"]]},
+{t:"《天净沙·秋思》",a:"马致远",ls:[["枯藤老树昏鸦，小桥流水人家。","六个意象对比衬托"],["夕阳西下，断肠人在天涯。","羁旅思乡"]]},
+{t:"《陋室铭》",a:"刘禹锡",ls:[["斯是陋室，惟吾德馨。","品德高尚使陋室生辉"],["谈笑有鸿儒，往来无白丁。","对偶。交往之雅"]]},
+{t:"《爱莲说》",a:"周敦颐",ls:[["出淤泥而不染，濯清涟而不妖。","不同流合污(托物言志)"],["莲，花之君子者也。","莲=君子 菊=隐逸 牡丹=富贵"]]},
+{t:"《桃花源记》",a:"陶渊明",ls:[["黄发垂髫，并怡然自乐。","老幼安乐。向往和平社会"]]},
+{t:"《出师表》",a:"诸葛亮",ls:[["受任于败军之际，奉命于危难之间。","鞠躬尽瘁"]]},
+{t:"《江城子》",a:"苏轼",ls:[["会挽雕弓如满月，西北望，射天狼。","报国壮志(天狼=西夏)"]]},
+{t:"《己亥杂诗》",a:"龚自珍",ls:[["落红不是无情物，化作春泥更护花。","奉献精神"]]},
+{t:"《关雎》",a:"《诗经》",ls:[["关关雎鸠，在河之洲。窈窕淑女，君子好逑。","比兴手法"]]},
+]},
+{cat:"📖 文言虚词",items:[
+{t:"「之」四种",a:"",ls:[["①代词：学而时习之","代事物"],["②的：水陆草木之花","助词"],["③到：送杜少府之任蜀州","动词"],["④取消独立性：予独爱莲之出淤泥","语法作用"]]},
+{t:"「而」四种",a:"",ls:[["①转折：人不知而不愠","但是"],["②顺承：温故而知新","就"],["③并列：中峨冠而多髯者","和"],["④修饰：笑而止之","地"]]},
+]},
+{cat:"✏️ 写作·修辞·病句",items:[
+{t:"六种修辞效果",a:"",ls:[["比喻：化抽象为形象","生动"],["拟人：赋人感情","亲切"],["排比：增强气势","强调"],["夸张：突出强调","印象深刻"],["反复：增强节奏","强调"],["设问：引起思考","引出下文"]]},
+{t:"病句六类型",a:"",ls:[["①成分残缺","通过…使…(缺主语)"],["②搭配不当","提高水平✓ 提高数量✗"],["③语序不当","按时间/范围/程度排"],["④前后矛盾","大约…左右(重复)"],["⑤成分赘余","约…左右"],["⑥不合逻辑","老师和班主任(包含关系)"]]},
+]},
+{cat:"📚 名著导读",items:[
+{t:"《朝花夕拾》",a:"鲁迅",ls:[["回忆性散文集10篇","原名《旧事重提》"],["篇目","百草园/藤野先生/阿长与山海经"]]},
+{t:"《西游记》",a:"吴承恩",ls:[["神魔小说","四大名著"],["人物","悟空(反抗) 唐僧(执着) 八戒(忠诚)"]]},
+{t:"《骆驼祥子》",a:"老舍",ls:[["三起三落","三次买车三次失去"],["主题","旧社会把人变成鬼"]]},
+{t:"《水浒传》",a:"施耐庵",ls:[["108将梁山聚义","章回体白话小说"],["经典","林冲风雪山神庙/武松打虎/鲁提辖拳打镇关西"]]},
+{t:"《钢铁是怎样炼成的》",a:"奥斯特洛夫斯基",ls:[["保尔·柯察金","自传体"],["主题","钢铁般意志在斗争中炼成"]]},
+]}
+];
+
+const ENG=[
+{cat:"⏰ 八大时态",items:[{tn:"一般现在时",str:"do/does",sig:"always, usually, every day",ex:"She plays piano every evening."},{tn:"一般过去时",str:"did / V-ed",sig:"yesterday, last, ago",ex:"We visited the museum last Sunday."},{tn:"一般将来时",str:"will do / be going to",sig:"tomorrow, next, soon",ex:"It is going to rain."},{tn:"现在进行时",str:"am/is/are + V-ing",sig:"now, look, listen",ex:"Look! They are playing."},{tn:"过去进行时",str:"was/were + V-ing",sig:"at that time, when…",ex:"I was reading when he called."},{tn:"现在完成时★",str:"have/has + p.p.",sig:"since, for, already, yet, ever",ex:"She has learned English for 5 years."},{tn:"过去完成时",str:"had + p.p.",sig:"by the time, before",ex:"He had left before I arrived."},{tn:"被动语态",str:"be + done",sig:"by…",ex:"The bridge was built in 1990."}]},
+{cat:"🔗 三大从句",items:[{tn:"宾语从句★★",str:"连接词 + 主 + 谓(陈述语序！)",sig:"主过从过！that/if/wh-",ex:"Could you tell me where he lives?"},{tn:"定语从句",str:"先行词 + who/which/that",sig:"人who/that 物which/that",ex:"The boy who is reading is my brother."},{tn:"条件状语从句",str:"If + 一般现在，主句 + will",sig:"主将从现！",ex:"If it rains, we will stay home."},{tn:"让步状语从句",str:"although/though + 句子",sig:"although不与but连用！",ex:"Although he is young, he works hard."}]},
+{cat:"⭐ 高频句型",items:[{tn:"so…that",str:"so + adj + that",sig:"如此…以至于",ex:"He ran so fast that nobody caught him."},{tn:"too…to",str:"too + adj + to do",sig:"太…以至不能",ex:"Too heavy to carry."},{tn:"not…until",str:"not…until + 时间",sig:"直到…才",ex:"He didn't sleep until midnight."},{tn:"It takes…to",str:"It takes sb. time to do",sig:"花时间做事",ex:"It took me an hour."},{tn:"the more…the more",str:"The+比较级, the+比较级",sig:"越…越",ex:"The harder you work, the luckier you get."}]},
+{cat:"✍️ 写作模板",items:[{tn:"开头句",str:"Nowadays, ... has become...",sig:"引出话题",ex:"Nowadays, protecting the environment has become important."},{tn:"给建议",str:"I think we should... / Why not...?",sig:"建议类",ex:"I think we should read more books."},{tn:"表观点",str:"In my opinion... / I believe that...",sig:"观点类",ex:"In my opinion, exercise is good for body and mind."},{tn:"结尾句",str:"All in all... / I hope that...",sig:"总结",ex:"All in all, let's make our city more beautiful."}]}
+];
+
+const PHY=[
+{cat:"🏃 力学",items:[{n:"速度",f:"v = s/t",note:"1m/s = 3.6km/h"},{n:"重力",f:"G = mg",note:"g≈10N/kg 方向竖直向下"},{n:"密度",f:"ρ = m/V",note:"水ρ=1.0×10³kg/m³ 物质特性"},{n:"压强",f:"p = F/S",note:"增大压强：增力或减面积"},{n:"液体压强",f:"p = ρgh",note:"只与密度和深度有关"},{n:"浮力",f:"F浮 = ρ液gV排",note:"F浮>G上浮 =G悬浮 <G下沉"},{n:"杠杆",f:"F₁L₁ = F₂L₂",note:"动力×力臂=阻力×力臂"},{n:"功",f:"W = Fs",note:"单位J"},{n:"功率",f:"P = W/t = Fv",note:"单位W 描述做功快慢"},{n:"机械效率",f:"η = W有/W总",note:"η<100%"}]},
+{cat:"⚡ 电学",items:[{n:"欧姆定律★",f:"I = U/R",note:"核心！U=IR R=U/I"},{n:"电功",f:"W = UIt = Pt",note:"1kW·h = 3.6×10⁶J"},{n:"电功率",f:"P = UI = I²R = U²/R",note:"额定功率看铭牌"},{n:"焦耳定律",f:"Q = I²Rt",note:"纯电阻Q=W"},{n:"串联",f:"I同 U=U₁+U₂ R=R₁+R₂",note:"电压按电阻正比分"},{n:"并联",f:"U同 I=I₁+I₂",note:"电流按电阻反比分"}]},
+{cat:"🔍 光学·热学",items:[{n:"凸透镜成像★",f:"u>2f缩小实像 | f<u<2f放大实像 | u<f放大虚像",note:"照相机|投影仪|放大镜"},{n:"反射定律",f:"反射角 = 入射角",note:"三线共面两线分居"},{n:"热量",f:"Q = cmΔt",note:"水c最大=4.2×10³"},{n:"比热容",f:"单位质量升1℃吸热",note:"越大温度变化越慢"}]},
+{cat:"🔬 重要实验",items:[{n:"测密度",f:"天平测m + 量筒测V → ρ=m/V",note:"固体先测m再排水法测V"},{n:"探究欧姆定律",f:"控制变量法",note:"滑动变阻器：保护+改变U"},{n:"测电功率",f:"P=UI 读表计算",note:"调滑动变阻器使U=额定值"}]}
+];
+
+const POL=[
+{cat:"🏛️ 核心制度(易混)",items:[{n:"根本法",eq:"宪法",tp:"法律",info:"最高法律效力。国家总章程"},{n:"根本政治制度",eq:"人民代表大会制度",tp:"制度",info:"只有一个！当家作主的根本途径"},{n:"基本政治制度(3个)",eq:"民族区域自治 / 多党合作政治协商 / 基层群众自治",tp:"制度",info:"\"基本\"不是\"根本\"！"},{n:"基本经济制度",eq:"公有制为主体，多种所有制共同发展",tp:"经济",info:"非公有制是重要组成部分"},{n:"根本制度",eq:"社会主义制度",tp:"制度",info:"区分根本制度≠根本政治制度"}]},
+{cat:"🌟 核心价值观",items:[{n:"国家层面",eq:"富强·民主·文明·和谐",tp:"目标",info:""},{n:"社会层面",eq:"自由·平等·公正·法治",tp:"取向",info:""},{n:"个人层面★",eq:"爱国·敬业·诚信·友善",tp:"准则",info:"最常考！"}]},
+{cat:"📋 国策vs战略(超易混！)",items:[{n:"基本国策",eq:"对外开放·节约资源保护环境·计划生育·男女平等",tp:"国策",info:"⚠️科教兴国不是国策！"},{n:"发展战略",eq:"科教兴国·人才强国·创新驱动·可持续发展·乡村振兴",tp:"战略",info:"科教兴国是战略！"},{n:"新发展理念",eq:"创新·协调·绿色·开放·共享",tp:"理念",info:"创新=第一动力 共享=根本目的"}]},
+{cat:"⚖️ 法律常识",items:[{n:"最基本权利",eq:"人身自由权",tp:"权利",info:"享有其他权利的前提"},{n:"违法三类",eq:"行政违法→民事违法→刑事违法(犯罪)",tp:"法律",info:"犯罪三特征：社会危害性+刑事违法性+应受刑罚"},{n:"刑罚分类",eq:"主刑(管制/拘役/有期/无期/死刑)+附加刑",tp:"刑罚",info:"拘留≠拘役！拘留是行政处罚"},{n:"未成年人保护",eq:"家庭·学校·社会·网络·司法·政府",tp:"保护",info:"六大保护"}]},
+{cat:"🇨🇳 国情+答题框架",items:[{n:"基本国情",eq:"社会主义初级阶段",tp:"国情",info:"最大国情"},{n:"主要矛盾",eq:"美好生活需要 vs 不平衡不充分的发展",tp:"矛盾",info:"十九大表述"},{n:"四个自信",eq:"道路·理论·制度·文化",tp:"自信",info:"文化自信最基础最广泛"},{n:"答题：为什么",eq:"①是什么→②为什么重要→③不做会怎样",tp:"模板",info:"答3点以上"},{n:"答题：怎么做",eq:"国家(立法)+社会(宣传)+个人(行动)",tp:"模板",info:"至少三个角度"}]}
+];
+
+// ===== COUNTS =====
+const counts={};
+SUBJECTS.forEach(s=>{
+  if(s.id==='history') counts[s.id]=HC.length+HW.length;
+  else{
+    const d={chemistry:CHEM,math:MATH,chinese:CHN,english:ENG,physics:PHY,politics:POL}[s.id];
+    counts[s.id]=d?d.reduce((a,c)=>a+c.items.length,0):0;
+  }
+});
+
+// ===== STATE =====
+
+// ===== HOKUSAI QUOTES =====
+const QUOTES=[
+  "「绝不原谅……不认真复习的家伙。」",
+  "「这道题……好可爱。再做一遍吧。」",
+  "「猫也会一遍遍练习捕猎……你也可以的。」",
+  "「不要怕犯错。错题本……是最温柔的朋友。」",
+  "「一个人复习也不孤单……因为知识会陪着你。」",
+  "「做完这一页……就去摸猫。」",
+  "「坚持下去的人……都很可爱。」",
+];
+
+// ===== STATE =====
+let currentPage='home';
+let histMode='dual';
+let openItems=new Set();
+
+function render(){
+  const app=document.getElementById('app');
+  if(currentPage==='home') app.innerHTML=renderHome();
+  else app.innerHTML=renderDetail();
+  bindEvents();
+}
+
+function renderHome(){
+  const t=new Date("2026-06-20T09:00:00+08:00");
+  const days=Math.max(0,Math.ceil((t-new Date())/864e5));
+  const q=QUOTES[Math.floor(Math.random()*QUOTES.length)];
+  let cards=SUBJECTS.map((s,i)=>`
+    <div class="card" data-go="${s.id}" style="background:linear-gradient(135deg,${s.color},${s.color}bb);animation:su .4s cubic-bezier(.16,1,.3,1) ${.1+i*.04}s both">
+      <span class="em">${s.emoji}</span>
+      <div class="nm">${s.name}</div>
+      <div class="ds">${s.desc}</div>
+      <div class="ct">${counts[s.id]} 个知识点</div>
+    </div>`).join('');
+  return `
+    <div class="home-hd">
+      <div class="home-sub" style="animation:su .45s cubic-bezier(.16,1,.3,1) both">✦ 卓涵's Wonderland ✦</div>
+      <h1 class="home-title" style="animation:su .45s cubic-bezier(.16,1,.3,1) .04s both">
+        <span class="main">天河智考</span>
+        <span class="x">X Paradox Live</span>
+      </h1>
+      <div class="pill" style="animation:su .45s cubic-bezier(.16,1,.3,1) .08s both">
+        🔥 距中考 <b>${days}</b> 天
+      </div>
+      <div style="margin-top:16px;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,rgba(27,107,74,.05),rgba(124,201,168,.05));border:1px solid rgba(27,107,74,.08);animation:su .45s cubic-bezier(.16,1,.3,1) .12s both">
+        <div style="font-size:12px;color:#1B6B4A;line-height:1.6;font-weight:500">${q}</div>
+        <div style="font-size:9px;color:#7CC9A8;margin-top:6px;text-align:right;font-weight:600">—— 征木北斋 · 恶汉奴等</div>
+      </div>
+    </div>
+    <div class="grid">${cards}</div>
+    <div class="foot">
+      <div>点击学科卡片查看 · 点击条目展开详情</div>
+      <div style="font-size:9px;margin-top:4px;color:#c5d8ce">Inspired by 征木北斋 🐾 Akanyatsura</div>
+    </div>`;
+}
+
+function renderDetail(){
+  const s=SUBJECTS.find(x=>x.id===currentPage);
+  if(!s) return '';
+  let tabs='';
+  if(currentPage==='history'){
+    tabs=`<div class="tabs">
+      <button class="tab ${histMode==='dual'?'on':''}" data-hist="dual">🔀 中外对照</button>
+      <button class="tab ${histMode==='china'?'on':''}" data-hist="china">🇨🇳 中国史</button>
+      <button class="tab ${histMode==='world'?'on':''}" data-hist="world">🌍 世界史</button>
+    </div>`;
+  }
+  // Pick a subject-specific encouragement
+  const tips={history:"「历史的每一页……都藏着考点呢。」",chemistry:"「方程式要配平……就像猫的四只脚要着地。」",math:"「数学公式……其实很可爱的。」",chinese:"「古诗背多了……说话都会变好听。」",english:"「英语语法……比猫的性格好懂多了。」",physics:"「物理公式不用怕……记住单位就对了。」",politics:"「道法要背的东西很多……但北斋相信你。」"};
+  let body='';
+  if(currentPage==='history') body=renderTimeline(s.color);
+  else if(currentPage==='math'||currentPage==='physics') body=renderFormulas(currentPage==='math'?MATH:PHY,s.color);
+  else if(currentPage==='chemistry'||currentPage==='politics') body=renderCards(currentPage==='chemistry'?CHEM:POL,s.color);
+  else if(currentPage==='chinese') body=renderChinese(CHN,s.color);
+  else if(currentPage==='english') body=renderEnglish(ENG,s.color);
+  return `<div class="det-hd" style="background:linear-gradient(135deg,${s.color},${s.color}bb)"><button class="back" data-back>← 返回</button><div class="det-title">${s.emoji} ${s.name}</div><div class="det-desc">${s.desc} · ${counts[s.id]}个知识点</div>${tabs}<div style="margin-top:12px;font-size:10px;color:rgba(255,255,255,.55);font-style:italic">${tips[currentPage]||''} <span style="opacity:.6">—— 北斋</span></div></div><div style="padding:14px 0 36px">${body}</div>`;
+}
+
+function renderTimeline(color){
+  let all=[...HC.map(x=>({...x,src:'cn'})),...HW.map(x=>({...x,src:'w'}))].sort((a,b)=>a.y-b.y);
+  if(histMode==='china') all=all.filter(x=>x.src==='cn');
+  if(histMode==='world') all=all.filter(x=>x.src==='w');
+  return '<div class="items">'+all.map((x,i)=>{
+    const cn=x.src==='cn',c=cn?'#1B6B4A':'#3A8D7B',id='h'+x.y+x.e,o=openItems.has(id);
+    return `<div class="item ${o?'open':''}" data-toggle="${id}"><div class="tl-row"><div class="tl-bar" style="background:${x.lv===3?c:c+'55'}"></div><div style="flex:1"><div class="tl-badges"><span class="tl-badge" style="background:${cn?'#1B6B4A12':'#3A8D7B12'};color:${c}">${cn?'中':'外'}</span><span class="tl-year" style="color:${c}">${x.p}</span>${x.lv===3?'<span class="tl-must">★必考</span>':''}</div><div class="tl-event">${x.e}</div><div class="detail-content"><div class="tl-detail">${x.d}</div><div class="tl-tags">${x.t.map(tag=>`<span class="tl-tag" style="background:${c}10;color:${c}">${tag}</span>`).join('')}</div></div></div></div></div>`;
+  }).join('')+'</div>';
+}
+
+function renderFormulas(data,color){
+  return data.map((sec,si)=>`<div style="margin-bottom:20px"><div class="sec-title">${sec.cat}</div><div class="items">${sec.items.map((it,i)=>{
+    const id='f'+si+'-'+i,o=openItems.has(id);
+    return `<div class="item ${o?'open':''}" data-toggle="${id}"><div class="f-name">${it.n}</div><div class="f-text" style="color:${color}">${it.f}</div><div class="detail-content"><div class="f-note">${it.note||''}</div></div></div>`;
+  }).join('')}</div></div>`).join('');
+}
+
+function renderCards(data,color){
+  return data.map((sec,si)=>`<div style="margin-bottom:20px"><div class="sec-title">${sec.cat}</div><div class="items">${sec.items.map((it,i)=>{
+    const id='c'+si+'-'+i,o=openItems.has(id);
+    return `<div class="item ${o?'open':''}" data-toggle="${id}"><div class="c-top"><span class="c-name" style="color:${color}">${it.n}</span><span class="c-type" style="background:${color}12;color:${color}">${it.tp}</span></div><div class="c-eq">${it.eq}</div><div class="detail-content"><div class="c-info">${it.info||''}</div></div></div>`;
+  }).join('')}</div></div>`).join('');
+}
+
+function renderChinese(data,color){
+  return data.map((sec,si)=>`<div style="margin-bottom:20px"><div class="sec-title">${sec.cat}</div><div class="items">${sec.items.map((it,i)=>{
+    const id='cn'+si+'-'+i,o=openItems.has(id);
+    return `<div class="item ${o?'open':''}" data-toggle="${id}"><div class="p-title">${it.t}</div>${it.a?`<div class="p-author">${it.a}</div>`:''}<div class="detail-content"><div class="p-lines">${it.ls.map(l=>`<div class="p-line"><div class="p-orig" style="color:${color}">${l[0]}</div><div class="p-mean">${l[1]}</div></div>`).join('')}</div></div></div>`;
+  }).join('')}</div></div>`).join('');
+}
+
+function renderEnglish(data,color){
+  return data.map((sec,si)=>`<div style="margin-bottom:20px"><div class="sec-title">${sec.cat}</div><div class="items">${sec.items.map((it,i)=>{
+    const id='en'+si+'-'+i,o=openItems.has(id);
+    return `<div class="item ${o?'open':''}" data-toggle="${id}"><div class="g-tense">${it.tn}</div><div class="g-str" style="color:${color}">${it.str}</div><div class="detail-content">${it.sig?`<div class="g-sig">📌 ${it.sig}</div>`:''}<div class="g-ex">${it.ex}</div></div></div>`;
+  }).join('')}</div></div>`).join('');
+}
+
+function bindEvents(){
+  document.querySelectorAll('[data-go]').forEach(el=>el.onclick=function(){
+    currentPage=this.dataset.go;openItems=new Set();render();window.scrollTo(0,0);
+  });
+  document.querySelectorAll('[data-back]').forEach(el=>el.onclick=function(){
+    currentPage='home';openItems=new Set();render();
+  });
+  document.querySelectorAll('[data-toggle]').forEach(el=>el.onclick=function(){
+    const id=this.dataset.toggle;
+    if(openItems.has(id))openItems.delete(id);else openItems.add(id);
+    this.classList.toggle('open');
+  });
+  document.querySelectorAll('[data-hist]').forEach(el=>el.onclick=function(ev){
+    ev.stopPropagation();histMode=this.dataset.hist;render();
+  });
+}
+render();
+</script>
+</body>
+</html>
