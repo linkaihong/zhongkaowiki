@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>广州中考 · 2026作文押题预测</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans SC',-apple-system,sans-serif;background:#faf8f5;color:#2c2c2c;-webkit-font-smoothing:antialiased}
+.app{max-width:430px;margin:0 auto;min-height:100vh}
+@keyframes su{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+
+.hd{padding:54px 20px 22px;background:linear-gradient(165deg,#3b0a0a 0%,#7a1a1a 50%,#c0392b 100%);color:#fff;position:relative;overflow:hidden}
+.hd::before{content:'';position:absolute;top:-60px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,120,.15),transparent 70%)}
+.hd-sub{font-size:10px;color:rgba(255,255,255,.45);font-weight:500;letter-spacing:2px}
+.hd-title{font-family:'Noto Serif SC',serif;font-size:26px;font-weight:900;margin-top:6px}
+.hd-title span{color:#F5B041}
+.hd-desc{font-size:12px;color:rgba(255,255,255,.5);margin-top:8px;line-height:1.5}
+.hd-quote{margin-top:14px;padding:10px 14px;background:rgba(255,255,255,.08);border-left:2px solid #F5B041;border-radius:0 8px 8px 0;font-size:11px;color:rgba(255,255,255,.75);line-height:1.65;font-style:italic}
+.hd-quote b{color:#F5B041;font-style:normal}
+
+/* History section */
+.hist{padding:18px 20px;background:#fff}
+.hist-title{font-family:'Noto Serif SC',serif;font-size:14px;font-weight:900;color:#7a1a1a;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.hist-title::after{content:'';flex:1;height:1px;background:linear-gradient(to right,#ddd,transparent)}
+.hist-year{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed #eee;font-size:12px}
+.hist-year:last-child{border-bottom:none}
+.hist-y{font-weight:900;color:#c0392b;flex-shrink:0;width:44px}
+.hist-t{color:#333;font-weight:600;line-height:1.55}
+.hist-tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:9px;font-weight:700;background:#fff4e6;color:#b8860b;margin-left:6px;vertical-align:middle}
+
+/* Trends */
+.trends{padding:18px 20px;background:#fff9f0;margin-top:8px}
+.trends-title{font-family:'Noto Serif SC',serif;font-size:14px;font-weight:900;color:#7a1a1a;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.trends-title::after{content:'';flex:1;height:1px;background:linear-gradient(to right,#e4c58a,transparent)}
+.trend-item{padding:10px 12px;background:#fff;border-radius:8px;margin-bottom:8px;border:1px solid #f0e4d0;font-size:11.5px;line-height:1.7;color:#5a4626}
+.trend-item b{color:#c0392b;font-weight:700}
+.trend-num{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;background:#c0392b;color:#fff;border-radius:50%;font-size:10px;font-weight:800;margin-right:6px}
+
+/* Predictions */
+.preds{padding:18px 20px}
+.preds-title{font-family:'Noto Serif SC',serif;font-size:14px;font-weight:900;color:#7a1a1a;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.preds-title::after{content:'';flex:1;height:1px;background:linear-gradient(to right,#ddd,transparent)}
+
+.pred{margin-bottom:12px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,.05);cursor:pointer;transition:all .15s;box-shadow:0 1px 4px rgba(0,0,0,.03)}
+.pred:active{transform:scale(.985)}
+.pred.open{box-shadow:0 4px 16px rgba(192,57,43,.1)}
+
+.pred-top{padding:14px 16px;display:flex;align-items:center;gap:12px}
+.pred-lv{flex-shrink:0;width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;line-height:1.1;text-align:center;color:#fff}
+.pred-lv.s{background:linear-gradient(135deg,#c0392b,#7a1a1a)}
+.pred-lv.a{background:linear-gradient(135deg,#E67E22,#B8660B)}
+.pred-lv.b{background:linear-gradient(135deg,#7B8A42,#566B20)}
+.pred-info{flex:1;min-width:0}
+.pred-title{font-family:'Noto Serif SC',serif;font-size:14.5px;font-weight:800;color:#2c2c2c;line-height:1.3}
+.pred-meta{font-size:10.5px;color:#999;margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
+.pred-meta span b{color:#c0392b;font-weight:700}
+.pred-arrow{color:#ccc;font-size:16px;flex-shrink:0;transition:transform .2s}
+.pred.open .pred-arrow{transform:rotate(90deg)}
+
+.pred-body{display:none;padding:0 16px 16px;border-top:1px dashed #f0e4d0;animation:fi .25s}
+.pred.open .pred-body{display:block}
+
+.section{margin-top:12px}
+.section-title{font-size:11px;font-weight:800;letter-spacing:.5px;color:#7a1a1a;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.section-title::before{content:'▸';color:#c0392b}
+
+.analysis-box{padding:10px 12px;border-radius:8px;background:#fdf6ee;font-size:11.5px;line-height:1.75;color:#5a4626;border-left:3px solid #F5B041}
+.analysis-box b{color:#b8860b;font-weight:700}
+
+.material-box{padding:10px 12px;border-radius:8px;background:#f0faf0;font-size:11.5px;line-height:1.75;color:#2d5a3d;border-left:3px solid #27AE60}
+.material-box b{color:#1a6b3c;font-weight:700}
+.mat-item{padding:6px 0;border-bottom:1px dashed #d4dcc8}
+.mat-item:last-child{border-bottom:none}
+
+.template-box{padding:10px 12px;border-radius:8px;background:#f5f0fc;font-size:11.5px;line-height:1.8;color:#4a3268;border-left:3px solid #7B50F2}
+.template-box b{color:#5b4082;font-weight:700}
+.template-box em{color:#5b4082;font-style:normal;font-weight:500;background:#e8dcf8;padding:1px 4px;border-radius:3px}
+
+.sample-box{padding:10px 12px;border-radius:8px;background:#fff5f5;font-size:11.5px;line-height:1.85;color:#5c2c2c;border-left:3px solid #c0392b;font-family:'Noto Serif SC',serif}
+.sample-box b{color:#c0392b;font-weight:700;font-family:'Noto Sans SC',sans-serif}
+
+.tips-box{padding:10px 12px;border-radius:8px;background:#fff9e6;font-size:11.5px;line-height:1.75;color:#7a5a10;border-left:3px solid #E4A541}
+.tips-box b{color:#b8860b;font-weight:700}
+
+/* Strategy section */
+.strategy{padding:18px 20px;background:#fff;margin-top:8px}
+.strat-card{padding:14px;border-radius:10px;background:#faf5f5;border:1px solid #f0d4d0;margin-bottom:10px}
+.strat-title{font-size:13px;font-weight:800;color:#7a1a1a;margin-bottom:8px}
+.strat-body{font-size:11.5px;line-height:1.75;color:#5a3a3a}
+.strat-body b{color:#c0392b;font-weight:700}
+
+.bottom{text-align:center;padding:20px 20px 40px;font-size:10px;color:#999;line-height:1.8}
+.bottom b{color:#7a1a1a}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+// 历年真题
+const HISTORY=[
+  {year:"2025",title:"《我与我们》",tag:"关系思辨"},
+  {year:"2024",title:"《那个教会我___的人》（说谢谢/往前走/看见美）",tag:"写人·选项式"},
+  {year:"2023",title:"《一样的___，不一样的我》",tag:"自我·半命题"},
+  {year:"2022",title:"《我是如此地热爱___》",tag:"情感·半命题"},
+  {year:"2021",title:"《这里有我》",tag:"在场·成长"},
+  {year:"2020",title:"《我能为你做点什么》",tag:"付出·关系"},
+  {year:"2019",title:"《别担心，我可以的》",tag:"自信·成长"},
+  {year:"2018",title:"《原来这么简单》",tag:"顿悟·认知"},
+  {year:"2017",title:"《总会想起那张照片》",tag:"记忆·情感"},
+];
+
+// 规律趋势
+const TRENDS=[
+  {num:"01",text:"<b>命题风格延续性极强</b>：近7年全是<b>命题作文或半命题作文</b>，<b>没有材料作文</b>。让学生\"有话可说\"是核心取向，不设置审题陷阱。"},
+  {num:"02",text:"<b>\"我\"是永恒主角</b>：题目中<b>100%出现\"我\"</b>（或\"我们\"）。作文的落点永远是\"<b>我的体验、我的成长、我的感悟</b>\"。不是议论社会现象，是讲自己的故事。"},
+  {num:"03",text:"<b>\"关系\"思维浮现</b>：近3年题目都强调<b>\"我与他者\"的关系</b>——我与那个人（2024）、我与我们（2025）、一样的___与不一样的我（2023）。2026大概率继续这个方向。"},
+  {num:"04",text:"<b>写人叙事为主</b>：文体虽\"自选\"，但<b>记叙文是绝对主流</b>，议论文极少能写好。题目的动词（教会/热爱/想起/担心）决定必须\"以事写人\"。"},
+  {num:"05",text:"<b>限定性与开放性平衡</b>：近年开始加\"<b>选项式半命题</b>\"（2024的三选一），既防套作又给选择空间。2026可能继续这种形式。"},
+  {num:"06",text:"<b>避开宏大，聚焦日常</b>：不考\"中国梦\"\"抗疫\"等宏大题材，而是日常场景（一张照片/一个人/一次顿悟）。<b>小切口·深挖掘</b>是高分关键。"},
+];
+
+// 押题预测（S级=最可能 / A级=较可能 / B级=备选）
+const PREDS=[
+  {
+    lv:"s",lvLabel:"S级<br>押题",
+    title:"《我和___一起》（半命题）",
+    meta:["关系主题","延续2025","半命题式"],
+    analysis:"<b>命中逻辑</b>：2025考\"我与我们\"，2026大概率继续\"我与他者\"的关系路径。这个题比\"我与我们\"更具体、更接地气，填空词可以是：<b>那朵花/那本书/那段时光/奶奶/妈妈/同桌/陌生人/AI/老街/星空</b>等。既考写人也考写物写事，开放度高。",
+    material:[
+      {t:"填\"奶奶\"",d:"一起包粽子/一起散步/一起学用手机。主题：代际温情·时光流逝"},
+      {t:"填\"那本书\"",d:"和一本书相伴某段时光，书陪\"我\"走过低谷/顿悟。主题：阅读·成长"},
+      {t:"填\"老街\"",d:"放学路上和老街的一家店铺、一个陌生人的日常交集。主题：城市情怀"},
+      {t:"填\"那年夏天\"",d:"和某个时间段一起，记录一段独特经历。主题：时光·记忆"},
+      {t:"填\"困难\"",d:"和困难一起成长，侧重逆境中的蜕变。主题：坚韧·成长"},
+    ],
+    template:"<b>结构三段式</b>：<br>① <em>画面引入</em>：一个具体场景切入（如：清晨六点，我和奶奶一起在厨房...）<br>② <em>事件展开</em>：详写2-3个小场景，每个场景有细节描写（动作/神态/对话）<br>③ <em>升华收尾</em>：从\"一起\"中悟出的东西——是陪伴、是传承、是成长、是理解。回扣标题。<br><br><b>关键技巧</b>：\"<b>一起</b>\"这两个字必须多次出现，而且每次出现意义不同（<em>一起做事 → 一起成长 → 一起成为更好的人</em>）。",
+    sample:"<b>开头范例</b>：<br>奶奶的手背上，有我从未注意过的皱纹。我们一起在小区的长椅上坐着，她剥一颗橘子给我，动作很慢。\"慢慢来，\"她说，\"一起吃才有味道。\"我忽然明白，这些年我总是匆忙地吃她剥的橘子，却从未真正和她\"一起\"。<br><br><b>结尾范例</b>：<br>风吹过长椅，橘子皮的清香还在。我和奶奶一起度过的每个黄昏，都在教我：<em>陪伴不是在同一个地方，而是用同一个节奏，走过同一段时光</em>。",
+    tips:"<b>避雷</b>：别填\"爸爸妈妈\"——太普通容易写成流水账。填具体物品/地点/时间段，立意才新。填抽象词（如\"困难\"\"孤独\"）能加分，但要驾驭得了。"
+  },
+  {
+    lv:"s",lvLabel:"S级<br>押题",
+    title:"《那一刻，我___》（半命题）",
+    meta:["成长主题","时刻定格","历年高频"],
+    analysis:"<b>命中逻辑</b>：\"那一刻\"是广州近10年作文的<b>万能母题</b>——2017照片、2019别担心、2024那个人，都是\"时刻定格\"的变体。填空词最常见是：<b>长大了/读懂了/流泪了/释然了/明白了</b>。核心是<b>用一个瞬间折射成长</b>，小切口但能写深。",
+    material:[
+      {t:"那一刻，我长大了",d:"某件事让\"我\"突然意识到自己不再是孩子——送妈妈去医院那夜/独自面对困难时。主题：责任·成熟"},
+      {t:"那一刻，我读懂了",d:"读懂爸爸的沉默/读懂一首古诗/读懂一个背影。主题：理解·共情"},
+      {t:"那一刻，我流泪了",d:"感动/委屈/自豪的泪。重点写泪背后的情感，不能太苦情。主题：情感·触动"},
+      {t:"那一刻，我释然了",d:"放下一个心结/原谅某人。主题：成长·豁达"},
+    ],
+    template:"<b>倒叙结构</b>（强烈推荐）：<br>① <em>倒叙开头</em>：直接写\"那一刻\"的画面（镜头感+细节）<br>② <em>时光回溯</em>：交代这一刻之前发生了什么（详略有致）<br>③ <em>定格瞬间</em>：回到\"那一刻\"，用慢镜头详写（动作拆解+心理描写）<br>④ <em>成长体悟</em>：这一刻给\"我\"带来的改变<br><br><b>关键</b>：\"那一刻\"的<b>精确时间</b>要具体——不是\"那一天\"，而是\"那个清晨7:23\"\"那个雨后的黄昏\"\"那一声门响之后的三秒钟\"。",
+    sample:"<b>开头范例</b>（倒叙）：<br>那一刻是凌晨两点十七分。我站在急诊室门口，看着妈妈被推进抢救室的背影，第一次感到脚下的地面是软的。<br><br><b>高潮段</b>：<br>我没哭，只是<em>把妈妈落在椅子上的外套叠好，放进袋子，又从口袋里摸出她的钥匙、医保卡、半颗没吃完的润喉糖</em>——那一刻，我忽然明白，原来长大是从<em>开始替人收拾这些细小的东西</em>开始的。",
+    tips:"<b>高分关键</b>：①选一个<b>真实</b>的瞬间（假的编不像）②用\"<b>慢镜头</b>\"把1秒钟写成一段话 ③成长感悟要\"<b>小而真</b>\"，别写\"人生的真谛\"这种空话。"
+  },
+  {
+    lv:"s",lvLabel:"S级<br>押题",
+    title:"《这也是一种___》（半命题）",
+    meta:["认知颠覆","思辨性","全国热门"],
+    analysis:"<b>命中逻辑</b>：这是全国中考作文的<b>爆款题型</b>，广州还没考过但非常符合\"思辨表达\"的方向（2024分析文件明确强调\"思辨性\"）。填空词：<b>幸福/温暖/勇气/美/爱/成长/力量/风景</b>。核心是<b>发现看似不是的\"是\"</b>——把平常的小事上升到某种抽象概念。",
+    material:[
+      {t:"这也是一种爱",d:"爸爸严厉的批评/妈妈唠叨的责备——重新发现其中的爱。主题：家庭·理解"},
+      {t:"这也是一种成长",d:"一次失败/一次放弃/一次说不。主题：逆向成长"},
+      {t:"这也是一种勇气",d:"承认错误/拒绝别人/选择平凡。主题：勇气的多样性"},
+      {t:"这也是一种美",d:"奶奶布满老茧的手/清晨扫街人的背影。主题：审美的重新定义"},
+      {t:"这也是一种风景",d:"图书馆里埋头的身影/病房里乐观的面孔。主题：非传统的风景"},
+    ],
+    template:"<b>对比结构</b>（强烈推荐）：<br>① <em>先入为主</em>：原本对某事物的常规认知（\"我本以为...\"）<br>② <em>意外发现</em>：通过一件具体的事，看到了另一面<br>③ <em>认知转变</em>：\"原来，这也是一种___\"<br>④ <em>升华</em>：这种认知转变让\"我\"对生活有了新的理解<br><br><b>核心手法</b>：<b>反差+顿悟</b>。\"<b>也</b>\"这个字是题眼，说明原本不被看作\"某种东西\"，但其实是。",
+    sample:"<b>开头范例</b>：<br>我一直以为，勇气是和别人打架时的横眉冷对，是考试前上台发言时的不发抖，是夜里走黑路时不回头。<br>直到那天早自习，我看见同桌，红着眼睛走到老师面前，小声说：\"老师，那张卷子上的第14题，我抄了林小雨的。\"<br><br><b>升华段</b>：<br>后来我才懂，<em>承认自己的怯懦，才是最大的不怯懦</em>。原来，这也是一种勇气——它不响亮，不壮烈，却需要一个人在清晨六点五十分的教室里，一个字一个字地说出真话。",
+    tips:"<b>加分点</b>：①开头要先把\"常规认知\"写清楚（否则显不出\"也\"）②选择反差大的题材（如认为不美的东西是美，认为不是爱的是爱）③立意要<b>小而深</b>——不用上升到家国情怀，讲清一件事的另一面就够了。"
+  },
+  {
+    lv:"a",lvLabel:"A级<br>押题",
+    title:"《___让我看见___》（双半命题）",
+    meta:["看见系列","双填空","较新颖"],
+    analysis:"<b>命中逻辑</b>：\"看见\"是2024题中的关键词（\"看见美\"），可能升级为独立主题。双半命题是近年广州偏爱的形式（2023\"一样的___，不一样的我\"），<b>既给范围又留空间</b>。双空填词组合：<br>• <b>一本书让我看见远方</b><br>• <b>那个陌生人让我看见善意</b><br>• <b>一次失败让我看见坚韧</b><br>• <b>奶奶的皱纹让我看见时光</b><br>• <b>老街让我看见烟火</b>",
+    material:[
+      {t:"抽象+具体类",d:"如\"一束光让我看见希望\"——光是具体的（台灯、日出），希望是抽象的。适合诗意化表达"},
+      {t:"人+品质类",d:"如\"环卫工让我看见坚守\"——通过人物看到某种品质。适合写人类文章"},
+      {t:"事件+成长类",d:"如\"一次迷路让我看见自己\"——通过事件实现自我发现。适合叙事"},
+    ],
+    template:"<b>三重\"看见\"结构</b>：<br>① 第一次\"看见\"：只是表面看到<br>② 第二次\"看见\"：开始有所发现<br>③ 第三次\"看见\"：真正的\"看见\"——理解·共情·领悟<br><br>层层递进，每次\"看见\"的内涵都不同。结尾点题时说出最深的那层\"看见\"。",
+    sample:"<b>开头范例</b>：<br>第一次看见她，是五月的某个清晨，她蹲在地上擦车站的指示牌，动作很慢。<br>第二次看见她，是六月的雨里，她没有打伞，把抹布按在指示牌上，一遍一遍。<br>第三次看见她，是七月高考那天，有个学生问路，她抬起头，眼神里有一种我从未在任何老师脸上看到过的——<em>郑重</em>。<br><br><b>点题</b>：<br>那个环卫工人让我看见了\"认真\"本来的样子。它不是挂在墙上的奖状，而是<em>一个人对一件最平凡的事，一遍又一遍地、不厌其烦地做下去</em>。",
+    tips:"<b>避雷</b>：不要填\"妈妈让我看见爱\"——太直白无新意。要用<b>意想不到的组合</b>（具体物+抽象概念的搭配）制造新鲜感。"
+  },
+  {
+    lv:"a",lvLabel:"A级<br>押题",
+    title:"《我想对你说》或《写给___的一封信》",
+    meta:["抒情类","书信体","情感真挚"],
+    analysis:"<b>命中逻辑</b>：2020已经考过\"我能为你做点什么\"，\"你\"是广州的高频代词。书信体作文是近几年教改方向（强调\"交流表达\"）。对象可以是：<b>自己（过去/未来的我）、某个人、某个物、某个时代、AI、地球</b>等。",
+    material:[
+      {t:"写给三年前的自己",d:"对\"那时的我\"说的话——可能是安慰、感谢、告别。主题：自我和解"},
+      {t:"写给十年后的自己",d:"对未来的承诺或期待。主题：理想·未来"},
+      {t:"写给爸爸（妈妈、奶奶...）",d:"平日不敢说的心里话。主题：亲情·和解"},
+      {t:"写给AI",d:"和AI共处的感受、思考——时代热点话题。主题：科技·人文"},
+      {t:"写给广州",d:"写给这座城市，可结合广府文化、老街、新变化。主题：城市·归属"},
+    ],
+    template:"<b>书信格式要规范</b>：<br>① 称呼（顶格写，后面加冒号）<br>② 问候语（简短）<br>③ 正文（分段——叙事+抒情+思考）<br>④ 祝愿语（如\"此致\"\"祝\"）<br>⑤ 署名和日期<br><br><b>内容结构</b>：<br>① <em>开篇</em>：为什么要给\"你\"写这封信（契机）<br>② <em>回忆/讲述</em>：和\"你\"之间的故事或我想说的话<br>③ <em>核心</em>：真正想表达的情感或思考<br>④ <em>结尾</em>：寄语或祝愿",
+    sample:"<b>开头范例</b>：<br>亲爱的广州：<br>我在你身上住了十五年。这是第一次，我想认真地给你写一封信。<br>昨天放学，我经过荔湾湖，看见一个阿婆在教她的孙女唱粤语童谣，那首《落雨大》。小女孩唱错了一个字，阿婆耐心地教了三遍。就在那一刻，我忽然觉得——<em>原来你不只是一座城市，你是无数这样的瞬间拼起来的</em>。",
+    tips:"<b>重点</b>：①书信体的<b>语气</b>要像说话——自然、亲切 ②一定要有<b>具体的事件或细节</b>，不能全是抒情 ③格式要规范（广州中考很看重这个）。"
+  },
+  {
+    lv:"a",lvLabel:"A级<br>押题",
+    title:"《___，也是一种传承》",
+    meta:["文化类","传承主题","广府特色"],
+    analysis:"<b>命中逻辑</b>：广州中考阅读题近几年反复出现\"广府灰塑\"\"粤语童谣\"\"广福戏台\"等本土文化素材。作文题可能呼应这个方向，考\"传承\"类题目。填空词：<b>粤语/包饺子/爷爷的手艺/一首童谣/这本书</b>等。",
+    material:[
+      {t:"粤语，也是一种传承",d:"从听不懂到会说，或者家里祖孙三代说粤语的场景。主题：语言·家族"},
+      {t:"做月饼，也是一种传承",d:"每年中秋和奶奶做月饼，动作、配方、味道的传承。主题：饮食·家庭"},
+      {t:"一首童谣，也是一种传承",d:"从奶奶到妈妈到自己，一首粤语童谣的延续。主题：记忆·文化"},
+      {t:"这本旧书，也是一种传承",d:"爷爷留下的书/父亲的笔记本。主题：物件·情感"},
+    ],
+    template:"<b>\"三代人\"结构</b>（高分技巧）：<br>① 上一代人：爷爷/奶奶/父辈如何做这件事<br>② 我看到·我学习：\"我\"是如何接过这个东西的<br>③ 传承下去：\"我\"未来如何继续<br><br>体现时间纵深感，立意自然深厚。<br><br><b>加分细节</b>：具体动作/方言原话/物件的形状气味",
+    sample:"<b>开头范例</b>：<br>奶奶包粽子，有一套自己的规矩。糯米要浸八个钟头，粽叶要过两次水，绳子要在手腕上绕三圈。<br>妈妈学的时候，绳子总是绕乱。<br>到我学的时候，粽叶已经在我手里滑过三次。奶奶站在旁边笑：\"<em>唔使急，唔使急啊</em>。\"<br><br><b>结尾</b>：<br>我终于包好了人生第一只粽子。形状歪歪的，绳子打了个结。奶奶尝了一口，眯着眼说：\"好食。\"<br>那一刻我忽然明白，<em>传承不是学得一模一样，而是在歪歪扭扭里，有人记得那个味道从哪里来</em>。",
+    tips:"<b>独特优势</b>：卓涵是广州本地人，可以<b>大胆加入粤语元素</b>（人物对话用粤语原话），广府特色+真实感双重加分。"
+  },
+  {
+    lv:"b",lvLabel:"B级<br>备选",
+    title:"《原来___》（半命题，2018升级版）",
+    meta:["顿悟类","简单有效","历年考过"],
+    analysis:"<b>命中逻辑</b>：2018考过\"原来这么简单\"，可能以变体回归。填空词：<b>你也会累/幸福一直都在/我错了/是这样/就这么近</b>等。核心是\"<b>认知转变</b>\"——原来以为不是的，发现是。",
+    material:[
+      {t:"原来你也会累",d:"发现父母的疲惫一面。主题：理解·共情"},
+      {t:"原来幸福一直都在",d:"失而复得后发现日常即幸福。主题：珍惜"},
+      {t:"原来我错了",d:"误解别人后的反思。主题：成长·和解"},
+    ],
+    template:"<b>反转结构</b>：<br>① 原来以为：A<br>② 经历某事<br>③ 发现：其实是B（和A完全不同）<br>④ 感悟：这种反转让我懂得了什么",
+    sample:"",
+    tips:"这个题偏简单，适合<b>保底使用</b>——素材好找，结构清晰。但想写到45+需要细节非常扎实。"
+  },
+  {
+    lv:"b",lvLabel:"B级<br>备选",
+    title:"《回到___》或《走向___》",
+    meta:["方向类","象征性","可深挖"],
+    analysis:"<b>命中逻辑</b>：\"回到/走向\"是全国中考的常见题型，广州尚未考过。关键是赋予<b>空间的动词</b>以象征意义——不是真的走，而是某种心路历程。",
+    material:[
+      {t:"回到最初",d:"找回童年的快乐/简单。主题：纯粹·初心"},
+      {t:"走向远方",d:"少年对未来的渴望。主题：成长·理想"},
+      {t:"回到餐桌",d:"忙碌的家人重新一起吃饭。主题：家庭·陪伴"},
+    ],
+    template:"<b>\"出发-跋涉-抵达\"三段式</b>：<br>① 出发点：\"我\"从哪里来、最初的状态<br>② 跋涉：过程中遇到了什么<br>③ 抵达：走向/回到的那个地方，以及新的领悟",
+    sample:"",
+    tips:"这类题<b>立意可深可浅</b>——浅的写真实的旅行/回家；深的写心理历程/精神家园。想拿高分建议写后者。"
+  },
+];
+
+// 备考策略
+const STRATEGIES=[
+  {title:"一、素材库策略",body:"考前<b>准备3-4个\"万能素材\"</b>，每个素材多角度改写。建议素材：<br>① <b>奶奶/爷爷的某个细节</b>（适合亲情、传承、成长类）<br>② <b>一次学习上的挫折与坚持</b>（适合成长、勇气、坚韧类）<br>③ <b>一个陌生人的善意</b>（适合温暖、看见、发现类）<br>④ <b>广州本地的某个场景</b>（老街、茶楼、骑楼、榕树下——万能本土素材）<br><br>考场上，<b>看题目关键词 → 从库里调用最匹配的素材 → 微调细节贴合题目</b>。"},
+  {title:"二、开头结尾模板",body:"<b>开头（3种安全款）</b>：<br>1. <b>画面切入</b>：\"清晨六点，窗外的梧桐还没睡醒，我已经___\"<br>2. <b>倒叙引入</b>：\"那一刻，我永远记得——___\"<br>3. <b>引用化入</b>：\"冰心说，爱在左，同情在右。那个黄昏，我走在___\"<br><br><b>结尾（3种高分款）</b>：<br>1. <b>回扣开头</b>：开头的画面再次出现，但\"我\"已经不同<br>2. <b>自然升华</b>：从具体事件提升到抽象感悟<br>3. <b>留白含蓄</b>：用一个意象结尾（如风/光/脚印）"},
+  {title:"三、细节描写公式",body:"<b>高分作文=细节*细节*细节</b>。三个训练方法：<br><br>① <b>慢镜头法</b>：一秒钟的动作拆成5-7个小动作。\"她拿起杯子\"→\"她<b>侧过身，伸出右手，指尖先碰到杯壁，再缓缓环住杯身，像握一只受惊的小鸟</b>\"<br><br>② <b>五感法</b>：用视觉+听觉+嗅觉+触觉+味觉至少3种<br><br>③ <b>对话精炼法</b>：人物对话要有<b>个性化语言</b>——奶奶说粤语、爸爸说短句、同桌爱用网络梗。不同人说话方式不同。"},
+  {title:"四、书写与卷面",body:"广州中考作文<b>卷面分最高5分</b>，千万不要忽视。<br><br><b>硬性要求</b>：<br>• 字迹工整（<b>不用漂亮，但必须干净</b>）<br>• 标点符号规范（尤其逗号和句号要区分）<br>• 不涂改（或最多一两处轻微涂抹）<br>• 分段清晰（5-8段最佳）<br>• 600-800字（不要过短也不要超多）<br><br><b>考前练习</b>：<b>抄一篇好作文</b>，感受字迹和段落布局。"},
+  {title:"五、破题技巧（考场看题思路）",body:"看到题目后，<b>3分钟内走完这5步</b>：<br><br>1. <b>圈出关键词</b>：动词、代词、核心名词<br>2. <b>问\"谁\"\"做什么\"\"怎么样\"</b>：确定叙事主体<br>3. <b>找到自己的素材库匹配</b>：这个题能用哪个储备素材<br>4. <b>定立意</b>：想表达的核心情感/思考是什么<br>5. <b>列提纲</b>：开头→中间（2-3个场景）→结尾，每段大概写什么<br><br>提纲列完再动笔，<b>宁可花5分钟想清楚</b>，也不要边写边改。"},
+];
+
+let openPreds=new Set();
+
+function render(){
+  let histHtml=HISTORY.map(h=>`<div class="hist-year"><div class="hist-y">${h.year}</div><div class="hist-t">${h.title}<span class="hist-tag">${h.tag}</span></div></div>`).join('');
+  let trendsHtml=TRENDS.map(t=>`<div class="trend-item"><span class="trend-num">${t.num}</span>${t.text}</div>`).join('');
+  let predsHtml=PREDS.map((p,i)=>{
+    const o=openPreds.has(i);
+    return `<div class="pred ${o?'open':''}" data-idx="${i}">
+      <div class="pred-top">
+        <div class="pred-lv ${p.lv}">${p.lvLabel}</div>
+        <div class="pred-info">
+          <div class="pred-title">${p.title}</div>
+          <div class="pred-meta">${p.meta.map(m=>`<span>#${m}</span>`).join('')}</div>
+        </div>
+        <span class="pred-arrow">›</span>
+      </div>
+      <div class="pred-body">
+        <div class="section"><div class="section-title">命中逻辑·审题分析</div><div class="analysis-box">${p.analysis}</div></div>
+        <div class="section"><div class="section-title">选材方向（任选一个深挖）</div><div class="material-box">${p.material.map(m=>`<div class="mat-item"><b>${m.t}</b>：${m.d}</div>`).join('')}</div></div>
+        <div class="section"><div class="section-title">结构模板</div><div class="template-box">${p.template}</div></div>
+        ${p.sample?`<div class="section"><div class="section-title">高分段落示例</div><div class="sample-box">${p.sample}</div></div>`:''}
+        ${p.tips?`<div class="section"><div class="section-title">考场提醒</div><div class="tips-box">${p.tips}</div></div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+  let stratHtml=STRATEGIES.map(s=>`<div class="strat-card"><div class="strat-title">${s.title}</div><div class="strat-body">${s.body}</div></div>`).join('');
+  
+  document.getElementById('app').innerHTML=`
+    <div class="hd">
+      <div class="hd-sub">广州中考 · 2026作文押题</div>
+      <div class="hd-title">作文<span>押题</span>预测手册</div>
+      <div class="hd-desc">基于近7年真题规律深度分析<br>8大押题方向 · 完整结构模板 · 高分段落示例</div>
+      <div class="hd-quote"><b>声明</b>：押题≠命中，是<b>帮你把复习范围聚焦</b>到高概率方向。<b>重点是掌握写作方法和储备素材</b>，而不是死背范文。</div>
+    </div>
+    
+    <div class="hist">
+      <div class="hist-title">📜 历年真题回顾（2017-2025）</div>
+      ${histHtml}
+    </div>
+    
+    <div class="trends">
+      <div class="trends-title">🎯 6大命题规律</div>
+      ${trendsHtml}
+    </div>
+    
+    <div class="preds">
+      <div class="preds-title">🔮 8大押题方向（点击展开详细）</div>
+      ${predsHtml}
+    </div>
+    
+    <div class="strategy">
+      <div class="hist-title">🛠 备考5大策略</div>
+      ${stratHtml}
+    </div>
+    
+    <div class="bottom">
+      <b>📖 卓涵加油</b><br>
+      广州中考作文不比谁辞藻华丽，比<b>谁故事真、谁细节准、谁感悟深</b><br>
+      把这8个方向练透 + 4个万能素材备好 = 考场上稳拿42-48分
+    </div>
+  `;
+  bindEvents();
+}
+
+function bindEvents(){
+  document.querySelectorAll('[data-idx]').forEach(el=>el.onclick=function(){
+    const i=parseInt(this.dataset.idx);
+    if(openPreds.has(i))openPreds.delete(i);else openPreds.add(i);
+    this.classList.toggle('open');
+  });
+}
+
+render();
+</script>
+</body>
+</html>
