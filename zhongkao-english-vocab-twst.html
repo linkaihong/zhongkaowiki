@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>夜鸦学院 · 英语单词记忆秘籍</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Noto+Serif+SC:wght@600;700;900&family=Cinzel:wght@400;500;600;700;900&family=Cinzel+Decorative:wght@400;700;900&family=Inter:wght@400;500;600;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans SC',-apple-system,sans-serif;background:#0a0612;color:#e8d8b8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at top,rgba(120,40,80,.15),transparent 60%),radial-gradient(ellipse at bottom right,rgba(60,40,120,.1),transparent 50%),radial-gradient(ellipse at bottom left,rgba(180,140,60,.06),transparent 50%);pointer-events:none;z-index:0}
+.app{max-width:430px;margin:0 auto;min-height:100vh;position:relative;z-index:1;background:#0a0612}
+@keyframes su{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes glow{0%,100%{text-shadow:0 0 8px rgba(212,166,87,.3)}50%{text-shadow:0 0 16px rgba(212,166,87,.6)}}
+@keyframes shimmer{0%{background-position:-200px 0}100%{background-position:200px 0}}
+
+/* Header - Night Raven College gates */
+.hd{padding:54px 22px 26px;position:relative;overflow:hidden;background:linear-gradient(170deg,#0a0612 0%,#1a0820 30%,#2a0e35 60%,#1a0820 100%);border-bottom:2px solid #d4a657}
+.hd::before{content:'';position:absolute;top:14px;left:50%;transform:translateX(-50%);width:80px;height:80px;background:radial-gradient(circle,rgba(212,166,87,.25),transparent 65%);filter:blur(8px)}
+.hd::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,#d4a657 20%,#d4a657 80%,transparent)}
+.hd-crest{text-align:center;font-family:'Cinzel Decorative',serif;font-size:36px;color:#d4a657;animation:su .6s cubic-bezier(.16,1,.3,1) both;text-shadow:0 0 20px rgba(212,166,87,.4);position:relative;z-index:1}
+.hd-line{width:60%;margin:8px auto;height:1px;background:linear-gradient(to right,transparent,#d4a657,transparent);animation:su .6s cubic-bezier(.16,1,.3,1) .05s both}
+.hd-school{text-align:center;font-family:'Cinzel',serif;font-size:11px;letter-spacing:6px;color:rgba(212,166,87,.7);font-weight:600;animation:su .6s cubic-bezier(.16,1,.3,1) .1s both}
+.hd-title{text-align:center;font-family:'Noto Serif SC',serif;font-size:24px;font-weight:900;color:#f5e8c8;margin-top:14px;line-height:1.3;animation:su .6s cubic-bezier(.16,1,.3,1) .15s both;letter-spacing:2px}
+.hd-title span{color:#d4a657;animation:glow 3s ease-in-out infinite}
+.hd-sub{text-align:center;font-family:'Cinzel',serif;font-size:10px;color:rgba(232,216,184,.45);margin-top:6px;letter-spacing:3px;animation:su .6s cubic-bezier(.16,1,.3,1) .2s both}
+.hd-quote{margin:18px 4px 0;padding:12px 16px;background:linear-gradient(135deg,rgba(212,166,87,.06),rgba(120,40,80,.08));border:1px solid rgba(212,166,87,.2);border-radius:0;font-size:11px;color:#e8d8b8;line-height:1.7;animation:su .6s cubic-bezier(.16,1,.3,1) .25s both;font-style:italic;position:relative}
+.hd-quote::before{content:'❝';position:absolute;top:-8px;left:8px;font-size:24px;color:#d4a657;background:#1a0820;padding:0 6px;font-family:serif}
+.hd-quote b{color:#d4a657;font-style:normal;font-weight:700;font-family:'Cinzel',serif}
+
+/* Section base */
+.sec{padding:24px 20px;position:relative}
+.sec-title{font-family:'Cinzel Decorative',serif;font-size:18px;font-weight:700;color:#d4a657;margin-bottom:6px;display:flex;align-items:center;gap:10px;letter-spacing:2px}
+.sec-title-zh{font-family:'Noto Serif SC',serif;font-size:13px;color:#a89670;letter-spacing:3px;margin-bottom:18px;font-weight:600}
+.sec-divider{height:1px;background:linear-gradient(to right,transparent,rgba(212,166,87,.3) 20%,rgba(212,166,87,.3) 80%,transparent);margin:0 20px}
+
+/* Intro - 7 dormitories overview */
+.dorms-intro{padding:18px 20px;background:linear-gradient(180deg,rgba(212,166,87,.04),transparent)}
+.intro-text{font-size:11.5px;line-height:1.85;color:#c8b888;margin-bottom:14px;text-align:center;font-style:italic}
+.intro-text b{color:#d4a657;font-style:normal}
+
+/* Dorm cards (the 7 memory methods) */
+.dorm{margin-bottom:14px;border-radius:0;overflow:hidden;background:linear-gradient(135deg,rgba(20,10,30,.6),rgba(30,15,40,.4));border:1px solid rgba(212,166,87,.15);position:relative;cursor:pointer;transition:all .2s}
+.dorm::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--dorm-color)}
+.dorm:active{transform:scale(.99)}
+.dorm.open{border-color:var(--dorm-color);box-shadow:0 0 20px rgba(0,0,0,.5),0 0 30px var(--dorm-glow)}
+
+.dorm-top{padding:14px 16px;display:flex;align-items:center;gap:12px}
+.dorm-emblem{width:48px;height:48px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,var(--dorm-color),var(--dorm-dark));display:flex;align-items:center;justify-content:center;font-size:22px;border:1.5px solid var(--dorm-color);box-shadow:0 0 15px var(--dorm-glow);position:relative}
+.dorm-emblem::after{content:'';position:absolute;inset:-4px;border:1px solid var(--dorm-color);border-radius:50%;opacity:.3}
+
+.dorm-info{flex:1;min-width:0}
+.dorm-name{font-family:'Cinzel Decorative',serif;font-size:14px;font-weight:700;color:var(--dorm-color);letter-spacing:1.5px;line-height:1.2;text-shadow:0 0 8px var(--dorm-glow)}
+.dorm-zh{font-family:'Noto Serif SC',serif;font-size:11.5px;color:#e8d8b8;font-weight:700;margin-top:2px}
+.dorm-meta{font-size:10px;color:#8a7a5a;margin-top:3px;font-style:italic}
+.dorm-arrow{color:var(--dorm-color);font-size:18px;flex-shrink:0;transition:transform .2s;opacity:.6}
+.dorm.open .dorm-arrow{transform:rotate(90deg);opacity:1}
+
+.dorm-body{display:none;padding:0 16px 16px;animation:fi .3s}
+.dorm.open .dorm-body{display:block}
+
+.dorm-creed{padding:8px 12px;background:rgba(0,0,0,.3);border-left:3px solid var(--dorm-color);font-size:11px;line-height:1.7;color:#c8b888;font-style:italic;margin-bottom:14px}
+.dorm-creed::before{content:'❝ ';color:var(--dorm-color);font-style:normal}
+.dorm-creed b{color:var(--dorm-color);font-style:normal;font-weight:700}
+
+.method-section{margin-bottom:14px}
+.method-title{font-family:'Cinzel',serif;font-size:11px;font-weight:600;color:var(--dorm-color);letter-spacing:1.5px;margin-bottom:7px;padding-bottom:4px;border-bottom:1px dashed rgba(212,166,87,.2);display:flex;align-items:center;gap:6px}
+.method-title-zh{font-family:'Noto Sans SC',sans-serif;font-size:10.5px;color:#8a7a5a;font-weight:500;letter-spacing:0}
+.method-content{font-size:11.5px;line-height:1.85;color:#d8c8a8}
+.method-content b{color:#f5d875;font-weight:700}
+
+.example-box{margin:8px 0;padding:10px 12px;background:rgba(0,0,0,.35);border-left:2px solid var(--dorm-color);font-size:11.5px;line-height:1.85;color:#d8c8a8}
+.example-box .en{color:#f5e8c8;font-family:'Inter',sans-serif;font-weight:600}
+.example-box .root{color:var(--dorm-color);font-family:'Cinzel',serif;font-weight:700;letter-spacing:1px}
+.example-box .zh{color:#a89670;font-size:10.5px}
+.example-box .arrow{color:#8a7a5a;margin:0 4px}
+
+.word-row{padding:5px 0;border-bottom:1px dashed rgba(212,166,87,.1);display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.word-row:last-child{border-bottom:none}
+.word-row .en{color:#f5e8c8;font-family:'Inter',sans-serif;font-weight:600;font-size:12px}
+.word-row .zh{color:#a89670;font-size:10.5px}
+.word-row .note{color:#d4a657;font-size:10px;font-style:italic;width:100%;padding-left:8px;border-left:2px solid rgba(212,166,87,.2);margin-top:3px}
+
+/* Pro tip box */
+.pro-tip{margin-top:10px;padding:10px 12px;background:linear-gradient(135deg,rgba(212,166,87,.08),rgba(212,166,87,.03));border:1px dashed rgba(212,166,87,.3);font-size:11px;line-height:1.8;color:#e8d8b8;position:relative}
+.pro-tip::before{content:'⟡ TIP';position:absolute;top:-8px;left:10px;background:#0a0612;padding:0 6px;font-size:9px;color:#d4a657;font-weight:700;letter-spacing:2px;font-family:'Cinzel',serif}
+.pro-tip b{color:#d4a657;font-weight:700}
+
+/* Final ritual section */
+.ritual{padding:24px 20px;background:linear-gradient(180deg,rgba(120,40,80,.05),rgba(60,40,120,.05))}
+.ritual-card{padding:14px;background:linear-gradient(135deg,rgba(0,0,0,.4),rgba(20,10,30,.6));border:1px solid rgba(212,166,87,.2);margin-bottom:10px;position:relative}
+.ritual-card::before{content:'';position:absolute;top:0;left:0;width:30px;height:1px;background:#d4a657}
+.ritual-card::after{content:'';position:absolute;bottom:0;right:0;width:30px;height:1px;background:#d4a657}
+.ritual-num{font-family:'Cinzel Decorative',serif;font-size:24px;color:#d4a657;font-weight:700;line-height:1;margin-bottom:4px;opacity:.6}
+.ritual-title{font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#f5d875;letter-spacing:1.5px;margin-bottom:6px}
+.ritual-zh{font-family:'Noto Serif SC',serif;font-size:11px;color:#a89670;margin-bottom:10px}
+.ritual-body{font-size:11px;line-height:1.85;color:#c8b888}
+.ritual-body b{color:#f5d875;font-weight:700}
+
+/* Footer */
+.footer{padding:30px 20px 50px;text-align:center;background:linear-gradient(180deg,#0a0612,#1a0820);border-top:1px solid rgba(212,166,87,.2)}
+.footer-crest{font-family:'Cinzel Decorative',serif;font-size:18px;color:#d4a657;letter-spacing:4px;margin-bottom:8px;opacity:.7}
+.footer-text{font-family:'Cinzel',serif;font-size:9.5px;color:rgba(212,166,87,.4);letter-spacing:3px;line-height:1.8}
+.footer-zh{font-size:11px;color:#8a7a5a;margin-top:10px;font-style:italic;line-height:1.8}
+.footer-zh b{color:#d4a657;font-style:normal}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+
+// 七个宿舍（七大记忆法），每个对应一个不同的迪士尼反派宿舍配色和精神
+const DORMS=[
+  {
+    id:"heartslabyul",
+    name:"HEARTSLABYUL",
+    nameZh:"黑桃心宿 · 词根词缀派",
+    motto:"To take heed of all the rules of the Queen of Hearts",
+    creed:"<b>红心女王训：</b>\"一切的词汇都源于一个根。掌握根，便掌握千词。\" —— 词根（Root）+ 前缀（Prefix）+ 后缀（Suffix）= 你的魔法词典",
+    color:"#c41e3a",
+    dark:"#6b0e1f",
+    glow:"rgba(196,30,58,.3)",
+    icon:"♥",
+    style:"逻辑派 · 系统派",
+    sections:[
+      {
+        title:"PRINCIPLE",titleZh:"核心原理",
+        content:"英语词汇 60-80% 由<b>词根+词缀</b>构成。掌握 <b>30个高频词根 + 20个常用前后缀</b>，能识别 5000+ 单词的含义。这是<b>最高效的记忆方法</b>，尤其对长难词。"
+      },
+      {
+        title:"HIGH-FREQUENCY ROOTS",titleZh:"中考核心词根表",
+        wordList:[
+          {en:"port",zh:"= carry 携带、运输",note:"transport(运输) / portable(便携) / import(进口) / export(出口) / report(报告: re回 + port携带)"},
+          {en:"vis / vid",zh:"= see 看",note:"vision(视力) / visit(拜访) / visible(可见的) / television(电视) / video(视频) / advice(建议: 看到的意见)"},
+          {en:"struct",zh:"= build 建造",note:"structure(结构) / construct(建造) / instruction(指导) / destruction(破坏: de破坏 + struct建造)"},
+          {en:"spect",zh:"= look 看",note:"inspect(检查: in里面 + spect看) / respect(尊重) / suspect(怀疑) / spectacle(景象)"},
+          {en:"dict",zh:"= say 说",note:"dictionary(词典) / predict(预言: pre前 + dict说) / contradict(反驳: contra反 + dict说)"},
+          {en:"tract",zh:"= pull 拉",note:"attract(吸引) / contract(合同) / extract(提取: ex出 + tract拉) / tractor(拖拉机)"},
+          {en:"form",zh:"= shape 形状",note:"reform(改革) / inform(通知: in进 + form形状) / transform(改变形状) / uniform(制服: 统一形状)"},
+          {en:"mit / miss",zh:"= send 送",note:"submit(提交) / permit(允许) / commit(承诺) / dismiss(解雇) / mission(任务: 派出去的事)"}
+        ]
+      },
+      {
+        title:"PREFIXES",titleZh:"高频前缀（改变意思方向）",
+        wordList:[
+          {en:"un- / in- / im- / dis-",zh:"= not 否定",note:"unhappy / impossible / disagree / inactive"},
+          {en:"re-",zh:"= again / back 重新/回",note:"return / rewrite / reuse / replay"},
+          {en:"pre-",zh:"= before 之前",note:"prepare / preview / predict / prefix"},
+          {en:"sub-",zh:"= under 在下面",note:"submarine(潜艇) / subway / submit"},
+          {en:"trans-",zh:"= across 穿过",note:"transport / translate / transform"},
+          {en:"super- / over-",zh:"= above 超过",note:"superman / overcome / overweight"}
+        ]
+      },
+      {
+        title:"SUFFIXES",titleZh:"词性后缀（改变词性）",
+        wordList:[
+          {en:"-tion / -sion",zh:"动词→名词",note:"educate→education / decide→decision"},
+          {en:"-ment",zh:"动词→名词",note:"develop→development / agree→agreement"},
+          {en:"-er / -or",zh:"动词→人",note:"teach→teacher / act→actor / invent→inventor"},
+          {en:"-ful / -less",zh:"名词→形容词（有/无）",note:"care→careful/careless / use→useful/useless"},
+          {en:"-ly",zh:"形容词→副词",note:"quick→quickly / careful→carefully"},
+          {en:"-able / -ible",zh:"动词→形容词（可…的）",note:"read→readable / poss→possible"}
+        ]
+      }
+    ],
+    proTip:"<b>记忆口诀</b>：看到生词时，<b>先拆词</b>。如 <b>unbelievable</b> = un(不) + believ(相信) + able(能…的) = 难以置信的。这种拆解一旦熟练，<b>看长词如读小说</b>。"
+  },
+
+  {
+    id:"savanaclaw",
+    name:"SAVANACLAW",
+    nameZh:"野兽爪宿 · 联想图像派",
+    motto:"To take heed of all the rules of the Strong",
+    creed:"<b>狮子王训：</b>\"强者用本能记忆。把单词变成画面，让它在脑海里咆哮、奔跑、燃烧。\" —— 视觉化（Visualization）+ 故事联想 = 永不遗忘",
+    color:"#d4910f",
+    dark:"#7a4d00",
+    glow:"rgba(212,145,15,.3)",
+    icon:"🦁",
+    style:"形象派 · 想象派",
+    sections:[
+      {
+        title:"PRINCIPLE",titleZh:"核心原理",
+        content:"大脑对<b>图像和故事的记忆</b>比对抽象文字强 <b>10倍</b>。把单词转化为<b>具体画面</b>，调动视觉、听觉、情感，让记忆变成不可忘的画面。"
+      },
+      {
+        title:"METHOD 1: STORY ASSOCIATION",titleZh:"方法一·故事联想",
+        content:"把生词的发音/拼写联想到一个滑稽场景：<br><br>"+
+          "<b>ambulance</b>(救护车) → 谐音\"俺不能死\" → 有人喊\"俺不能死\"，所以叫救护车<br>"+
+          "<b>economy</b>(经济) → \"依靠农民\" → 农民撑起国家经济<br>"+
+          "<b>ambitious</b>(雄心勃勃) → \"俺必胜\" → 充满野心<br>"+
+          "<b>pest</b>(害虫) → \"拍死它\" → 害虫该被拍死<br>"+
+          "<b>pregnant</b>(怀孕) → \"扑来个男的\" → 关联怀孕（不正经但好记）"
+      },
+      {
+        title:"METHOD 2: PICTURE BUILDING",titleZh:"方法二·画面构建",
+        content:"把抽象单词变成<b>具体画面</b>：",
+        wordList:[
+          {en:"abandon",zh:"放弃",note:"画面：一个冒险家在沙漠中扔掉行李，因为太重了。\"a-band-on\"想象一支乐队（band）抛弃了演出（on），所以放弃。"},
+          {en:"struggle",zh:"挣扎",note:"画面：一个人陷在泥潭里挣扎。读音\"思戳哥儿\"——思考着该不该戳哥哥求救。"},
+          {en:"persuade",zh:"说服",note:"画面：销售员对你层层（per）说话（suade=say），最后你被说服了。"},
+          {en:"awkward",zh:"尴尬",note:"画面：a + 'kward'像扭曲的Y——一个人尴尬地扭着身子。"},
+          {en:"vegetable",zh:"蔬菜",note:"画面：veg(伟哥) + table(桌子)——伟哥吃蔬菜养在桌子上（无厘头但好记）。"}
+        ]
+      },
+      {
+        title:"METHOD 3: SCENE REINFORCEMENT",titleZh:"方法三·场景强化（最强！）",
+        content:"<b>把10个生词放在一个画面/故事里</b>，比单独记效果强5倍。<br><br>"+
+          "举例（旅行场景）：<br>"+
+          "I <b>booked</b>(预订) a <b>flight</b>(航班) to Paris last <b>weekend</b>. After <b>landing</b>(着陆), I took a <b>taxi</b> to my <b>hotel</b>. The <b>receptionist</b>(前台) was very <b>friendly</b>. My <b>luggage</b>(行李) was <b>delivered</b>(送达) to my room. I unpacked and went to <b>explore</b>(探索) the city.<br><br>"+
+          "<b>一段话记10个词</b>，比孤立背诵效率高得多。"
+      }
+    ],
+    proTip:"<b>狂野技巧</b>：越<b>夸张离谱</b>的画面记忆越深。\"banana\"想象成一根巨大的、会跳舞的香蕉戴着墨镜——比单纯背 banana = 香蕉 强百倍。<b>大脑爱怪事</b>。"
+  },
+
+  {
+    id:"octavinelle",
+    name:"OCTAVINELLE",
+    nameZh:"章鱼海宿 · 主题分类派",
+    motto:"To take heed of all the rules of the Sea Witch",
+    creed:"<b>海女巫训：</b>\"分散的鱼群无力抗拒，结成的章鱼无人能敌。\" —— 主题分类（Thematic Grouping）= 同类一起背，事半功倍",
+    color:"#1e6091",
+    dark:"#0d3a5e",
+    glow:"rgba(30,96,145,.3)",
+    icon:"🐙",
+    style:"分类派 · 主题派",
+    sections:[
+      {
+        title:"PRINCIPLE",titleZh:"核心原理",
+        content:"散记100个单词 ≠ 分类记100个单词。<b>同主题词汇一起记</b>，能在大脑形成<b>语义网络</b>，用一个词带出十个词。中考写作时，<b>主题词汇</b>就是你的弹药库。"
+      },
+      {
+        title:"THEME 1: SCHOOL & STUDY",titleZh:"主题一·校园学习",
+        wordList:[
+          {en:"classroom / playground / library / lab / dormitory",zh:"教室/操场/图书馆/实验室/宿舍",note:""},
+          {en:"subject / lesson / homework / textbook / notebook",zh:"科目/课/作业/课本/笔记本",note:""},
+          {en:"teacher / student / classmate / principal / monitor",zh:"老师/学生/同学/校长/班长",note:""},
+          {en:"exam / quiz / test / grade / score",zh:"考试/小测/测试/成绩/分数",note:""},
+          {en:"focus / concentrate / memorize / understand / review",zh:"专注/集中/记忆/理解/复习",note:""}
+        ]
+      },
+      {
+        title:"THEME 2: EMOTIONS",titleZh:"主题二·情感（写作必备）",
+        wordList:[
+          {en:"happy / delighted / cheerful / joyful / pleased",zh:"开心/愉悦/兴高采烈/喜悦/满意",note:"难度递增，写作用后面的"},
+          {en:"sad / upset / disappointed / depressed / heartbroken",zh:"难过/沮丧/失望/抑郁/心碎",note:""},
+          {en:"angry / annoyed / furious / outraged",zh:"生气/恼怒/愤怒/激愤",note:""},
+          {en:"excited / thrilled / amazed / astonished / shocked",zh:"激动/兴奋/惊喜/震惊/震惊",note:""},
+          {en:"nervous / anxious / worried / scared / terrified",zh:"紧张/焦虑/担心/害怕/恐惧",note:""},
+          {en:"proud / confident / satisfied / grateful / inspired",zh:"骄傲/自信/满意/感激/受启发",note:""}
+        ]
+      },
+      {
+        title:"THEME 3: ENVIRONMENT",titleZh:"主题三·环保（高分话题）",
+        wordList:[
+          {en:"pollution / smog / waste / garbage / litter",zh:"污染/雾霾/废物/垃圾/乱扔的东西",note:""},
+          {en:"protect / preserve / save / reduce / reuse / recycle",zh:"保护/保存/节约/减少/重用/回收",note:"3R原则: Reduce/Reuse/Recycle"},
+          {en:"green / eco-friendly / sustainable / renewable",zh:"绿色/环保/可持续/可再生",note:""},
+          {en:"plant trees / save water / turn off lights / take public transport",zh:"植树/节水/关灯/坐公交",note:"环保动作短语"}
+        ]
+      },
+      {
+        title:"THEME 4: TECHNOLOGY",titleZh:"主题四·科技（AI时代必备）",
+        wordList:[
+          {en:"computer / smartphone / tablet / robot / AI",zh:"电脑/手机/平板/机器人/人工智能",note:""},
+          {en:"Internet / website / app / online / offline",zh:"互联网/网站/应用/在线/离线",note:""},
+          {en:"download / upload / install / update / log in",zh:"下载/上传/安装/更新/登录",note:""},
+          {en:"convenient / efficient / advanced / smart / digital",zh:"方便的/高效的/先进的/智能的/数字的",note:""}
+        ]
+      }
+    ],
+    proTip:"<b>章鱼记忆法</b>：每周确定<b>1个主题</b>（如：食物、运动、城市），把所有相关词都\"网\"起来。考试时大脑会自动调出整组——就像章鱼伸出八只触手，一抓一大把。"
+  },
+
+  {
+    id:"scarabia",
+    name:"SCARABIA",
+    nameZh:"圣甲虫宿 · 拼写规律派",
+    motto:"To take heed of all the rules of the Sorcerer",
+    creed:"<b>魔法师训：</b>\"古代沙漠的智慧：万物皆有规律。看似混乱的拼写，藏着可推理的法则。\" —— 拼写规则（Spelling Rules）+ 发音规律 = 听音辨写",
+    color:"#c8a04d",
+    dark:"#7a5e1d",
+    glow:"rgba(200,160,77,.3)",
+    icon:"𓋹",
+    style:"规律派 · 系统派",
+    sections:[
+      {
+        title:"RULE 1: PRONUNCIATION TO SPELLING",titleZh:"规则一·听音辨写（自然拼读）",
+        content:"<b>掌握音标和字母组合的对应关系</b>，听到一个词就能写出来：",
+        wordList:[
+          {en:"/eɪ/ → ay / ai / a-e",zh:"",note:"day / rain / make"},
+          {en:"/iː/ → ee / ea / e-e",zh:"",note:"see / read / Pete"},
+          {en:"/aɪ/ → i-e / igh / y",zh:"",note:"like / night / fly"},
+          {en:"/oʊ/ → o-e / oa / ow",zh:"",note:"home / boat / show"},
+          {en:"/uː/ → oo / u-e / ew",zh:"",note:"food / cute / new"},
+          {en:"/ʃ/ → sh / ti / ci",zh:"",note:"she / nation / special"},
+          {en:"/tʃ/ → ch / tch",zh:"",note:"cheese / watch"}
+        ]
+      },
+      {
+        title:"RULE 2: PLURAL FORMS",titleZh:"规则二·名词复数变化",
+        wordList:[
+          {en:"一般加 -s",zh:"book→books / pen→pens",note:""},
+          {en:"以 s/x/sh/ch/o 结尾加 -es",zh:"bus→buses / box→boxes / hero→heroes",note:"特例: photo→photos / piano→pianos"},
+          {en:"辅音+y → 变y为i加es",zh:"city→cities / story→stories",note:"元音+y直接加s: boy→boys"},
+          {en:"f/fe结尾 → 变f为v加es",zh:"leaf→leaves / knife→knives",note:""},
+          {en:"不规则复数",zh:"man→men / woman→women / child→children / foot→feet / tooth→teeth / mouse→mice / fish→fish / sheep→sheep",note:"必背！年年考"}
+        ]
+      },
+      {
+        title:"RULE 3: VERB CONJUGATION",titleZh:"规则三·动词变化（三单/过去式/ing）",
+        wordList:[
+          {en:"三单 +s 规则",zh:"同复数规则",note:"go→goes / do→does / have→has(特殊)"},
+          {en:"过去式 +ed 规则",zh:"一般加ed / e结尾加d / 辅+元+辅双写加ed / 辅音+y变i加ed",note:"plan→planned / stop→stopped / study→studied"},
+          {en:"-ing 规则",zh:"一般加ing / 不发音e去e加ing / 辅+元+辅双写加ing / ie结尾变ie为y加ing",note:"make→making / run→running / die→dying / lie→lying"},
+          {en:"不规则动词",zh:"go-went-gone / do-did-done / see-saw-seen / take-took-taken / give-gave-given / come-came-come / make-made-made / get-got-got / think-thought-thought / buy-bought-bought / bring-brought-brought / teach-taught-taught / catch-caught-caught",note:"高频考点必背！"}
+        ]
+      },
+      {
+        title:"RULE 4: COMPARATIVES",titleZh:"规则四·形容词比较级",
+        wordList:[
+          {en:"短词 +er/+est",zh:"tall→taller→tallest",note:""},
+          {en:"e结尾加r/st",zh:"nice→nicer→nicest",note:""},
+          {en:"辅+元+辅双写",zh:"big→bigger→biggest / hot→hotter→hottest",note:""},
+          {en:"辅音+y变i加er/est",zh:"happy→happier→happiest",note:""},
+          {en:"长词 more/most",zh:"beautiful→more beautiful→most beautiful",note:""},
+          {en:"不规则",zh:"good/well→better→best / bad→worse→worst / many/much→more→most / little→less→least",note:""}
+        ]
+      }
+    ],
+    proTip:"<b>规律的力量</b>：背一个<b>规则</b>胜过背一百个单词。看似零散的拼写其实<b>90%有规律可循</b>。把规则记熟，<b>不规则</b>的就那么几十个，反而容易标记出来。"
+  },
+
+  {
+    id:"pomefiore",
+    name:"POMEFIORE",
+    nameZh:"毒苹果宿 · 优雅辨析派",
+    motto:"To take heed of all the rules of the Beautiful Queen",
+    creed:"<b>毒苹果女王训：</b>\"凡世间最美之物，皆有最致命的相似。能区分相似词的人，方为优雅的语言使用者。\" —— 同义词辨析 + 易混词区分",
+    color:"#7a3a8a",
+    dark:"#3d1d4a",
+    glow:"rgba(122,58,138,.3)",
+    icon:"🍎",
+    style:"精细派 · 优雅派",
+    sections:[
+      {
+        title:"PRINCIPLE",titleZh:"核心原理",
+        content:"中考<b>词汇辨析题占分10-15%</b>。背单词不能只记中文，<b>必须知道每个词的细微差别和适用场景</b>。这是从\"会用\"到\"<b>用对</b>\"的关键。"
+      },
+      {
+        title:"GROUP 1: 'SAY' FAMILY",titleZh:"\"说\"四兄弟",
+        content:"<b>say / tell / speak / talk</b><br><br>"+
+          "• <b>say</b> + <b>内容</b>：He said hello to me.（说\"什么\"）<br>"+
+          "• <b>tell</b> + <b>人</b> + 内容：Tell me a story.（告诉\"谁\"）<br>"+
+          "• <b>speak</b> + <b>语言</b>：I speak English.（说\"什么语言\"）<br>"+
+          "• <b>talk</b> + to/with sb：We talked about it.（谈话/聊天）"
+      },
+      {
+        title:"GROUP 2: 'COST' FAMILY",titleZh:"\"花费\"四兄弟",
+        content:"<b>spend / take / cost / pay</b>（高考点！）<br><br>"+
+          "• <b>spend</b>: 主语是<b>人</b>。sb spend time/money <b>(in) doing / on sth</b><br>"+
+          "• <b>take</b>: 主语是<b>it</b>。It takes sb <b>time to do</b><br>"+
+          "• <b>cost</b>: 主语是<b>物</b>。sth cost sb money（过去式还是cost!）<br>"+
+          "• <b>pay</b>: 主语是<b>人</b>。sb pay money <b>for sth</b>"
+      },
+      {
+        title:"GROUP 3: 'BORROW' FAMILY",titleZh:"\"借\"三兄弟",
+        content:"<b>borrow / lend / keep</b><br><br>"+
+          "• <b>borrow ... from</b>: 借<b>入</b>（瞬间动作）→ I borrowed it from him.<br>"+
+          "• <b>lend ... to</b>: 借<b>出</b>（瞬间动作）→ He lent it to me.<br>"+
+          "• <b>keep</b>: 持有（延续动作）→ I have kept it for 2 weeks.（不能说borrowed for 2 weeks!）"
+      },
+      {
+        title:"GROUP 4: 'OTHER' FAMILY",titleZh:"another / other / others 家族",
+        wordList:[
+          {en:"another + 单数",zh:"另一个（三者及以上中的）",note:"Would you like another cup?"},
+          {en:"the other + 单数",zh:"另一个（两者中的）",note:"One is red, the other is blue."},
+          {en:"other + 复数",zh:"其他（形容词）",note:"other students"},
+          {en:"others",zh:"其他（代词）",note:"= other + 复数名词"},
+          {en:"the others",zh:"其余所有（代词）",note:"= the other + 复数名词"}
+        ]
+      },
+      {
+        title:"GROUP 5: COMMON CONFUSIONS",titleZh:"其他高频易混",
+        wordList:[
+          {en:"affect (v.影响) vs effect (n.影响)",zh:"",note:"The weather affects (动词) my mood. The effect (名词) of the medicine."},
+          {en:"advice (n.建议) vs advise (v.建议)",zh:"",note:"Take my advice (名词). I advise (动词) you to go."},
+          {en:"hard (努力地/困难) vs hardly (几乎不)",zh:"",note:"work hard ≠ hardly work（前者努力工作，后者几乎不工作）"},
+          {en:"late (晚) vs lately (最近)",zh:"",note:""},
+          {en:"used to do (过去常常) vs be used to doing (习惯于)",zh:"",note:"完全不同意思！"},
+          {en:"interesting (令人感兴趣的) vs interested (感到感兴趣的)",zh:"",note:"物ing，人ed"}
+        ]
+      }
+    ],
+    proTip:"<b>毒苹果智慧</b>：背单词时<b>永远多问一句</b>——这个词和谁容易混？两者怎么区分？这一步比单纯记中文意思<b>多花30%时间，但效果好3倍</b>。"
+  },
+
+  {
+    id:"ignihyde",
+    name:"IGNIHYDE",
+    nameZh:"冥火宿 · 科学复习派",
+    motto:"To take heed of all the rules of the Lord of the Underworld",
+    creed:"<b>冥王训：</b>\"遗忘是大脑的本能。但科学的复习，能让记忆永生。\" —— 艾宾浩斯曲线 + 间隔重复 = 战胜遗忘的科学",
+    color:"#3a5e91",
+    dark:"#1d3550",
+    glow:"rgba(58,94,145,.3)",
+    icon:"🔥",
+    style:"科学派 · 数据派",
+    sections:[
+      {
+        title:"FORGETTING CURVE",titleZh:"艾宾浩斯遗忘曲线",
+        content:"19世纪德国心理学家艾宾浩斯发现：<br><br>"+
+          "• 学完20分钟后 → 记得 <b>58%</b><br>"+
+          "• 学完1小时后 → 记得 <b>44%</b><br>"+
+          "• 学完1天后 → 记得 <b>33%</b><br>"+
+          "• 学完6天后 → 记得 <b>25%</b><br>"+
+          "• 学完1月后 → 记得 <b>21%</b><br><br>"+
+          "<b>结论</b>：刚学完<b>遗忘最快</b>！必须及时复习。"
+      },
+      {
+        title:"OPTIMAL REVIEW SCHEDULE",titleZh:"最佳复习时间表",
+        content:"基于艾宾浩斯曲线，<b>最有效的复习节奏</b>：",
+        wordList:[
+          {en:"第1次复习",zh:"学完后 5 分钟",note:"快速回想，巩固短期记忆"},
+          {en:"第2次复习",zh:"30 分钟后",note:"睡前/课间"},
+          {en:"第3次复习",zh:"12 小时后",note:"第二天早上"},
+          {en:"第4次复习",zh:"1 天后",note:"第二天晚上"},
+          {en:"第5次复习",zh:"2 天后",note:""},
+          {en:"第6次复习",zh:"4 天后",note:""},
+          {en:"第7次复习",zh:"7 天后",note:"长期记忆"},
+          {en:"第8次复习",zh:"15 天后",note:"巩固长期记忆"}
+        ]
+      },
+      {
+        title:"METHOD 1: SPACED REPETITION",titleZh:"方法一·间隔重复（Anki法）",
+        content:"<b>核心原则</b>：<br>"+
+          "• 记得牢的单词 → 间隔时间<b>变长</b><br>"+
+          "• 容易忘的单词 → 间隔时间<b>变短</b><br><br>"+
+          "<b>具体操作</b>：<br>"+
+          "1. 每天背20个新词（第1天）<br>"+
+          "2. 第2天复习昨天 + 学新20个<br>"+
+          "3. 第3天复习前2天 + 学新20个<br>"+
+          "4. 每7天<b>系统重温</b>一遍本周所有<br><br>"+
+          "<b>推荐工具</b>：百词斩 / 不背单词 / Anki / Quizlet（手机APP，自动安排间隔）"
+      },
+      {
+        title:"METHOD 2: ACTIVE RECALL",titleZh:"方法二·主动回忆（最强！）",
+        content:"<b>研究证明</b>：被动看10遍 ≠ 主动回想1遍。<br><br>"+
+          "<b>正确方法</b>：<br>"+
+          "1. 看一眼单词和意思<br>"+
+          "2. <b>合上书</b>，闭眼想：这个词什么意思？怎么拼？<br>"+
+          "3. 想不起来再看（不要先看后想）<br>"+
+          "4. 想起来后<b>用这个词造一个句子</b><br><br>"+
+          "这个方法叫\"<b>测试效应</b>\"，记忆效率比传统方法<b>高3-5倍</b>。"
+      },
+      {
+        title:"METHOD 3: SLEEP & MEMORY",titleZh:"方法三·睡眠强化",
+        content:"<b>科学发现</b>：<br>"+
+          "睡眠时大脑会<b>整理白天的信息</b>，把重要的从短期记忆<b>转入长期记忆</b>。<br><br>"+
+          "<b>最佳时机</b>：<br>"+
+          "• <b>睡前30分钟</b>背单词 → 记忆效果<b>翻倍</b><br>"+
+          "• 睡前不要看手机/玩游戏（会冲掉单词记忆）<br>"+
+          "• 起床后<b>立刻复习</b>昨晚背的词 → 巩固<br><br>"+
+          "<b>最佳睡眠</b>：初三建议每晚 7-8 小时，少了影响记忆。"
+      }
+    ],
+    proTip:"<b>冥火法则</b>：单词不是\"记住了\"或\"没记住\"二选一，而是有<b>1-5个等级</b>。每次复习问自己：这个词我多熟？打分1-5。<b>低分多复习，高分少复习</b>。这样2-3周后就能形成稳固的长期记忆。"
+  },
+
+  {
+    id:"diasomnia",
+    name:"DIASOMNIA",
+    nameZh:"龙眠宿 · 沉浸输入派",
+    motto:"To take heed of all the rules of the Mighty Fairy",
+    creed:"<b>恶妖精训：</b>\"真正的魔法不在咒语书里。它在你呼吸的空气、看的画面、听的音乐里。\" —— 沉浸式输入（Immersion）= 让英语成为生活",
+    color:"#3d6b50",
+    dark:"#1d3a28",
+    glow:"rgba(61,107,80,.3)",
+    icon:"🐉",
+    style:"沉浸派 · 输入派",
+    sections:[
+      {
+        title:"PRINCIPLE",titleZh:"核心原理",
+        content:"母语者每天<b>接触15000+单词</b>，所以记得牢。中国学生每天<b>只接触课本几百词</b>。要追上，必须<b>主动制造英语环境</b>，让单词在<b>真实语境中反复出现</b>。"
+      },
+      {
+        title:"METHOD 1: AUDIO IMMERSION",titleZh:"方法一·音频浸入（强烈推荐）",
+        content:"<b>VOA Learning English</b>（合法免费）：<br>"+
+          "• 慢速英语，难度适合初三<br>"+
+          "• 每篇1-2分钟，配文本<br>"+
+          "• 每天通勤/吃饭/睡前听<br><br>"+
+          "<b>BBC Learning English</b>：<br>"+
+          "• 6分钟英语（6 Minute English）<br>"+
+          "• 适合中级以上<br><br>"+
+          "<b>使用方法</b>：<br>"+
+          "1. 第一遍：盲听（不看文本）<br>"+
+          "2. 第二遍：边听边看文本<br>"+
+          "3. 第三遍：跟读一遍<br>"+
+          "4. 把生词记到笔记本"
+      },
+      {
+        title:"METHOD 2: VISUAL IMMERSION",titleZh:"方法二·视觉浸入",
+        content:"<b>英文动画/电影</b>（双字幕）：<br>"+
+          "• Disney动画（Frozen / Tangled / Moana）<br>"+
+          "• 励志电影（The Pursuit of Happyness 当幸福来敲门）<br>"+
+          "• 短篇 TED-Ed 视频（5-10分钟科普动画）<br><br>"+
+          "<b>使用方法</b>：<br>"+
+          "1. 第一遍：英文+中文双字幕<br>"+
+          "2. 第二遍：只用英文字幕<br>"+
+          "3. 喜欢的<b>挑3-5个生词记下来</b><br><br>"+
+          "<b>注意</b>：不要每个词都查，<b>只记反复出现的</b>。"
+      },
+      {
+        title:"METHOD 3: READING IMMERSION",titleZh:"方法三·阅读浸入",
+        content:"<b>分级阅读</b>：<br>"+
+          "• <b>书虫系列</b>（Bookworm Series）：原版书简化版<br>"+
+          "• <b>Penguin Readers</b>：分1-7级<br>"+
+          "• <b>21st Century Teens</b>：英语学习报纸<br>"+
+          "• <b>China Daily Bilingual</b>：双语新闻APP<br><br>"+
+          "<b>原则</b>：选每页生词<b>不超过5个</b>的难度。<br>"+
+          "太难 → 看不下去；太简单 → 学不到东西。"
+      },
+      {
+        title:"METHOD 4: ENVIRONMENT TRICKS",titleZh:"方法四·环境设置",
+        content:"<b>简单粗暴的英语化</b>：<br><br>"+
+          "1. <b>手机系统语言改英文</b>（Settings → Language → English）<br>"+
+          "2. <b>常用APP界面改英文</b>（YouTube/Spotify原本就是）<br>"+
+          "3. 浏览器主页设为英文新闻（CNN/BBC）<br>"+
+          "4. <b>家里贴单词便签</b>（冰箱→fridge / 镜子→mirror）<br>"+
+          "5. <b>记笔记用英文</b>（even 中文课记一两个英文关键词）<br><br>"+
+          "这些不需要额外时间，<b>每天被动接触量翻倍</b>。"
+      }
+    ],
+    proTip:"<b>龙眠秘诀</b>：每天<b>20分钟</b>沉浸输入，比刷题1小时效果好。<b>大脑学语言天生就是要靠\"听到+看到+用到\"的，孤立背单词是反人性的</b>。听写读说四管齐下，单词自然就长在脑子里了。"
+  }
+];
+
+// 终极仪式：通用规则
+const RITUALS=[
+  {
+    num:"I",
+    title:"THE GOLDEN HOUR",
+    titleZh:"黄金时刻原则",
+    body:"每天有<b>3个记忆黄金期</b>：<br>① <b>早晨7:00-9:00</b>（大脑最清醒）<br>② <b>下午15:00-17:00</b>（精神回升期）<br>③ <b>睡前30分钟</b>（夜间巩固）<br><br>把<b>新单词</b>放在早晨学，<b>难词</b>放在睡前过一遍，效果翻倍。"
+  },
+  {
+    num:"II",
+    title:"THE 7-DAY RULE",
+    titleZh:"7天循环法则",
+    body:"<b>每周节奏</b>：<br>• 周一-周五：<b>每天背20个新词</b>，复习前一天的<br>• 周六：<b>不学新的</b>，集中复习本周100个<br>• 周日：<b>测试自己</b>——拿出来抽查，错的标星<br><br>一周固定100个，一个月400个，一学期约1500个核心词搞定。"
+  },
+  {
+    num:"III",
+    title:"THE 3-PASS METHOD",
+    titleZh:"三遍学习法",
+    body:"<b>背一个新词的3遍</b>：<br>① <b>第一遍·识别</b>：看到形状，发音正确<br>② <b>第二遍·理解</b>：记住意思，知道词性<br>③ <b>第三遍·应用</b>：能造句，能在语境里使用<br><br>大多数人停在第一遍——所以记不住。<b>第三遍才是真正的记住</b>。"
+  },
+  {
+    num:"IV",
+    title:"THE NOTEBOOK RITUAL",
+    titleZh:"错词本仪式",
+    body:"<b>不要按字母表背单词</b>。准备一本<b>个人错词本</b>：<br>• 阅读/做题时遇到的<b>生词</b><br>• 第一次没记住的<b>易忘词</b><br>• 容易混淆的<b>辨析对</b><br><br>这本词比任何词汇书都珍贵——它是<b>专属于你</b>的弱点档案。每周翻一次，<b>掌握的就划掉</b>。"
+  },
+  {
+    num:"V",
+    title:"THE OUTPUT PROTOCOL",
+    titleZh:"输出协议",
+    body:"<b>记忆=输入×输出</b>。背了不用就会忘。<br><br>每周<b>必须做一次输出</b>：<br>• 用本周新词写3-5个<b>句子</b><br>• 用本周新词写一段<b>英文日记</b>（50字即可）<br>• 把新词<b>讲给同学/家人</b>听<br><br>讲过的、用过的，永远比背过的记得牢。"
+  },
+  {
+    num:"VI",
+    title:"THE ANTI-FORGET CHARM",
+    titleZh:"反遗忘咒",
+    body:"<b>遗忘不可怕，重要的是\"重新捡起\"</b>。<br>遇到忘了的词，<b>不要焦虑</b>——直接：<br>① 重新看一眼意思<br>② <b>用红笔在错词本标个★</b><br>③ 第二天再看一次<br><br>每个词需要<b>5-7次重逢</b>才能真正记住。<b>遗忘是必经之路，重逢才是记忆</b>。"
+  },
+  {
+    num:"VII",
+    title:"THE FINAL TRUTH",
+    titleZh:"最终真理",
+    body:"<b>没有最好的记忆方法，只有最适合你的</b>。<br><br>七大宿舍各有所长：<br>• 喜欢<b>逻辑</b>？走 Heartslabyul（词根）<br>• 喜欢<b>故事</b>？走 Savanaclaw（联想）<br>• 喜欢<b>系统</b>？走 Octavinelle（分类）<br>• 喜欢<b>规则</b>？走 Scarabia（拼写）<br>• 喜欢<b>精细</b>？走 Pomefiore（辨析）<br>• 喜欢<b>科学</b>？走 Ignihyde（间隔）<br>• 喜欢<b>沉浸</b>？走 Diasomnia（输入）<br><br>但<b>真正的高手</b>会<b>融会贯通</b>，根据不同单词用不同方法。"
+  }
+];
+
+let openDorms=new Set();
+
+function render(){
+  let dormsHtml=DORMS.map((d,i)=>{
+    const o=openDorms.has(i);
+    let sectionsHtml=d.sections.map(s=>{
+      let inner='';
+      if(s.content){
+        inner+=`<div class="method-content">${s.content}</div>`;
+      }
+      if(s.wordList){
+        inner+=`<div style="margin-top:8px">`;
+        s.wordList.forEach(w=>{
+          inner+=`<div class="word-row"><span class="en">${w.en}</span> <span class="zh">${w.zh}</span>${w.note?`<div class="note">${w.note}</div>`:''}</div>`;
+        });
+        inner+=`</div>`;
+      }
+      return `<div class="method-section">
+        <div class="method-title">${s.title} <span class="method-title-zh">· ${s.titleZh}</span></div>
+        ${inner}
+      </div>`;
+    }).join('');
+    
+    return `<div class="dorm ${o?'open':''}" data-idx="${i}" style="--dorm-color:${d.color};--dorm-dark:${d.dark};--dorm-glow:${d.glow}">
+      <div class="dorm-top">
+        <div class="dorm-emblem">${d.icon}</div>
+        <div class="dorm-info">
+          <div class="dorm-name">${d.name}</div>
+          <div class="dorm-zh">${d.nameZh}</div>
+          <div class="dorm-meta">${d.style}</div>
+        </div>
+        <span class="dorm-arrow">›</span>
+      </div>
+      <div class="dorm-body">
+        <div class="dorm-creed">${d.creed}</div>
+        ${sectionsHtml}
+        ${d.proTip?`<div class="pro-tip">${d.proTip}</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+
+  let ritualsHtml=RITUALS.map(r=>`<div class="ritual-card">
+    <div class="ritual-num">${r.num}</div>
+    <div class="ritual-title">${r.title}</div>
+    <div class="ritual-zh">· ${r.titleZh} ·</div>
+    <div class="ritual-body">${r.body}</div>
+  </div>`).join('');
+
+  document.getElementById('app').innerHTML=`
+    <div class="hd">
+      <div class="hd-crest">✦</div>
+      <div class="hd-line"></div>
+      <div class="hd-school">NIGHT RAVEN COLLEGE</div>
+      <div class="hd-title">英语单词<span>记忆</span>秘籍</div>
+      <div class="hd-sub">VOCABULARY GRIMOIRE · ZHONGKAO 2026</div>
+      <div class="hd-quote">
+        <b>暗之镜曰：</b>每位监督生进入夜鸦学院都会被分配到<b>七大宿舍</b>之一。但记忆英语单词的秘诀不止一种——<br>
+        <b>七种方法对应七种性格</b>，找到属于你的，便能解开词汇的封印。
+      </div>
+    </div>
+
+    <div class="dorms-intro">
+      <div class="intro-text">
+        ❖ The Seven Dormitories of Memory ❖<br>
+        <b>七大宿舍 · 七种记忆魔法</b><br>
+        <span style="font-size:10.5px;color:#8a7a5a">点击进入每个宿舍，学习其专属记忆术</span>
+      </div>
+      ${dormsHtml}
+    </div>
+
+    <div class="sec-divider"></div>
+
+    <div class="ritual">
+      <div class="sec-title">⟡ THE FINAL RITUALS ⟡</div>
+      <div class="sec-title-zh">— 终极七大法则 —</div>
+      ${ritualsHtml}
+    </div>
+
+    <div class="footer">
+      <div class="footer-crest">✦ ✧ ✦</div>
+      <div class="footer-text">NIGHT RAVEN COLLEGE<br>VOCABULARY ACADEMY</div>
+      <div class="footer-zh">
+        <b>夜鸦学院终训</b><br>
+        词汇不是死记硬背的堆积<br>
+        而是<b>方法 × 时间 × 输出</b>的炼成<br>
+        ━━━━━<br>
+        愿你成为词汇的魔法师 ✦
+      </div>
+    </div>
+  `;
+  bindEvents();
+}
+
+function bindEvents(){
+  document.querySelectorAll('[data-idx]').forEach(el=>el.onclick=function(){
+    const i=parseInt(this.dataset.idx);
+    if(openDorms.has(i))openDorms.delete(i);else openDorms.add(i);
+    this.classList.toggle('open');
+  });
+}
+
+render();
+</script>
+</body>
+</html>
